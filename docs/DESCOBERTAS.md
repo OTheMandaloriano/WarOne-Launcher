@@ -1,0 +1,90 @@
+# Descobertas
+
+O que a investigação revelou, com o que foi verificado na prática e não deduzido. Serve para não redescobrir a mesma coisa daqui a seis meses.
+
+---
+
+## Sobre o servidor
+
+**Os servidores dedicados são o próprio `Game.exe`.** O `DedicatedServer.exe` é só um injetor: ele carrega a `CryDedicatedPatch.dll` e abre um `Game.exe` com `-dedicated`. Isso tem duas consequências que já morderam: a VPS precisa do jogo inteiro (5,5 GB), e qualquer código que conte processos por nome vai confundir os dedicados com o cliente.
+
+**Os caches são pré-requisito, não opcionais.** Sem `shop`, `clan_list` e `missions_pve` gravados no MongoDB, o Masterserver sobe, conecta no banco e fica repetindo `Cache 'shop' get hash failed` para sempre. Nenhum canal aparece para o jogador.
+
+**A ordem de inicialização do README original não funciona.** O correto é: MongoDB, XmppServerTcp, componentes, caches, Masterservers, dedicados.
+
+**As portas 66001 e 67001 do `DedicatedServersStart.bat` são inválidas.** O máximo é 65535, então elas sofrem truncamento de 16 bits. Verificado na prática: `66001` abriu a porta **465**. Os scripts usam 64001 a 64004.
+
+**O `dedicated_hosts` é o ponto que engana.** O Masterserver informa ao jogador o endereço do servidor dedicado, e ele sai desse mapeamento. Sem o nome da máquina mapeado, o log diz `Host 'X' is unknown` e o jogador recebe um endereço que não resolve. **O lobby continua funcionando**, então parece problema de firewall.
+
+**O XmppServerTcp não fala com o MongoDB.** As contas vêm de um `require('./config')` na primeira linha do `index.js` e ficam em memória. Por isso criar conta exige reiniciar o serviço, o que derruba todos os jogadores online. Resolver isso é pré-requisito para um painel de administração decente.
+
+**Existe uma coleção `accounts`** no banco, usada hoje só para banimento (`admin_cmd.js` grava `ban: { expires, cause }`). É o lugar natural para as contas migrarem.
+
+---
+
+## Sobre segurança
+
+**A porta 8081 não tem autenticação nenhuma.** Quem a alcança consegue, sem senha: entrar como qualquer jogador (`/settoken`), ler login, **senha** e token de quem está online (`/getaccount`), e derrubar jogadores (`/kick`).
+
+O código lê uma configuração chamada `allowedIps`, que existiria para restringir isso. **O valor é lido e nunca usado.** A proteção parece existir e não existe.
+
+**As senhas dos serviços internos são públicas.** `masterserver`, `dedicated` e as dos componentes vêm no código do emulador, que está no GitHub. Não adianta trocá-las. O que protege é elas só aceitarem conexão de `127.0.0.1`.
+
+**O Node embutido é a versão 13.14**, de 2020, sem correção de segurança há anos. Trocar provavelmente quebra o emulador. A forma de conviver com isso é não expor nada além da porta 5222.
+
+---
+
+## Sobre o launcher original
+
+**Existem quatro programas diferentes**, e a confusão entre eles custou tempo:
+
+| Onde | O que é |
+|---|---|
+| `LUGPatch.exe` | Só o atualizador. Interface com 180 bytes de recursos. |
+| `Launcher\Launcher.exe` | Uma janela de convite para o beta. Nove tipos ao todo. |
+| `Old\Launcher.exe` | O launcher **com tela de login**. Interface em HTML. |
+| `New\Launcher.exe` | O launcher novo, o do screenshot. Interface em HTML. |
+
+**A interface deles era HTML.** O `Old` usa `Microsoft.mshtml.dll` (8 MB, o motor do Internet Explorer) renderizando uma pasta `html\` com CSS e imagens. Dá para ler o design inteiro sem decompilar nada.
+
+**Eles serviam a interface de um localhost.** O `Old\Launcher.exe` contém a string `http://localhost:55771/Warface/index.html`.
+
+**Nenhum dos dois está ofuscado.** São .NET puro, com nomes de classes preservados.
+
+**O que o atualizador trazia embutido:** `aria2c` (download paralelo), `xdelta3` (diferenças binárias), `MonoTorrent` (distribuição entre jogadores), `Ionic.Zip`. A sequência era ler o estado local, ler o desejado, calcular a diferença, escolher pacotes, baixar, descompactar e aplicar.
+
+**Por que ele não funciona:** procura `config.warface.levelupgames.com.br` e, como plano B, o **IP fixo** `<legacy-endpoint>`. Ambos desligados. O arquivo `hosts` do Windows só mapeia nomes, então nem redirecionando o domínio se resolve.
+
+**Ele acumula processos zumbi.** Foram encontrados **27 processos `LUGPatch.exe`** rodando, um por tentativa frustrada de conectar, consumindo memória em silêncio.
+
+**O instalador original era Inno Setup.** O assistente clássico, com os arquivos `.bin` de 2 GB cada. Isso é boa notícia: o Inno Setup é gratuito e faz exatamente o que precisamos.
+
+---
+
+## Sobre o jogo
+
+**Clãs: completo.** Criar, convidar, responder, expulsar, sair, papéis de membro, listar, editar. Com ranking por pontos.
+
+**Guerra de clã: existe**, tratada em `gameroom_open`, `join`, `kick` e `leave`.
+
+**Dez modos:** cooperativo, sobrevivência (`rw_survival`), mata-mata em equipe, todos contra todos, capture a bandeira, dominação, destruição, plante a bomba, caçada e storm.
+
+**Nome e patente ficam em `profiles`, não junto da senha.** Eles só passam a existir depois que a pessoa entra no jogo e cria o personagem. Uma conta nova não tem nome nenhum para o launcher mostrar.
+
+**O aviso "Too many apps"** é um MessageBox comum do Windows (classe `#32770`). Um `WM_COMMAND` com `IDYES` responde por ele. Aparece sempre para quem hospeda o servidor na própria máquina.
+
+**O jogo precisa de cerca de 1 GB de memória livre.** Travado em 56 MB sem escrever log significa falta de RAM, não erro de configuração.
+
+---
+
+## Armadilhas de desenvolvimento
+
+**WPF:** passar `RemoteCertificateValidationCallback` no construtor do `SslStream` **e** em `SslClientAuthenticationOptions` lança exceção. Escolha um.
+
+**WPF:** cor definida em `ControlTemplate` com `StaticResource` é resolvida quando o `App.xaml` carrega, antes de qualquer tema ser aplicado. Para o tema funcionar, precisa ser `DynamicResource`.
+
+**WPF:** janela com altura fixa corta o conteúdo quando aparece uma mensagem. `SizeToContent="Height"` com `MinHeight` resolve.
+
+**MSBuild:** condições com `$(OutputPath)` são avaliadas cedo demais para decidir se um arquivo já existe na saída.
+
+**.NET moderno:** `System.Management` (para ler linha de comando de processos via WMI) não vem por padrão, é um pacote à parte.
