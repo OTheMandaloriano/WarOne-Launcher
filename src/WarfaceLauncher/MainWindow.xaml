@@ -1,0 +1,151 @@
+<Window x:Class="WarfaceLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Warface" Width="400"
+        MinHeight="430" SizeToContent="Height"
+        WindowStyle="None" ResizeMode="NoResize"
+        AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+
+    <!-- A altura acompanha o conteúdo (SizeToContent). Sem isso, quando um
+         recado aparece ele empurra o botão para fora da janela e a pessoa
+         perde justamente o controle que precisa usar. -->
+    <Border Background="{StaticResource Fundo}"
+            BorderBrush="{StaticResource Linha}"
+            BorderThickness="1"
+            CornerRadius="3"
+            ClipToBounds="True">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>   <!-- barra de título -->
+                <RowDefinition Height="Auto"/>   <!-- status -->
+                <RowDefinition Height="Auto"/>   <!-- login -->
+                <RowDefinition Height="Auto"/>   <!-- rodapé -->
+            </Grid.RowDefinitions>
+
+            <!-- Imagem de fundo opcional, definida no arquivo de
+                 configuração. Ocupa todas as linhas, atrás de tudo, com um
+                 véu por cima para o texto continuar legível. -->
+            <Image x:Name="ImagemDeFundo" Grid.RowSpan="4"
+                   Stretch="UniformToFill" Visibility="Collapsed"
+                   Panel.ZIndex="-2"/>
+            <Rectangle x:Name="Veu" Grid.RowSpan="4"
+                       Fill="Black" Opacity="0" Visibility="Collapsed"
+                       Panel.ZIndex="-1"/>
+
+            <!-- ==================================================
+                 Barra de título
+                 ================================================== -->
+            <Border Grid.Row="0" Background="{StaticResource Superficie}"
+                    BorderBrush="{StaticResource Linha}" BorderThickness="0,0,0,1"
+                    MouseLeftButtonDown="BarraDeTitulo_Arrastar">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" Margin="16,0,0,0"
+                                VerticalAlignment="Center">
+                        <Rectangle Width="3" Height="15" Fill="{StaticResource Acento}"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TituloServidor" Text="Servidor Warface"
+                                   FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Texto}"
+                                   VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Style="{StaticResource BotaoJanela}" Content="&#x2500;"
+                                Click="Minimizar_Click" ToolTip="Minimizar"/>
+                        <Button Style="{StaticResource BotaoFechar}" Content="&#x2715;"
+                                Click="Fechar_Click" ToolTip="Fechar"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ==================================================
+                 Status do servidor
+                 ================================================== -->
+            <Border Grid.Row="1" Background="{StaticResource Superficie}"
+                    BorderBrush="{StaticResource Linha}" BorderThickness="0,0,0,1"
+                    Padding="20,16">
+                <Grid>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="LuzStatus" Width="8" Height="8"
+                                     Fill="{StaticResource TextoFraco}"
+                                     VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TextoStatus" Text="verificando"
+                                       FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextoFraco}"
+                                       VerticalAlignment="Center" Margin="9,0,0,0"/>
+                        </StackPanel>
+                        <TextBlock x:Name="EnderecoServidor" Text="&#8212;"
+                                   FontFamily="Consolas" FontSize="11.5"
+                                   Foreground="{StaticResource TextoFraco}"
+                                   Margin="17,5,0,0"/>
+                    </StackPanel>
+
+                    <TextBlock x:Name="ContagemJogadores" Text=""
+                               HorizontalAlignment="Right" VerticalAlignment="Top"
+                               FontFamily="Segoe UI" FontSize="12"
+                               Foreground="{StaticResource TextoFraco}"/>
+                </Grid>
+            </Border>
+
+            <!-- ==================================================
+                 Login
+                 ================================================== -->
+            <StackPanel Grid.Row="2" Margin="20,22,20,22">
+
+                <TextBlock Text="LOGIN" Style="{StaticResource Rotulo}"/>
+                <TextBox x:Name="CampoLogin" Style="{StaticResource Campo}"
+                         MaxLength="12" KeyDown="Campo_Enter" TextChanged="Campo_Mudou"/>
+
+                <TextBlock Text="SENHA" Style="{StaticResource Rotulo}" Margin="0,16,0,6"/>
+                <PasswordBox x:Name="CampoSenhaTexto" Style="{StaticResource CampoSenha}"
+                             MaxLength="64" KeyDown="Campo_Enter" PasswordChanged="Campo_Mudou"/>
+
+                <CheckBox x:Name="MarcadorLembrar" Content="Lembrar de mim"
+                          Style="{StaticResource Marcador}" Margin="0,16,0,0"/>
+
+                <!-- Recado. Fica Collapsed quando não há nada a dizer, então
+                     não ocupa espaço nenhum, e a janela encolhe de volta. -->
+                <Border x:Name="CaixaRecado" Visibility="Collapsed"
+                        Background="{StaticResource SuperficieAlta}"
+                        BorderThickness="2,0,0,0"
+                        BorderBrush="{StaticResource Perigo}"
+                        Padding="11,9" Margin="0,16,0,0" CornerRadius="2">
+                    <TextBlock x:Name="TextoRecado" Text=""
+                               FontFamily="Segoe UI" FontSize="12"
+                               Foreground="{StaticResource Texto}"
+                               TextWrapping="Wrap"/>
+                </Border>
+
+                <Button x:Name="BotaoEntrar" Content="JOGAR"
+                        Style="{StaticResource BotaoJogar}"
+                        Margin="0,20,0,0" Click="Jogar_Click" IsDefault="True"/>
+            </StackPanel>
+
+            <!-- ==================================================
+                 Rodapé
+                 ================================================== -->
+            <Border Grid.Row="3" Background="{StaticResource Superficie}"
+                    BorderBrush="{StaticResource Linha}" BorderThickness="0,1,0,0"
+                    Padding="20,10">
+                <Grid>
+                    <TextBlock x:Name="TextoVersao" Text="build 452 BR"
+                               FontFamily="Segoe UI" FontSize="11"
+                               Foreground="{StaticResource TextoFraco}"
+                               VerticalAlignment="Center"/>
+                    <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Hyperlink Click="Configuracoes_Click"
+                                   Foreground="{StaticResource TextoFraco}"
+                                   TextDecorations="None"
+                                   FontFamily="Segoe UI" FontSize="11">
+                            configurações
+                        </Hyperlink>
+                    </TextBlock>
+                </Grid>
+            </Border>
+
+        </Grid>
+    </Border>
+</Window>
