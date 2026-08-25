@@ -1,0 +1,89 @@
+<Window x:Class="WarfaceLauncher.SplashWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Warface" Height="220" Width="400"
+        WindowStyle="None" ResizeMode="NoResize"
+        AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterScreen" ShowInTaskbar="False"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+
+    <!-- Aparece enquanto a primeira consulta ao servidor acontece, que pode
+         levar alguns segundos quando ele está fora do ar. Sem isto, a janela
+         principal abre dizendo "verificando" e só depois se corrige, o que
+         parece hesitação.
+
+         Tudo aqui é substituível pelo arquivo de configuração: imagem de
+         fundo, logo, frase e cores. Sem nenhuma imagem, mostra o nome do
+         servidor em texto e continua funcionando. -->
+    <Border Background="{StaticResource Fundo}"
+            BorderBrush="{StaticResource Linha}"
+            BorderThickness="1" CornerRadius="3"
+            ClipToBounds="True">
+        <Grid>
+            <!-- Imagem de fundo, quando houver -->
+            <Image x:Name="ImagemDeFundo" Stretch="UniformToFill"
+                   Visibility="Collapsed"/>
+
+            <!-- Véu que escurece a imagem para o texto continuar legível -->
+            <Rectangle x:Name="Veu" Fill="Black" Opacity="0"
+                       Visibility="Collapsed"/>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+
+                    <!-- Logo, quando houver -->
+                    <Image x:Name="Logo" MaxHeight="72" MaxWidth="300"
+                           Stretch="Uniform" Visibility="Collapsed"
+                           HorizontalAlignment="Center"/>
+
+                    <!-- Nome em texto, quando não houver logo -->
+                    <StackPanel x:Name="NomeEmTexto" Orientation="Horizontal"
+                                HorizontalAlignment="Center">
+                        <Rectangle Width="4" Height="30" Fill="{StaticResource Acento}"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock x:Name="NomeDoServidor" Text="SERVIDOR WARFACE"
+                                   FontFamily="Segoe UI" FontSize="21" FontWeight="Bold"
+                                   Foreground="{StaticResource Texto}"
+                                   VerticalAlignment="Center" Margin="14,0,0,0"/>
+                    </StackPanel>
+
+                    <TextBlock x:Name="TextoEtapa" Text="conectando ao servidor"
+                               FontFamily="Segoe UI" FontSize="12"
+                               Foreground="{StaticResource TextoFraco}"
+                               HorizontalAlignment="Center" Margin="0,18,0,0"/>
+                </StackPanel>
+
+                <!-- Barra de progresso indeterminada: um traço que percorre a
+                     largura. Comunica "trabalhando" sem prometer uma
+                     porcentagem que não temos como calcular. -->
+                <Border Grid.Row="1" Height="3" Background="{StaticResource SuperficieAlta}"
+                        ClipToBounds="True">
+                    <Rectangle x:Name="Trilha" Width="120" Height="3"
+                               Fill="{StaticResource Acento}"
+                               HorizontalAlignment="Left">
+                        <Rectangle.RenderTransform>
+                            <TranslateTransform x:Name="Deslocamento" X="-120"/>
+                        </Rectangle.RenderTransform>
+                        <Rectangle.Triggers>
+                            <EventTrigger RoutedEvent="Rectangle.Loaded">
+                                <BeginStoryboard>
+                                    <Storyboard RepeatBehavior="Forever">
+                                        <DoubleAnimation
+                                            Storyboard.TargetName="Deslocamento"
+                                            Storyboard.TargetProperty="X"
+                                            From="-120" To="400" Duration="0:0:1.1"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </Rectangle.Triggers>
+                    </Rectangle>
+                </Border>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
