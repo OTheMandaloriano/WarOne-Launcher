@@ -3,7 +3,7 @@ using System.Net.Security;
 using System.Net.Sockets;
 using System.Text;
 
-namespace WarfaceLauncher.Nucleo;
+namespace WarOne.Nucleo;
 
 public enum ResultadoDoLogin
 {

@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.IO;
 
-namespace WarfaceLauncher.Nucleo;
+namespace WarOne.Nucleo;
 
 public sealed record ResultadoDeAbertura(bool Deu, string? Erro);
 

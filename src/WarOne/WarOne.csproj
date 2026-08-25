@@ -6,8 +6,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <AssemblyName>WarfaceLauncher</AssemblyName>
-    <RootNamespace>WarfaceLauncher</RootNamespace>
+    <AssemblyName>WarOne</AssemblyName>
+    <RootNamespace>WarOne</RootNamespace>
     <Version>1.0.0</Version>
 
     <!-- Publicado como arquivo único que não exige instalar nada na

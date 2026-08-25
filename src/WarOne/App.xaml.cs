@@ -1,7 +1,7 @@
 using System.Windows;
-using WarfaceLauncher.Nucleo;
+using WarOne.Nucleo;
 
-namespace WarfaceLauncher;
+namespace WarOne;
 
 public partial class App : Application
 {

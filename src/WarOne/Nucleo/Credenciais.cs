@@ -3,7 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
-namespace WarfaceLauncher.Nucleo;
+namespace WarOne.Nucleo;
 
 /// <summary>
 /// Guarda o login e a senha de quem marcou "lembrar de mim".
@@ -28,7 +28,7 @@ public sealed class Credenciais
         public string SenhaProtegida { get; set; } = "";
     }
 
-    private static readonly byte[] Entropia = Encoding.UTF8.GetBytes("WarfaceLauncher.v1");
+    private static readonly byte[] Entropia = Encoding.UTF8.GetBytes("WarOne.v1");
 
     private static string CaminhoDoArquivo
     {
@@ -36,7 +36,7 @@ public sealed class Credenciais
         {
             var pasta = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                "WarfaceLauncher");
+                "WarOne");
             Directory.CreateDirectory(pasta);
             return Path.Combine(pasta, "credenciais.json");
         }

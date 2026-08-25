@@ -1,4 +1,4 @@
-# Warface Launcher
+# WarOne
 
 Launcher para servidor privado de Warface (build `1.11700.452.21500`, locale BR), escrito em C# com .NET 10 e WPF.
 
@@ -77,7 +77,7 @@ Os caminhos de imagem podem ser relativos à pasta do launcher, o que permite di
 ### Compilar
 
 ```bash
-cd src/WarfaceLauncher
+cd src/WarOne
 dotnet build -c Release
 ```
 
@@ -112,7 +112,7 @@ O certificado do servidor é próprio, então a validação normal falharia e el
 ### Estrutura
 
 ```
-src/WarfaceLauncher/
+src/WarOne/
 ├── App.xaml                 paleta e estilos
 ├── SplashWindow.xaml        abertura, com a primeira consulta ao servidor
 ├── MainWindow.xaml          login e status

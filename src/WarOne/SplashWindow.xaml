@@ -1,4 +1,4 @@
-<Window x:Class="WarfaceLauncher.SplashWindow"
+<Window x:Class="WarOne.SplashWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Warface" Height="220" Width="400"

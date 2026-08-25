@@ -2,9 +2,9 @@ using System.Diagnostics;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
-using WarfaceLauncher.Nucleo;
+using WarOne.Nucleo;
 
-namespace WarfaceLauncher;
+namespace WarOne;
 
 public partial class MainWindow : Window
 {

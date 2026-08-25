@@ -2,7 +2,7 @@ using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace WarfaceLauncher.Nucleo;
+namespace WarOne.Nucleo;
 
 /// <summary>
 /// Aparência do launcher. Tudo aqui é opcional: sem nenhum arquivo de

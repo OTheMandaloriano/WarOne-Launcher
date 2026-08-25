@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace WarfaceLauncher.Nucleo;
+namespace WarOne.Nucleo;
 
 /// <summary>
 /// Responde sozinho ao aviso "Too many apps" do jogo.

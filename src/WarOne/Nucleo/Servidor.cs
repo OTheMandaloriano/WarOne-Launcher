@@ -2,7 +2,7 @@ using System.Net.Http;
 using System.Net.Sockets;
 using System.Text.Json;
 
-namespace WarfaceLauncher.Nucleo;
+namespace WarOne.Nucleo;
 
 public enum EstadoDoServidor
 {

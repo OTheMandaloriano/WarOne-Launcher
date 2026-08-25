@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace WarfaceLauncher.Nucleo;
+namespace WarOne.Nucleo;
 
 /// <summary>
 /// Aplica as cores e carrega as imagens escolhidas no arquivo de

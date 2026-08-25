@@ -1,8 +1,8 @@
 using System.Windows;
 using System.Windows.Media.Imaging;
-using WarfaceLauncher.Nucleo;
+using WarOne.Nucleo;
 
-namespace WarfaceLauncher;
+namespace WarOne;
 
 public partial class SplashWindow : Window
 {
