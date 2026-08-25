@@ -1,0 +1,37 @@
+# ---------------------------------------------------------------------
+#  Build do .NET
+# ---------------------------------------------------------------------
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# ---------------------------------------------------------------------
+#  Configuração local
+#
+#  O launcher.config.json de cada máquina aponta para um servidor e uma
+#  pasta de jogo específicos. O que vai para o repositório é o exemplo,
+#  em exemplos/, e não a configuração de quem está usando.
+# ---------------------------------------------------------------------
+launcher.config.json
+!exemplos/launcher.config.json
+
+# Tema de cada instalação (imagens próprias de quem usa)
+tema/
+
+# ---------------------------------------------------------------------
+#  Material do launcher original
+#
+#  A pasta referencia/ guarda imagens e recursos extraídos do launcher
+#  da Level Up, usados só para estudo local. São material de terceiros e
+#  não entram no repositório.
+# ---------------------------------------------------------------------
+referencia/
+
+# ---------------------------------------------------------------------
+#  Sistema
+# ---------------------------------------------------------------------
+Thumbs.db
+desktop.ini
+*.log

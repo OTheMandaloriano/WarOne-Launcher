@@ -1,0 +1,17 @@
+{
+  "nomeDoServidor": "Meu Servidor Warface",
+  "endereco": "127.0.0.1",
+  "porta": 5222,
+  "versaoDoJogo": "1.11700.452.21500",
+  "pastaDoJogo": "",
+  "api": "",
+  "aparencia": {
+    "imagemDaAbertura": "",
+    "imagemDeFundo": "",
+    "logo": "",
+    "corDeDestaque": "#00D96A",
+    "corDeFundo": "#0D1012",
+    "fraseDaAbertura": "",
+    "escurecerFundo": 0.55
+  }
+}

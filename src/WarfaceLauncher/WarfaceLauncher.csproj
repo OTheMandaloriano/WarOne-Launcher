@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>WarfaceLauncher</AssemblyName>
+    <RootNamespace>WarfaceLauncher</RootNamespace>
+    <Version>1.0.0</Version>
+
+    <!-- Publicado como arquivo único que não exige instalar nada na
+         máquina do jogador. Fica maior, mas quem já baixou 5 GB de jogo
+         não reclama de mais alguns MB, e evita a pergunta "preciso
+         instalar o quê?" que ninguém quer responder por WhatsApp. -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <!-- O launcher.config.json não é gerado pelo build de propósito: a
+       configuração de cada máquina aponta para um servidor e uma pasta de
+       jogo específicos, e por isso fica fora do repositório. Na primeira
+       execução o próprio launcher cria o arquivo com os valores padrão.
+       O modelo comentado está em exemplos/launcher.config.json. -->
+
+</Project>
