@@ -12,13 +12,21 @@ obj/
 #
 #  O launcher.config.json de cada máquina aponta para um servidor e uma
 #  pasta de jogo específicos. O que vai para o repositório é o exemplo,
-#  em exemplos/, e não a configuração de quem está usando.
+#  em launcher/exemplos/, e não a configuração de quem está usando.
 # ---------------------------------------------------------------------
 launcher.config.json
-!exemplos/launcher.config.json
+!launcher/exemplos/launcher.config.json
 
 # Tema de cada instalação (imagens próprias de quem usa)
 tema/
+
+# ---------------------------------------------------------------------
+#  Estado do servidor, específico de cada máquina
+# ---------------------------------------------------------------------
+servidor-ip.txt
+_logs/
+_contas/
+MongoDb/db/
 
 # ---------------------------------------------------------------------
 #  Material do launcher original
