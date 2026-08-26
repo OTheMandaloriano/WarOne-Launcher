@@ -79,6 +79,12 @@ class Program
             }
         });
 
+        // O launcher desarma o game.cfg antes de abrir o jogo, porque o
+        // jogo grava um arquivo que ele mesmo nao consegue reler. O teste
+        // faz o mesmo, senao mede um caminho que ninguem percorre.
+        var desarmou = ConfiguracaoDoJogo.Neutralizar();
+        Console.WriteLine("  game.cfg desarmado: " + (desarmou ? "sim" : "nao"));
+
         var p = Process.Start(new ProcessStartInfo
         {
             FileName = jogo,
@@ -138,8 +144,34 @@ class Program
         else
             Console.WriteLine("  jogo : continua vivo, mas nao entrou dentro do limite");
 
-        try { if (!p.HasExited) p.Kill(); } catch { }
+        Encerrar(p);
         return 0;
+    }
+
+    /// <summary>
+    /// Fecha o jogo com jeito, e so mata se ele nao colaborar.
+    ///
+    /// Matar direto custou caro uma vez: o jogo grava
+    /// Saved Games\My Games\Warface\game.cfg ao sair, e um Kill no meio
+    /// dessa gravacao deixa o arquivo invalido. Na abertura seguinte ele
+    /// le esse arquivo e morre com violacao de acesso, sempre no mesmo
+    /// ponto. Como o proprio travamento tambem interrompe a gravacao, o
+    /// defeito se realimenta: uma vez quebrado, so apagando o arquivo.
+    /// </summary>
+    static void Encerrar(Process p)
+    {
+        try
+        {
+            if (p.HasExited) return;
+
+            p.CloseMainWindow();
+            if (p.WaitForExit(8000)) return;
+
+            Console.WriteLine("  (o jogo nao fechou sozinho em 8 s; encerrando a forca)");
+            p.Kill();
+            p.WaitForExit(3000);
+        }
+        catch { }
     }
 
     static string? LerArgumento(string[] args, string nome)

@@ -16,6 +16,16 @@ O que a investigação revelou, com o que foi verificado na prática e não dedu
 
 **A `helper.dll` resolveria na raiz, mas nao da para o launcher usa-la.** Ela e v1.3.4.4, declara `TargetVersion: 1.11700.452.21500 (BR)` e traz `FixTooManyApps`. E assim que os dedicados escapam do aviso: o `DedicatedServer.exe` os abre com `-inject`. O problema e que o `Game.exe` nao aceita `-inject`, e o jogo e de 32 bits enquanto o launcher e de 64: injetar entre arquiteturas exige vasculhar o PEB do WOW64, e e o padrao que antivirus tratam como malware. Num programa distribuido para amigos, o risco supera o ganho.
 
+**O jogo grava um `game.cfg` que ele mesmo nao consegue reler, e para de abrir.** Ao sair, ele escreve `Saved Games\My Games\Warface\game.cfg`. Nesta build esse arquivo e gravado cifrado, e na abertura seguinte o jogo morre com violacao de acesso (`0xc0000005`) sempre no mesmo endereco, `0x00adc259`, antes de tocar na rede.
+
+O defeito se realimenta e por isso engana: o travamento tambem interrompe a gravacao, o arquivo e reescrito, e a proxima abertura falha de novo. Quem passa por isso ve o jogo parar de abrir "do nada", com a caixa do CrashRpt pedindo para enviar um relatorio que nao vai a lugar nenhum, porque o servidor da Level Up nao existe mais.
+
+Medido: com o arquivo presente, tres aberturas seguidas travaram. Apagando-o antes de cada abertura, tres funcionaram. Deixando-o vazio e somente-leitura, tres funcionaram e ele continuou vazio. O launcher passou a desarma-lo antes de abrir o jogo.
+
+O que se perde: o que iria para esse arquivo nao persiste entre sessoes. As contas, os perfis e o progresso nao passam por ali, vivem no servidor.
+
+**Os arquivos de configuracao do usuario sao cifrados nesta build.** Tanto o `game.cfg` quanto o `Profiles\defaultttributes.xml` sao binarios do primeiro byte ao ultimo. No Warchaos, que roda o mesmo motor, os equivalentes sao texto puro. Isso importa na hora de diagnosticar: "cheio de bytes nao-imprimiveis" nao prova corrupcao aqui, e olhar o conteudo nao ajuda.
+
 **O `GameStart_UID1.vbs` parou de funcionar quando a conta 1 virou conta fixa.** Ele usa o mecanismo de token temporario: chama `/settoken?id=1&token=12345` e abre o jogo com essa senha. Mas o `clients.js` procura em `localAccounts` **antes** dos tokens temporarios, entao a conta fixa vence e a senha `12345` e recusada com `Incorrect account or password`. O atalho continua no pacote e nao funciona mais para contas cadastradas.
 
 **A tabela de patentes vai ate 76, e nao ate 100.** O `ExpCurve.xml` do gamedata desta build define de `level1` a `level76`, e o canal `pvp_pro` cobre 26 a 76. Foram baixadas 100 insignias: as 24 ultimas nao aparecem nesta versao.

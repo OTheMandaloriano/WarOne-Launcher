@@ -16,6 +16,9 @@
     <Compile Include="..\..\launcher\src\WarOne\Nucleo\DialogoDoJogo.cs">
       <Link>DialogoDoJogo.cs</Link>
     </Compile>
+    <Compile Include="..\..\launcher\src\WarOne\Nucleo\ConfiguracaoDoJogo.cs">
+      <Link>ConfiguracaoDoJogo.cs</Link>
+    </Compile>
   </ItemGroup>
 
 </Project>
