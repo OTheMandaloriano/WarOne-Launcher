@@ -10,8 +10,9 @@ conversa nenhuma: onde estamos, o que falta, e qual é o próximo passo.
 ## Em uma frase
 
 O launcher próprio funciona de ponta a ponta, os dois pacotes estão
-prontos para entregar, e o repositório é a origem única de tudo. O que
-ainda falta depende de uma API que ainda não existe.
+prontos para entregar, o servidor publica uma API com online, contas e
+avisos, e o repositório é a origem única de tudo. O que falta agora é o
+launcher consumir o que a API já serve.
 
 ---
 
@@ -26,6 +27,7 @@ ainda falta depende de uma API que ainda não existe.
 | Tema por arquivo | Cores, imagens e textos trocam pelo `launcher.config.json`, sem recompilar |
 | Pacote do cliente | 5,25 GB, com o launcher atual, sem log de execução dentro |
 | Pacote do servidor | 50 MB, scripts conferidos byte a byte contra este repositório |
+| API do launcher | Quatro rotas no ar; o contador foi de 0 para 1 com o jogo aberto e voltou a 0 ao fechar |
 
 ## Pronto, mas ainda não verificado
 
@@ -63,28 +65,23 @@ seria um terceiro. Passou a ser conferido em separado.
 
 ## O que falta, em ordem
 
-A ordem não é gosto: quase tudo que falta depende da mesma peça, e ela
-ainda não existe.
+### 1. Notícias, online e perfil na tela do launcher
 
-### 1. A API mínima, em Node
+A API já serve os números. O que falta é o launcher consumi-los: hoje ele
+mostra o perfil com dados locais e não pergunta nada ao servidor além de
+"a porta responde?".
 
-**É o gargalo.** Notícias, jogadores online, contas cadastradas, perfil e
-saldo dependem dela. Enquanto não existir, nenhuma dessas telas sai do
-lugar.
+É o que faz o launcher parecer vivo em vez de uma tela com um botão.
 
-Quatro endereços bastam para começar: `/online`, `/contas`, `/noticias`,
-`/status`. Os dois primeiros são quase de graça, porque o emulador já tem
-um `/getonline` e a contagem de contas é uma consulta ao Mongo.
+### 2. Perfil e saldo, com a decisão de autenticação tomada
 
-Ela existe por um motivo de segurança, não de conforto: a porta 8081 do
-emulador não tem autenticação nenhuma, e quem a alcança entra como
-qualquer jogador, derruba quem está online e lê senhas. A API é o que
-permite servir informação sem expor aquela porta.
+Os dados existem e são exatamente os que o launcher precisa: `nick`,
+`experience`, `game_money`, `cry_money`, `crown_money`, `clan_name`. O
+que falta não é o dado, é **decidir como autenticar a consulta sem
+transportar senha em HTTP simples**.
 
-### 2. Notícias, online e perfil no launcher
-
-Direto sobre a API. É o que faz o launcher parecer vivo em vez de uma
-tela com um botão.
+Enquanto essa decisão não for tomada de propósito, a API não serve dado
+de conta nenhuma. Foi deixado assim de propósito, e não por esquecimento.
 
 ### 3. Manifesto, verificar e reparar
 
@@ -94,6 +91,8 @@ faz o jogo fechar sozinho sem explicação.
 
 Detalhe que decide o desenho: conferir hash de 5,5 GB leva minutos.
 Comparar o tamanho primeiro descarta a maioria sem ler o conteúdo.
+
+A infraestrutura HTTP já está de pé, então o manifesto é mais uma rota.
 
 ### 4. Atualizar o próprio launcher
 
@@ -115,9 +114,11 @@ própria. O detalhamento está no [ROADMAP](ROADMAP.md).
 
 ## Próximo passo concreto
 
-**Construir a API mínima.** Começar por `/online` e `/status`, que são os
-mais baratos e já dão o que mostrar na tela. Depois `/noticias`, que pode
-nascer como um JSON editado à mão.
+**Consumir a API no launcher.** Começar pelo contador de jogadores online
+e pelo estado do servidor na tela principal, que são os mais simples e já
+mudam a sensação de uso. Depois a área de avisos, lendo `/noticias`.
+
+A referência das rotas está em [API](API.md).
 
 ---
 

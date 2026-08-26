@@ -8,6 +8,12 @@ O que a investigação revelou, com o que foi verificado na prática e não dedu
 
 **Os servidores dedicados são o próprio `Game.exe`.** O `DedicatedServer.exe` é só um injetor: ele carrega a `CryDedicatedPatch.dll` e abre um `Game.exe` com `-dedicated`. Isso tem duas consequências que já morderam: a VPS precisa do jogo inteiro (5,5 GB), e qualquer código que conte processos por nome vai confundir os dedicados com o cliente.
 
+**O `GameStart_UID1.vbs` parou de funcionar quando a conta 1 virou conta fixa.** Ele usa o mecanismo de token temporario: chama `/settoken?id=1&token=12345` e abre o jogo com essa senha. Mas o `clients.js` procura em `localAccounts` **antes** dos tokens temporarios, entao a conta fixa vence e a senha `12345` e recusada com `Incorrect account or password`. O atalho continua no pacote e nao funciona mais para contas cadastradas.
+
+**A tabela de patentes vai ate 76, e nao ate 100.** O `ExpCurve.xml` do gamedata desta build define de `level1` a `level76`, e o canal `pvp_pro` cobre 26 a 76. Foram baixadas 100 insignias: as 24 ultimas nao aparecem nesta versao.
+
+**A conversao de experiencia para patente e uma busca linear na tabela.** O `scripts/tools.js` expoe `getLevelByExp`, que percorre a `ExpCurve` e devolve o ultimo nivel cuja exigencia e menor ou igual a experiencia do jogador. Quem for calcular patente fora do servidor precisa repetir essa regra, e nao inventar outra.
+
 **Os caches são pré-requisito, não opcionais.** Sem `shop`, `clan_list` e `missions_pve` gravados no MongoDB, o Masterserver sobe, conecta no banco e fica repetindo `Cache 'shop' get hash failed` para sempre. Nenhum canal aparece para o jogador.
 
 **Quem gera os caches é a ferramenta, e quem consome é o Masterserver.** O `Tools/Cache/index.js` grava no MongoDB; o Masterserver relê o banco **a cada 10 segundos** (`setTimeout(updateCache, 10000)` em `scripts/cache.js`), compara o hash e recarrega quando muda. Ele nunca gera nada. Isso significa que regravar o cache no banco basta: não é preciso reiniciar o Masterserver para ele enxergar.
@@ -31,6 +37,8 @@ O que a investigação revelou, com o que foi verificado na prática e não dedu
 ---
 
 ## Sobre segurança
+
+**As senhas dos jogadores vao em texto claro para o log.** O `clients.js:31` grava `AuthInfo login:X password:Y` a cada tentativa de entrada. Verificado: 16 ocorrencias em `_logs/xmpp.log` numa instalacao de teste. Quem tiver acesso ao log tem as senhas de todo mundo, e um log e o tipo de arquivo que se manda por WhatsApp quando alguem pede ajuda para diagnosticar.
 
 **A porta 8081 não tem autenticação nenhuma.** Quem a alcança consegue, sem senha: entrar como qualquer jogador (`/settoken`), ler login, **senha** e token de quem está online (`/getaccount`), e derrubar jogadores (`/kick`).
 
