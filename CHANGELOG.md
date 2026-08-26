@@ -7,11 +7,30 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 ## [Não publicado]
 
 ### Adicionado
-- Scripts do servidor passam a viver no repositório, em `servidor/`. Antes existiam apenas em disco, o que já causou a perda de um deles
-- `CONTRIBUTING`, `SECURITY`, `CODE_OF_CONDUCT`, templates de issue e de pull request
+
+**Botão de mostrar e ocultar a senha.** O `PasswordBox` do WPF não expõe o texto, então há um campo de texto no mesmo lugar e a troca é de qual dos dois aparece.
+
+**Tela de abertura com etapas e erro.** Ela mostra em que ponto está e, se a conexão falhar, apresenta a mensagem com um código (`WO-1001`, `WO-1002`) e os botões de tentar de novo ou seguir assim mesmo. Antes ela falhava em silêncio e abria a janela principal como se nada tivesse acontecido.
+
+**Idioma em português e inglês**, trocável sem reabrir o launcher.
+
+**Tela de conta e configurações**, com limpar login salvo, abrir a pasta de capturas, abrir o arquivo de configuração e trocar de conta. Acessível pelo perfil na barra ou pela tecla F2.
+
+**Scripts do servidor no repositório**, em `servidor/`. Antes existiam apenas em disco, o que já causou a perda de um deles.
+
+**`CONTRIBUTING`, `SECURITY`, `CODE_OF_CONDUCT`** e templates de issue e de pull request.
 
 ### Alterado
-- Projeto C# movido para `launcher/`, com o servidor ao lado em `servidor/`
+
+**A tela de login foi separada da tela principal.** O launcher espremia duas etapas numa tela só: o botão dizia "JOGAR" mas fazia login, e as configurações de conta ficavam acessíveis antes de qualquer autenticação, exibindo um login que ainda não tinha sido validado.
+
+Agora a tela de login sabe apenas usuário e senha, e seu botão diz "ENTRAR". A principal só existe para quem já entrou, e é onde ficam o perfil, o botão de jogar e as configurações da conta. Trocar de conta volta ao login sem fechar o launcher.
+
+**Projeto C# movido para `launcher/`**, com o servidor ao lado em `servidor/`.
+
+### Corrigido
+
+**O launcher encerrava sozinho ao trocar de janela.** Por padrão o WPF fecha o aplicativo quando a última janela some, e o fluxo tem instantes sem nenhuma janela aberta. Passou a usar encerramento explícito.
 
 ---
 
