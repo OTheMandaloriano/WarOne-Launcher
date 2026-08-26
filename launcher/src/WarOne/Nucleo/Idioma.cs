@@ -126,6 +126,10 @@ public static class Idioma
         // Rodapé
         ["rodape.configuracoes"]   = "configurações",
         ["rodape.build"]           = "build {0}",
+        // Perfil
+        ["perfil.patenteNumero"]   = "Patente {0}",
+        ["perfil.semPerfil"]       = "Personagem ainda não criado",
+        ["perfil.conectado"]       = "conectado",
     };
 
     private static readonly Dictionary<string, string> _en = new()
@@ -202,5 +206,8 @@ public static class Idioma
 
         ["rodape.configuracoes"]   = "settings",
         ["rodape.build"]           = "build {0}",
+        ["perfil.patenteNumero"]   = "Rank {0}",
+        ["perfil.semPerfil"]       = "Character not created yet",
+        ["perfil.conectado"]       = "signed in",
     };
 }

@@ -11,6 +11,7 @@ public partial class MainWindow : Window
     private readonly Servidor _servidor;
     private readonly Jogo _jogo;
     private readonly Sessao _sessao;
+    private readonly Perfil _perfil;
     private readonly System.Windows.Threading.DispatcherTimer _relogio;
     private CancellationTokenSource? _consultaEmAndamento;
     private bool _ocupado;
@@ -24,6 +25,14 @@ public partial class MainWindow : Window
 
         _config = config;
         _sessao = sessao;
+
+        // Enquanto a API nao existe, o perfil tem so o login. A patente de
+        // demonstracao serve para conferir o visual, e vem desligada.
+        _perfil = new Perfil
+        {
+            Login = sessao.Login,
+            Patente = config.PatenteDeDemonstracao > 0 ? config.PatenteDeDemonstracao : null
+        };
         _servidor = new Servidor(config);
         _jogo = new Jogo(config);
 
@@ -71,8 +80,28 @@ public partial class MainWindow : Window
     /// </summary>
     private void MostrarPerfil()
     {
-        NomeDoJogador.Text = _sessao.Login;
-        PatenteDoJogador.Text = Idioma.T("principal.conectado");
+        NomeDoJogador.Text = _perfil.TemPerfilDoJogo ? _perfil.Nome! : _perfil.Login;
+
+        // O avatar e decorativo enquanto nao ha um de verdade: sorteado da
+        // pasta, mas de forma estavel pelo login, para nao mudar a cada
+        // abertura e parecer defeito.
+        var avatar = ImagensDoPerfil.Avatar(_perfil.Login);
+        if (avatar is not null) Avatar.Source = avatar;
+
+        // Patente so aparece quando ela existe de verdade. Um numero
+        // inventado aqui seria pior que espaco vazio.
+        var insignia = ImagensDoPerfil.Insignia(_perfil.Patente);
+        if (insignia is not null)
+        {
+            Insignia.Source = insignia;
+            Insignia.Visibility = Visibility.Visible;
+            PatenteDoJogador.Text = NomesDePatente.Descrever(_perfil.Patente);
+        }
+        else
+        {
+            Insignia.Visibility = Visibility.Collapsed;
+            PatenteDoJogador.Text = Idioma.T("perfil.conectado");
+        }
     }
 
     // =====================================================================

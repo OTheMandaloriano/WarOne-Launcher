@@ -82,6 +82,15 @@ public sealed class Configuracao
     [JsonPropertyName("idioma")]
     public string Idioma { get; set; } = "pt";
 
+    
+    /// <summary>
+    /// Numero de patente usado so para conferir o visual enquanto a API
+    /// nao existe. Zero desliga: o launcher mostra o perfil como
+    /// realmente esta, sem patente. Nao inventa dado em producao.
+    /// </summary>
+    [JsonPropertyName("patenteDeDemonstracao")]
+    public int PatenteDeDemonstracao { get; set; } = 0;
+
     [JsonPropertyName("aparencia")]
     public Aparencia Aparencia { get; set; } = new();
 

@@ -1,0 +1,143 @@
+using System.IO;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using System.Windows.Media.Imaging;
+
+namespace WarOne.Nucleo;
+
+/// <summary>
+/// O que o launcher sabe sobre quem entrou.
+///
+/// Hoje sabemos apenas o login: nome e patente vivem no perfil do jogo,
+/// que só existe depois que a pessoa cria o personagem, e virão pela API.
+/// Por isso os campos são anuláveis, e a interface trata a ausência em vez
+/// de mostrar espaço vazio.
+/// </summary>
+public sealed class Perfil
+{
+    public required string Login { get; init; }
+
+    /// <summary>Nome no jogo. Nulo enquanto a API não existir.</summary>
+    public string? Nome { get; init; }
+
+    /// <summary>Número da patente, de 1 a 100. Nulo enquanto não soubermos.</summary>
+    public int? Patente { get; init; }
+
+    public bool TemPerfilDoJogo => !string.IsNullOrWhiteSpace(Nome);
+}
+
+/// <summary>
+/// Imagens do perfil: insígnia da patente e avatar.
+///
+/// Todas ficam em Recursos, fora do controle de versão, e são montadas
+/// pelo script ferramentas\baixar-assets.ps1. Sem elas o launcher abre
+/// igual, apenas sem as imagens.
+/// </summary>
+public static class ImagensDoPerfil
+{
+    private static string Pasta(string qual) =>
+        Path.Combine(AppContext.BaseDirectory, "Recursos", qual);
+
+    /// <summary>
+    /// Insígnia da patente. Devolve nulo se a patente for desconhecida ou
+    /// se o arquivo não estiver na máquina.
+    /// </summary>
+    public static BitmapImage? Insignia(int? patente)
+    {
+        if (patente is not int n || n < 1 || n > 100) return null;
+        var arquivo = Path.Combine(Pasta("patentes"), $"rank{n}.png");
+        return Tema.CarregarImagem(arquivo);
+    }
+
+    /// <summary>
+    /// Avatar do jogador.
+    ///
+    /// Enquanto não há avatar de verdade, sorteamos um da pasta, mas de
+    /// forma estável: o mesmo login sempre recebe o mesmo avatar. Um avatar
+    /// que muda a cada abertura pareceria defeito, não sorteio.
+    /// </summary>
+    public static BitmapImage? Avatar(string login)
+    {
+        try
+        {
+            var pasta = Pasta("avatares");
+            if (!Directory.Exists(pasta)) return null;
+
+            var arquivos = Directory.GetFiles(pasta)
+                .Where(f => f.EndsWith(".png", StringComparison.OrdinalIgnoreCase)
+                         || f.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase)
+                         || f.EndsWith(".jpeg", StringComparison.OrdinalIgnoreCase))
+                .OrderBy(f => f, StringComparer.OrdinalIgnoreCase)
+                .ToArray();
+
+            if (arquivos.Length == 0) return null;
+
+            // Hash do login em vez de sorteio: dá o mesmo resultado toda vez,
+            // nesta e em qualquer outra máquina.
+            var bytes = MD5.HashData(Encoding.UTF8.GetBytes(login ?? ""));
+            var indice = BitConverter.ToUInt32(bytes, 0) % (uint)arquivos.Length;
+
+            return Tema.CarregarImagem(arquivos[indice]);
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    public static BitmapImage? Moeda(string nome) =>
+        Tema.CarregarImagem(Path.Combine(Pasta("moedas"), $"{nome}.png"));
+
+    public static BitmapImage? Bandeira(string idioma) =>
+        Tema.CarregarImagem(Path.Combine(Pasta("bandeiras"),
+            idioma == Idioma.Ingles ? "us.png" : "br.png"));
+}
+
+/// <summary>
+/// Nomes das patentes, de um arquivo opcional Recursos\patentes.json.
+///
+/// Os nomes vivem nos arquivos de localização do cliente, que são
+/// protegidos e não abrem em ferramenta comum. Em vez de inventá-los,
+/// deixamos o arquivo de fora: sem ele, a interface mostra "Patente N",
+/// que é verdade. Com ele, mostra o nome.
+///
+/// Formato:  { "1": "Recruta", "50": "Sargento", ... }
+/// </summary>
+public static class NomesDePatente
+{
+    private static Dictionary<string, string>? _tabela;
+
+    public static string Descrever(int? patente)
+    {
+        if (patente is not int n) return "";
+
+        Carregar();
+        if (_tabela is not null && _tabela.TryGetValue(n.ToString(), out var nome) &&
+            !string.IsNullOrWhiteSpace(nome))
+        {
+            return nome;
+        }
+        return string.Format(Idioma.T("perfil.patenteNumero"), n);
+    }
+
+    private static void Carregar()
+    {
+        if (_tabela is not null) return;
+        _tabela = new Dictionary<string, string>();
+
+        try
+        {
+            var arquivo = Path.Combine(AppContext.BaseDirectory, "Recursos", "patentes.json");
+            if (!File.Exists(arquivo)) return;
+
+            var lida = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(arquivo));
+            if (lida is not null) _tabela = lida;
+        }
+        catch
+        {
+            // Arquivo mal formado não pode derrubar o launcher: fica sem
+            // nomes e mostra o número.
+        }
+    }
+}

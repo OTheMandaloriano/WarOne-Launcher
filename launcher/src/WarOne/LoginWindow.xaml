@@ -46,8 +46,18 @@
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                         <!-- Idioma fica aqui porque é a única configuração
                              que faz sentido antes de entrar. -->
-                        <Button x:Name="BotaoIdioma" Style="{StaticResource BotaoJanela}"
-                                Content="PT" Click="Idioma_Click" ToolTip="Idioma"/>
+                        <Button x:Name="BotaoIdioma" Style="{StaticResource BotaoBandeira}"
+                                Click="Idioma_Click" ToolTip="Idioma">
+                            <StackPanel Orientation="Horizontal">
+                                <Image x:Name="Bandeira" Width="20" Height="15"
+                                       Stretch="Uniform" Visibility="Collapsed"
+                                       Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="SiglaIdioma" Text="PT"
+                                           FontFamily="Segoe UI" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextoFraco}"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
                         <Button Style="{StaticResource BotaoJanela}" Content="&#x2500;"
                                 Click="Minimizar_Click" ToolTip="Minimizar"/>
                         <Button Style="{StaticResource BotaoFechar}" Content="&#x2715;"

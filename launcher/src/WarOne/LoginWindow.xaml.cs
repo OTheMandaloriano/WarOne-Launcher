@@ -67,7 +67,13 @@ public partial class LoginWindow : Window
         MarcadorLembrar.Content = Idioma.T("login.permanecer");
         TituloConfirmado.Text = Idioma.T("confirmado.titulo");
         DetalheConfirmado.Text = Idioma.T("confirmado.detalhe");
-        BotaoIdioma.Content = Idioma.Atual.ToUpperInvariant();
+        SiglaIdioma.Text = Idioma.Atual.ToUpperInvariant();
+        var bandeira = ImagensDoPerfil.Bandeira(Idioma.Atual);
+        if (bandeira is not null)
+        {
+            Bandeira.Source = bandeira;
+            Bandeira.Visibility = Visibility.Visible;
+        }
         AtualizarDicaDoOlho();
         if (!_ocupado) BotaoEntrar.Content = Idioma.T("login.entrar");
     }

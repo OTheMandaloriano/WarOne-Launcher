@@ -35,4 +35,16 @@
        execução o próprio launcher cria o arquivo com os valores padrão.
        O modelo comentado está em exemplos/launcher.config.json. -->
 
+
+  <!-- As imagens (patentes, avatares, moedas, bandeiras) sao arte de
+       terceiros e ficam fora do repositorio. O build copia o que estiver
+       na pasta, e o launcher trata a ausencia de cada uma. Quem clona roda
+       ferramentas\baixar-assets.ps1 para monta-la. -->
+  <ItemGroup>
+    <None Include="Recursos\**\*" Exclude="Recursos\app.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>Recursos\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </None>
+  </ItemGroup>
+
 </Project>

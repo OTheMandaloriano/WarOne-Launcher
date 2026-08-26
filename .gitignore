@@ -50,4 +50,21 @@ desktop.ini
 #  Hoje é arte de terceiros (Crytek e Level Up), usada temporariamente.
 #  O build funciona sem ele: o csproj só o usa se existir.
 # ---------------------------------------------------------------------
-Recursos/app.ico
+**/Recursos/app.ico
+
+# ---------------------------------------------------------------------
+#  Imagens do launcher
+#
+#  Patentes, avatares, icones de moeda e bandeiras sao arte de
+#  terceiros. Ficam fora do repositorio e sao montadas pelo script
+#  ferramentas/baixar-assets.ps1. O launcher trata a ausencia de cada
+#  uma, entao um clone limpo compila e roda sem elas.
+# ---------------------------------------------------------------------
+**/Recursos/patentes/
+**/Recursos/avatares/
+**/Recursos/moedas/
+**/Recursos/bandeiras/
+**/Recursos/patentes.json
+
+# Registro de falhas, gerado em execucao
+erro.log

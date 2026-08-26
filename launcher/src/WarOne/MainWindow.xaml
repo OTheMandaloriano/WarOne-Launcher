@@ -49,16 +49,33 @@
                         <Button x:Name="BotaoPerfil" Style="{StaticResource BotaoPerfil}"
                                 Click="Perfil_Click" Margin="0,0,4,0">
                             <StackPanel Orientation="Horizontal">
+                                <!-- Avatar. Sem imagem na pasta Recursos, some
+                                     e o resto continua no lugar. -->
+                                <Border x:Name="MolduraAvatar" Width="34" Height="34"
+                                        Background="{DynamicResource SuperficieAlta}"
+                                        BorderBrush="{DynamicResource Linha}" BorderThickness="1"
+                                        CornerRadius="2" Margin="0,0,10,0"
+                                        VerticalAlignment="Center" ClipToBounds="True">
+                                    <Image x:Name="Avatar" Stretch="UniformToFill"/>
+                                </Border>
+
                                 <StackPanel VerticalAlignment="Center" Margin="0,0,9,0">
                                     <TextBlock x:Name="NomeDoJogador" Text="—"
                                                FontFamily="Segoe UI" FontSize="12" FontWeight="SemiBold"
                                                Foreground="{DynamicResource Texto}"
                                                HorizontalAlignment="Right"/>
-                                    <TextBlock x:Name="PatenteDoJogador" Text="conectado"
-                                               FontFamily="Segoe UI" FontSize="10"
-                                               Foreground="{DynamicResource Acento}"
-                                               HorizontalAlignment="Right"/>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                                                Margin="0,1,0,0">
+                                        <Image x:Name="Insignia" Height="15" MaxWidth="22"
+                                               Stretch="Uniform" Visibility="Collapsed"
+                                               Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="PatenteDoJogador" Text="conectado"
+                                                   FontFamily="Segoe UI" FontSize="10"
+                                                   Foreground="{DynamicResource Acento}"
+                                                   VerticalAlignment="Center"/>
+                                    </StackPanel>
                                 </StackPanel>
+
                                 <TextBlock Text="&#x203A;" VerticalAlignment="Center"
                                            FontFamily="Segoe UI" FontSize="16"
                                            Foreground="{DynamicResource TextoFraco}"/>

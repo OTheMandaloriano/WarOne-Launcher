@@ -263,6 +263,28 @@
         </Style>
 
         <!-- ================================================================
+             Seletor de idioma, com bandeira
+             ================================================================ -->
+        <Style x:Key="BotaoBandeira" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="borda" Background="Transparent" CornerRadius="2" Padding="11,0">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="borda" Property="Background" Value="#22FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ================================================================
              Perfil na barra de título: abre a conta e as configurações
              ================================================================ -->
         <Style x:Key="BotaoPerfil" TargetType="Button">

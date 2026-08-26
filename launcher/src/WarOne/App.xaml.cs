@@ -5,9 +5,44 @@ namespace WarOne;
 
 public partial class App : Application
 {
-    protected override async void OnStartup(StartupEventArgs e)
+    protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+
+        // Uma falha silenciosa e a pior forma de erro: a janela nao abre e
+        // ninguem sabe por que. Qualquer excecao nao tratada vira uma
+        // mensagem na tela e uma linha em erro.log, ao lado do executavel.
+        DispatcherUnhandledException += (_, args) =>
+        {
+            RegistrarFalha(args.Exception);
+            args.Handled = true;
+            Shutdown();
+        };
+        AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+            RegistrarFalha(args.ExceptionObject as Exception);
+
+        Iniciar(e);
+    }
+
+    private static void RegistrarFalha(Exception? erro)
+    {
+        if (erro is null) return;
+        try
+        {
+            var arquivo = System.IO.Path.Combine(AppContext.BaseDirectory, "erro.log");
+            System.IO.File.AppendAllText(arquivo,
+                $"{DateTime.Now:yyyy-MM-dd HH:mm:ss}  {erro}{Environment.NewLine}{Environment.NewLine}");
+            MessageBox.Show(
+                $"O launcher encontrou um erro e vai fechar.{Environment.NewLine}{Environment.NewLine}" +
+                $"{erro.Message}{Environment.NewLine}{Environment.NewLine}" +
+                $"Detalhes em: {arquivo}",
+                "WarOne", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+        catch { }
+    }
+
+    private async void Iniciar(StartupEventArgs e)
+    {
 
         // Por padrão o WPF encerra o aplicativo quando a última janela
         // fecha. Como o fluxo troca de janela (abertura, login, principal),
