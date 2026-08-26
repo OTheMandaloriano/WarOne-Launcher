@@ -46,7 +46,8 @@ public sealed class Jogo(Configuracao config)
         if (senha.Contains('~'))
             return new ResultadoDeAbertura(false, "A senha não pode conter o caractere ~");
 
-        var argumentos = string.Join(' ',
+        var partes = new List<string>
+        {
             "-devmode",
             "-uid", login,
             "-token", $"{config.VersaoDoJogo}~{senha}",
@@ -54,7 +55,19 @@ public sealed class Jogo(Configuracao config)
             "+online_server_port", config.Porta.ToString(),
             "+online_check_certificate", "0",
             "+online_use_tls", "1",
-            "+online_use_protect", "0");
+            "+online_use_protect", "0"
+        };
+
+        // O modo janela derruba o jogo ao abrir nesta build, e com
+        // frequência: medido em 5 de 7 aberturas, contra 0 de 7 em tela
+        // cheia. O motivo está em Configuracao.AbrirEmTelaCheia.
+        if (config.AbrirEmTelaCheia)
+        {
+            partes.Add("+r_Fullscreen");
+            partes.Add("1");
+        }
+
+        var argumentos = string.Join(' ', partes);
 
         try
         {

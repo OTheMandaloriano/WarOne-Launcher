@@ -138,6 +138,32 @@
                     </StackPanel>
                 </Button>
 
+                <Button x:Name="BotaoAjustesDoJogo" Style="{StaticResource BotaoLinha}"
+                        Click="AjustesDoJogo_Click" Margin="0,8,0,0">
+                    <StackPanel>
+                        <TextBlock x:Name="TituloAjustesDoJogo" Text="Ajustes salvos do jogo"
+                                   FontFamily="Segoe UI" FontSize="12.5"
+                                   Foreground="{DynamicResource Texto}"/>
+                        <TextBlock x:Name="SubAjustesDoJogo" Text="Abre a pasta onde o jogo guarda ajustes e cache"
+                                   FontFamily="Segoe UI" FontSize="11"
+                                   Foreground="{DynamicResource TextoFraco}" Margin="0,3,0,0"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="BotaoLimparAjustes" Style="{StaticResource BotaoLinha}"
+                        Click="LimparAjustes_Click" Margin="0,8,0,0">
+                    <StackPanel>
+                        <TextBlock x:Name="TituloLimparAjustes" Text="Limpar os ajustes salvos"
+                                   FontFamily="Segoe UI" FontSize="12.5"
+                                   Foreground="{DynamicResource Texto}"/>
+                        <TextBlock x:Name="SubLimparAjustes" Text="Use se o jogo travar ao abrir. O jogo recria tudo."
+                                   FontFamily="Segoe UI" FontSize="11"
+                                   Foreground="{DynamicResource TextoFraco}" Margin="0,3,0,0"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Button>
+
                 <Button x:Name="BotaoTrocarConta" Style="{StaticResource BotaoLinhaPerigo}"
                         Click="TrocarConta_Click" Margin="0,8,0,0">
                     <StackPanel>

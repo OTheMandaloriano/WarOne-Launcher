@@ -49,6 +49,10 @@ Agora a tela de login sabe apenas usuário e senha, e seu botão diz "ENTRAR". A
 
 ### Corrigido
 
+**O jogo abre em tela cheia**, e isso deixou de ser detalhe visual: medido com a pasta de ajustes zerada, tela cheia travou 0 de 7 aberturas e modo janela travou 5 de 7. Alt+Enter durante o jogo cai no mesmo caminho e a escolha fica salva, entao a abertura seguinte ja nasce quebrada. Configuravel por `abrirEmTelaCheia`, para quem tiver outra placa.
+
+**Botoes para abrir e limpar os ajustes salvos do jogo**, nas configuracoes. Aquela pasta acumula e chega a impedir o jogo de abrir: com ela cheia, 6 de 6 aberturas travaram; recriada, 7 de 7 funcionaram. O botao mostra quantos arquivos ha, quanto ocupam e, quando ha coisa velha, de quantos dias atras. A confirmacao diz o que se perde (preferencias locais) e o que nao se perde (conta, perfil e progresso, que ficam no servidor).
+
 **Investigado o travamento do jogo ao abrir.** O motivo esta no driver grafico, nao no launcher nem na instalacao: violacao de acesso lendo ponteiro nulo, com `igd9dxva32.dll` (o DirectX 9 da Intel) no topo da pilha. E intermitente, cerca de uma falha a cada tres a cinco aberturas.
 
 Uma correcao anterior, que deixava o `game.cfg` vazio e somente-leitura, foi **revertida**: os testes mostraram que ele nao era a causa, e ela custava as configuracoes do jogador sem resolver nada. O levantamento completo, com tudo que foi descartado e como, esta em `docs/DESCOBERTAS.md`.

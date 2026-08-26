@@ -40,6 +40,16 @@ O topo da pilha e `igd9dxva32.dll`, o driver DirectX 9 da Intel, com `igc32.dll`
 
 **Os arquivos de configuracao do usuario sao cifrados nesta build.** Tanto o `game.cfg` quanto o `Profiles\defaultttributes.xml` sao binarios do primeiro ao ultimo byte, enquanto no Warchaos, que roda o mesmo motor, sao texto puro. Isso importa ao diagnosticar: "cheio de bytes nao-imprimiveis" nao prova corrupcao aqui.
 
+**O modo janela derruba o jogo ao abrir; tela cheia nao.** Medido com a pasta de ajustes zerada, alternando os modos a cada rodada para o tempo nao favorecer nenhum: **tela cheia 0 de 7 travaram; janela 5 de 7**. Bate com o que o minidump aponta, porque trocar de modo obriga o DirectX 9 a recriar o device grafico, e e ali que o ponteiro volta nulo.
+
+Importa saber que **Alt+Enter durante o jogo cai no mesmo caminho, e a escolha fica salva**: depois disso a proxima abertura ja nasce em modo janela e trava. Quem nao souber disso vai achar que o jogo quebrou sozinho.
+
+O launcher passou a abrir em tela cheia por padrao, com `abrirEmTelaCheia` no `launcher.config.json` para quem tiver outra placa e quiser janela.
+
+**A pasta de ajustes salvos acumula e chega a impedir o jogo de abrir.** Ela fica em `Saved Games\My Games\Warface` e nao e limpa por ninguem. Nesta maquina tinha 1096 arquivos, o mais antigo de dois meses antes, misturando ajustes de outras instalacoes do mesmo jogo, cache de shaders e respostas antigas do servidor.
+
+Medido: **com essa pasta, 6 de 6 aberturas travaram, em qualquer modo de video**; recriada do zero, 7 de 7 funcionaram em tela cheia. Nada ali e insubstituivel: o jogo recria tudo, e conta, perfil e progresso vivem no servidor. O launcher ganhou botao para abrir e para limpar essa pasta, com o aviso do que se perde.
+
 **O `GameStart_UID1.vbs` parou de funcionar quando a conta 1 virou conta fixa.** Ele usa o mecanismo de token temporario: chama `/settoken?id=1&token=12345` e abre o jogo com essa senha. Mas o `clients.js` procura em `localAccounts` **antes** dos tokens temporarios, entao a conta fixa vence e a senha `12345` e recusada com `Incorrect account or password`. O atalho continua no pacote e nao funciona mais para contas cadastradas.
 
 **A tabela de patentes vai ate 76, e nao ate 100.** O `ExpCurve.xml` do gamedata desta build define de `level1` a `level76`, e o canal `pvp_pro` cobre 26 a 76. Foram baixadas 100 insignias: as 24 ultimas nao aparecem nesta versao.

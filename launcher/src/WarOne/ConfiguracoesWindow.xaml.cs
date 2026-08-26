@@ -46,6 +46,10 @@ public partial class ConfiguracoesWindow : Window
         SubCapturas.Text = Idioma.T("config.capturasSub");
         TituloArquivo.Text = Idioma.T("config.arquivo");
         SubArquivo.Text = Idioma.T("config.arquivoSub");
+        TituloAjustesDoJogo.Text = Idioma.T("config.ajustes");
+        SubAjustesDoJogo.Text = Idioma.T("config.ajustesSub");
+        TituloLimparAjustes.Text = Idioma.T("config.ajustesLimpar");
+        AtualizarResumoDosAjustes();
         TituloTrocarConta.Text = Idioma.T("config.trocarConta");
         SubTrocarConta.Text = Idioma.T("config.trocarContaSub");
         BotaoFechar.Content = Idioma.T("config.fechar");
@@ -117,6 +121,64 @@ public partial class ConfiguracoesWindow : Window
 
     private void Arquivo_Click(object sender, RoutedEventArgs e) =>
         Abrir(Configuracao.CaminhoDoArquivo);
+
+    private void AjustesDoJogo_Click(object sender, RoutedEventArgs e)
+    {
+        if (!AjustesDoJogo.Abrir())
+            Recado(Idioma.T("config.ajustesNaoAchei"), erro: true);
+    }
+
+    private void LimparAjustes_Click(object sender, RoutedEventArgs e)
+    {
+        var (arquivos, bytes) = AjustesDoJogo.Medir();
+        if (arquivos == 0)
+        {
+            Recado(Idioma.T("config.ajustesJaVazio"));
+            return;
+        }
+
+        // Quem clica sem ler precisa saber o que sai e o que fica. Uma
+        // pergunta "tem certeza?" sozinha não ajuda ninguém a decidir.
+        var mb = bytes / 1024.0 / 1024.0;
+        var resposta = MessageBox.Show(
+            string.Format(Idioma.T("config.ajustesConfirmar"), arquivos, mb),
+            Idioma.T("config.ajustesLimpar"),
+            MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+        if (resposta != MessageBoxResult.Yes) return;
+
+        if (AjustesDoJogo.Limpar() is null)
+        {
+            Recado(Idioma.T("config.ajustesFalhou"), erro: true);
+            return;
+        }
+
+        Recado(Idioma.T("config.ajustesLimpos"));
+        AtualizarResumoDosAjustes();
+    }
+
+    /// <summary>
+    /// Mostra quanto a pasta ocupa e, quando ela está velha, há quantos
+    /// dias. A idade é o que denuncia acúmulo: uma pasta saudável tem a
+    /// idade da instalação, não de meses atrás.
+    /// </summary>
+    private void AtualizarResumoDosAjustes()
+    {
+        var (arquivos, bytes) = AjustesDoJogo.Medir();
+        if (arquivos == 0)
+        {
+            SubLimparAjustes.Text = Idioma.T("config.ajustesVazioSub");
+            return;
+        }
+
+        var mb = bytes / 1024.0 / 1024.0;
+        var antigo = AjustesDoJogo.MaisAntigo();
+        var dias = antigo is null ? 0 : (int)(DateTime.Now - antigo.Value).TotalDays;
+
+        SubLimparAjustes.Text = dias >= 30
+            ? string.Format(Idioma.T("config.ajustesAntigos"), arquivos, mb, dias)
+            : string.Format(Idioma.T("config.ajustesResumo"), arquivos, mb);
+    }
 
     private void TrocarConta_Click(object sender, RoutedEventArgs e)
     {

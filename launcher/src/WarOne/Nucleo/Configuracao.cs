@@ -91,6 +91,25 @@ public sealed class Configuracao
     [JsonPropertyName("patenteDeDemonstracao")]
     public int PatenteDeDemonstracao { get; set; } = 0;
 
+    /// <summary>
+    /// Abre o jogo em tela cheia.
+    ///
+    /// Não é preferência estética: nesta build o modo janela derruba o jogo
+    /// ao abrir, e com frequência. Medido aqui, com a configuração do jogo
+    /// zerada: em tela cheia, 0 de 7 aberturas travaram; em janela, 5 de 7.
+    ///
+    /// O travamento é no driver gráfico, não no jogo em si: violação de
+    /// acesso lendo ponteiro nulo, com o DirectX 9 da Intel no topo da
+    /// pilha. Alternar com Alt+Enter enquanto joga cai no mesmo caminho, e
+    /// a escolha fica salva, então a próxima abertura já nasce quebrada.
+    ///
+    /// Fica configurável porque em outra máquina, com outra placa, o modo
+    /// janela pode funcionar sem problema. O padrão protege quem não sabe
+    /// disso.
+    /// </summary>
+    [JsonPropertyName("abrirEmTelaCheia")]
+    public bool AbrirEmTelaCheia { get; set; } = true;
+
     [JsonPropertyName("aparencia")]
     public Aparencia Aparencia { get; set; } = new();
 
