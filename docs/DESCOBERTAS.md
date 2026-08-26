@@ -10,6 +10,14 @@ O que a investigação revelou, com o que foi verificado na prática e não dedu
 
 **Os caches são pré-requisito, não opcionais.** Sem `shop`, `clan_list` e `missions_pve` gravados no MongoDB, o Masterserver sobe, conecta no banco e fica repetindo `Cache 'shop' get hash failed` para sempre. Nenhum canal aparece para o jogador.
 
+**Quem gera os caches é a ferramenta, e quem consome é o Masterserver.** O `Tools/Cache/index.js` grava no MongoDB; o Masterserver relê o banco **a cada 10 segundos** (`setTimeout(updateCache, 10000)` em `scripts/cache.js`), compara o hash e recarrega quando muda. Ele nunca gera nada. Isso significa que regravar o cache no banco basta: não é preciso reiniciar o Masterserver para ele enxergar.
+
+**São quatro caches, e não três.** O Masterserver espera `shop`, `clan_list`, `missions_pve` e `performance`. A ferramenta só sabe gerar três: não existe `performance.js`. Ele aparece assim mesmo porque `Tools/Cache/missions_pve.js:297` o cria vazio como efeito colateral. Depois, `set_rewards_info.js` o alimenta conforme as partidas PvE acontecem. Gerar o `missions_pve` cobre os dois, mas isso é consequência, não desenho: quem mexer nessa parte precisa saber.
+
+**Os `TimerCache` não são alternativa aos `Cache`, são o modo contínuo.** O guia original apresenta os dois com um "ou", como se fossem equivalentes. Não são: o `TimerCache` é o mesmo comando dentro de um laço infinito. O do `clan_list` repete a cada **240 segundos**, e o do `missions_pve` a cada **7200**. Gerar uma vez só, como os nossos scripts fazem, deixa o ranking de clãs congelado no estado da geração inicial. Não quebra nada, e por isso passa despercebido.
+
+**O `TimerCache` das missões PvE aponta para o locale errado.** Ele roda com `locale="ru"`, enquanto o `Cache` equivalente usa `locale="br"`. Quem seguir o guia e escolher a variante com timer gera cache para o locale russo, que o Masterserver brasileiro não lê.
+
 **A ordem de inicialização do README original não funciona.** O correto é: MongoDB, XmppServerTcp, componentes, caches, Masterservers, dedicados.
 
 **As portas 66001 e 67001 do `DedicatedServersStart.bat` são inválidas.** O máximo é 65535, então elas sofrem truncamento de 16 bits. Verificado na prática: `66001` abriu a porta **465**. Os scripts usam 64001 a 64004.

@@ -36,6 +36,28 @@ confirmação. Falta apertar F2 à mão uma vez.
 
 ---
 
+## Lacuna conhecida: os caches nunca são renovados
+
+Os scripts geram `shop`, `clan_list` e `missions_pve` uma vez, na
+primeira subida, e nunca mais. O material original oferece uma variante
+`TimerCache` que repete a geração em laço: a cada 240 segundos para o
+`clan_list` e a cada 7200 para o `missions_pve`. O guia apresenta as duas
+com um "ou", como se fossem equivalentes, e não são.
+
+**A consequência prática:** o ranking de clãs fica congelado no estado da
+geração inicial. Hoje isso não aparece, porque ainda não há clãs. Vai
+aparecer no dia em que houver.
+
+Não quebra nada, e é por isso que passa despercebido. O detalhe técnico
+está em [DESCOBERTAS](DESCOBERTAS.md), inclusive o fato de o
+`TimerCache` das missões apontar para o locale russo.
+
+**O que resolve:** o Masterserver relê o banco a cada 10 segundos, então
+basta regravar o cache para ele recarregar sozinho. Não é preciso
+reiniciar nada.
+
+---
+
 ## O que falta, em ordem
 
 A ordem não é gosto: quase tudo que falta depende da mesma peça, e ela
