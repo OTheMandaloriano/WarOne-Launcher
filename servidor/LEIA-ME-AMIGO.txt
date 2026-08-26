@@ -1,0 +1,91 @@
+========================================================================
+  WARFACE - COMO ENTRAR NO SERVIDOR
+========================================================================
+
+Você recebeu dois pacotes:
+
+  1. Warface-Cliente.zip   (grande, cerca de 5 GB) - o jogo em si
+  2. Warface-Amigo.zip     (pequeno) - estes arquivos aqui
+
+E deve ter recebido também um arquivo chamado CONECTAR.vbs, com o seu
+login e a sua senha já dentro dele.
+
+
+------------------------------------------------------------------------
+  PASSO 1 - Instalar o jogo
+------------------------------------------------------------------------
+
+Extraia o Warface-Cliente.zip para onde quiser. Um bom lugar:
+
+    C:\Warface\
+
+Depois de extrair, você deve ter a pasta:
+
+    C:\Warface\Bin32Release\
+
+Confira se dentro dela existe o arquivo Game.exe. Se existir, deu certo.
+
+Atenção: não deixe a pasta dentro de "Arquivos de Programas" nem no
+OneDrive. O jogo escreve arquivos na própria pasta e essas duas pastas
+costumam bloquear isso.
+
+
+------------------------------------------------------------------------
+  PASSO 2 - Ajustar o arquivo hosts (uma vez só)
+------------------------------------------------------------------------
+
+Clique com o botão direito em AJUSTAR-HOSTS.bat e escolha
+"Executar como administrador".
+
+Isso faz o jogo abrir rápido. Sem esse passo, o cliente fica tentando
+falar com os servidores antigos da Level Up, que não existem mais, e
+demora muito na tela inicial ou trava.
+
+O script faz um backup antes de mexer em qualquer coisa. Para desfazer,
+existe a opção -Desfazer.
+
+
+------------------------------------------------------------------------
+  PASSO 3 - Colocar o seu atalho de conexão
+------------------------------------------------------------------------
+
+Copie o arquivo CONECTAR.vbs que você recebeu para dentro da pasta:
+
+    C:\Warface\Bin32Release\
+
+Ele precisa ficar exatamente nessa pasta, ao lado do Game.exe.
+
+
+------------------------------------------------------------------------
+  PASSO 4 - Jogar
+------------------------------------------------------------------------
+
+Clique duas vezes no CONECTAR.vbs.
+
+Na primeira vez o jogo demora um pouco para abrir, e você vai criar seu
+personagem. Nas próximas, é só clicar no mesmo arquivo.
+
+
+------------------------------------------------------------------------
+  SE NÃO FUNCIONAR
+------------------------------------------------------------------------
+
+O jogo abre e volta para a área de trabalho:
+    Instale o "Visual C++ 2010 Redistributable (x86)" e o DirectX 9.
+    O jogo é de 2015 e precisa dessas duas coisas.
+    A versão x86 (32 bits) é a certa, mesmo que o seu Windows seja 64.
+
+Diz que não conseguiu conectar:
+    O servidor pode estar desligado. Pergunte ao dono.
+
+Entra no lobby mas a partida não abre:
+    Avise o dono do servidor: é uma configuração do lado dele
+    (o endereço que o servidor informa para as partidas).
+
+O antivírus reclama do CONECTAR.vbs:
+    É um arquivo de texto de 3 linhas que só abre o jogo com os seus
+    dados de login. Você pode abrir com o Bloco de Notas e conferir.
+
+Nada disso resolveu:
+    Mande para o dono do servidor o arquivo Game.log, que fica na pasta
+    C:\Warface\ (um nível acima de Bin32Release).
