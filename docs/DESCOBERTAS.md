@@ -50,6 +50,10 @@ Medido: **com o hook, 5 de 7 aberturas em modo janela travaram; sem ele, 14 de 1
 
 **O `GameStart_UID1.vbs` parou de funcionar quando a conta 1 virou conta fixa.** Ele usa o mecanismo de token temporario: chama `/settoken?id=1&token=12345` e abre o jogo com essa senha. Mas o `clients.js` procura em `localAccounts` **antes** dos tokens temporarios, entao a conta fixa vence e a senha `12345` e recusada com `Incorrect account or password`. O atalho continua no pacote e nao funciona mais para contas cadastradas.
 
+**Os nomes das patentes nao saem do jogo.** Eles estao no `Game/Localized/BrazilianPortuguese.pak`, e esse arquivo e **cifrado**, nao so comprimido: ele tem um fim de diretorio ZIP valido, anunciando 4710 entradas, mas tanto os dados quanto o proprio diretorio central estao ilegiveis. E por isso que o jogo precisa do "PakBypass" para le-lo.
+
+Procurado tambem em UTF-8 e UTF-16 nos 60 MB iniciais, e no gamedata do servidor: nada. Sem a chave, a unica saida e digitar os nomes, e para isso existe o `Recursos/patentes.json`, cujo modelo esta em `launcher/exemplos/patentes.json` com as 76 entradas que o jogo realmente tem.
+
 **A tabela de patentes vai ate 76, e nao ate 100.** O `ExpCurve.xml` do gamedata desta build define de `level1` a `level76`, e o canal `pvp_pro` cobre 26 a 76. Foram baixadas 100 insignias: as 24 ultimas nao aparecem nesta versao.
 
 **A conversao de experiencia para patente e uma busca linear na tabela.** O `scripts/tools.js` expoe `getLevelByExp`, que percorre a `ExpCurve` e devolve o ultimo nivel cuja exigencia e menor ou igual a experiencia do jogador. Quem for calcular patente fora do servidor precisa repetir essa regra, e nao inventar outra.
@@ -84,13 +88,22 @@ O `Game.exe` importa o `CrashRpt1402.dll`, que nao pode sair, mas **nao** cita o
 
 O custo e perder os minidumps, que sao o que permite diagnosticar um travamento.
 
-**Na instalacao de desenvolvimento ele foi removido**, e esta guardado em `<project-workspace>\_referencia-originalemovidos-da-instalacao\`. **No pacote do cliente ele continua**, porque na maquina de um amigo o minidump e a unica pista quando algo trava: ali a tela chata vale o preco, aqui nao.
+**Na instalacao de desenvolvimento ele foi removido**, e esta guardado em `<project-workspace>\_referencia-original
+emovidos-da-instalacao\`. **No pacote do cliente ele continua**, porque na maquina de um amigo o minidump e a unica pista quando algo trava: ali a tela chata vale o preco, aqui nao.
 
 **Nao da para apontar os relatorios para um servidor nosso.** Parecia possivel, porque o `system.cfg` tem `sys_crashserver_url` na linha 181. Testado: subi um receptor HTTP proprio, apontei a linha para ele e provoquei um travamento com o hook antigo. **Nada chegou**, embora o receptor respondesse a um teste manual.
 
 O motivo aparece na busca: `sys_crashserver_url`, `crashfix` e `<internal-endpoint>` **nao existem em binario nenhum** do jogo, nem em ASCII nem em UTF-16. Aquela linha e resto de configuracao que ninguem le mais. A URL real esta compilada dentro do executavel, provavelmente cifrada pela protecao da StarForce, e mudar isso exigiria editar o binario.
 
 Se um dia quisermos receber travamentos dos jogadores, o caminho e outro: o launcher enviar o minidump, que ele consegue achar em `%LOCALAPPDATA%\CrashRpt`, para uma rota da nossa API.
+
+**Existem dois "admin" no servidor, e eles nao tem nada a ver um com o outro.**
+
+O primeiro esta no `config.js` do XmppServerTcp, como `"admin": true`. Ele libera **uma coisa so**: desconectar jogador pelo `xmpp_kick` (`k01.js:393`). Quem o tem e a conta de servico `masterserver`, que e o proprio servidor falando consigo mesmo. **Nenhuma conta de jogador tem**, nem a 1: no config ela aparece com `"admin": false`.
+
+O segundo esta no `admin_cmd.js` do Masterserver e e o que importa para gente: e ele que libera os comandos no jogo (`ban`, `kick`, `giveitem`, `observer`, `screen`).
+
+**Entre a conta 1 e a 2 nao ha diferenca nenhuma.** E uma unica verificacao, no `admin_cmd.js:436`, que aceita as duas igualmente e expulsa qualquer outra. Nao existe hierarquia, nivel de acesso nem comando reservado a uma delas. Quem procurar um "dono" e um "moderador" nao vai achar: sao dois logins com o mesmo poder.
 
 **As contas de login `1` e `2` sao administradores, e isso esta fixo no codigo.** O `admin_cmd.js:436` decide assim: se o login nao for "1" nem "2", quem tentou um comando e expulso do servidor. Nao ha campo de permissao no perfil nem no banco.
 
