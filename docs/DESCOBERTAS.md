@@ -82,7 +82,9 @@ Medido: **com o hook, 5 de 7 aberturas em modo janela travaram; sem ele, 14 de 1
 
 O `Game.exe` importa o `CrashRpt1402.dll`, que nao pode sair, mas **nao** cita o `CrashSender1402.exe`. Renomeando so o enviador, verificado com travamentos provocados de proposito: nenhuma tela apareceu, nenhum relatorio ficou pendente, e o jogo continuou normal.
 
-O custo e perder os minidumps, que sao o que permite diagnosticar um travamento. Para devolver, basta renomear de volta.
+O custo e perder os minidumps, que sao o que permite diagnosticar um travamento.
+
+**Na instalacao de desenvolvimento ele foi removido**, e esta guardado em `<project-workspace>\_referencia-originalemovidos-da-instalacao\`. **No pacote do cliente ele continua**, porque na maquina de um amigo o minidump e a unica pista quando algo trava: ali a tela chata vale o preco, aqui nao.
 
 **Nao da para apontar os relatorios para um servidor nosso.** Parecia possivel, porque o `system.cfg` tem `sys_crashserver_url` na linha 181. Testado: subi um receptor HTTP proprio, apontei a linha para ele e provoquei um travamento com o hook antigo. **Nada chegou**, embora o receptor respondesse a um teste manual.
 
