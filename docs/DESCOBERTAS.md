@@ -78,6 +78,16 @@ Medido: **com o hook, 5 de 7 aberturas em modo janela travaram; sem ele, 14 de 1
 
 ## Sobre segurança
 
+**As contas de login `1` e `2` sao administradores, e isso esta fixo no codigo.** O `admin_cmd.js:436` decide assim: se o login nao for "1" nem "2", quem tentou um comando e expulso do servidor. Nao ha campo de permissao no perfil nem no banco.
+
+Duas consequencias praticas. A conta 2, que o CRIAR-CONTA gera como qualquer outra, **nasce com poder de administrador**: pode banir, expulsar, dar itens e ligar modo observador. Entregar o login 2 para um amigo e entregar o servidor. E mudar isso exige editar o emulador, porque o numero esta escrito no meio da funcao.
+
+**O anticheat existe no codigo e nao faz nada.** O `send_anticheat_report.js` tem o corpo inteiro comentado: recebe o relatorio do dedicado, responde "ok" e descarta. O `anticheat_configuration.xml` que o servidor deveria enviar ao cliente nao existe no gamedata, e o `gameroom.js:717` o le dentro de um try/catch vazio, entao a configuracao vai em branco. A pasta `anticheat_report/` nunca foi criada.
+
+**Nenhum dos binarios de nome estranho e anticheat.** O `ocevogyv.dll` (9,8 MB) e da Protection Technology, Ltd., a empresa da StarForce: e protecao anti-pirataria do executavel. O `crisprmf.dll` e da Crisp Thinking, que faz moderacao de conteudo, ou seja, filtro de chat. O `pcnsl.exe` se identifica como "User Interface Application" da Crytek.
+
+**O que sobra de verdade contra trapaca:** o banimento por hardware (`hwban`), que funciona (o cliente manda um hw_id no join_channel e o servidor expulsa 30 segundos depois se ele estiver na lista), os comandos manuais `ban`, `kick` e `observer`, e a validacao de acerto no servidor dedicado, que o CryDedicatedPatch traz como "Hit Fix" e "MultiHit Fix".
+
 **As senhas dos jogadores vao em texto claro para o log.** O `clients.js:31` grava `AuthInfo login:X password:Y` a cada tentativa de entrada. Verificado: 16 ocorrencias em `_logs/xmpp.log` numa instalacao de teste. Quem tiver acesso ao log tem as senhas de todo mundo, e um log e o tipo de arquivo que se manda por WhatsApp quando alguem pede ajuda para diagnosticar.
 
 **A porta 8081 não tem autenticação nenhuma.** Quem a alcança consegue, sem senha: entrar como qualquer jogador (`/settoken`), ler login, **senha** e token de quem está online (`/getaccount`), e derrubar jogadores (`/kick`).
