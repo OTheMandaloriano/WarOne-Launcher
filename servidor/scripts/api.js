@@ -18,6 +18,8 @@
 // Uso: node _api.js [porta] [locale] [versao]
 
 const http = require("http");
+const https = require("https");
+const crypto = require("crypto");
 const fs = require("fs");
 const net = require("net");
 const path = require("path");
@@ -30,8 +32,18 @@ const versao = process.argv[4] || "1.11700.452.21500";
 const raiz            = __dirname;
 const arquivoConfig   = path.join(raiz, "XmppServerTcp", "config.js");
 const arquivoNoticias = path.join(raiz, "_noticias.json");
+const arquivoCurva    = path.join(raiz, "Masterserver", "gamedata",
+                                  locale + "_" + versao, "libs", "config", "ExpCurve.xml");
+const certificado     = { chave: path.join(raiz, "XmppServerTcp", "cert.key"),
+                          publico: path.join(raiz, "XmppServerTcp", "cert.crt") };
 const API_INTERNA     = { host: "127.0.0.1", porta: 8081 };
 const MONGO           = "mongodb://127.0.0.1:27017/";
+
+// Quem pode usar comando de administrador. Nao e escolha nossa: esta
+// fixo no admin_cmd.js do emulador, que expulsa quem nao for uma destas
+// duas contas. Aqui so refletimos o que ja e verdade, para o launcher
+// poder mostrar a marca de cargo.
+const CONTAS_ADMIN = ["1", "2"];
 
 // ---------------------------------------------------------------------
 //  Cache
@@ -109,6 +121,117 @@ function contarContas() {
     } catch (e) { return null; }
 }
 
+// ---------------------------------------------------------------------
+//  Perfil do jogador
+// ---------------------------------------------------------------------
+
+// A senha vem do mesmo config.js que o XmppServerTcp usa para autenticar,
+// entao nao existe uma segunda lista de senhas para sair de sincronia.
+//
+// Le como TEXTO, e nao com require, pelos mesmos motivos de contarContas:
+// o cache de modulos do Node esconderia contas criadas depois, e nao ha
+// por que trazer todas as senhas para a memoria deste processo.
+function senhaDaConta(login) {
+    try {
+        if (!/^\d+$/.test(String(login))) return null;   // so contas de jogador
+        const texto = fs.readFileSync(arquivoConfig, "utf8");
+        const busca = new RegExp('"' + login + '"\\s*:\\s*\\{[^}]*"password"\\s*:\\s*"([^"]+)"');
+        const m = texto.match(busca);
+        return m ? m[1] : null;
+    } catch (e) { return null; }
+}
+
+// Comparacao que leva o mesmo tempo com senha certa e errada. Para um
+// servidor entre amigos e exagero, mas custa tres linhas.
+function senhaConfere(informada, correta) {
+    if (typeof informada !== "string" || typeof correta !== "string") return false;
+    const a = Buffer.from(informada, "utf8");
+    const b = Buffer.from(correta, "utf8");
+    if (a.length !== b.length) return false;
+    try { return crypto.timingSafeEqual(a, b); } catch (e) { return false; }
+}
+
+// A tabela de experiencia do proprio jogo. Ela vai de level1 a level76
+// nesta build, e nao ate 100 como as insignias que baixamos sugerem.
+let curvaEmMemoria = null;
+function curvaDeExperiencia() {
+    if (curvaEmMemoria) return curvaEmMemoria;
+    try {
+        const texto = fs.readFileSync(arquivoCurva, "utf8");
+        const pares = [];
+        const re = /level(\d+)\s+exp="(\d+)"/g;
+        let m;
+        while ((m = re.exec(texto)) !== null) pares.push([Number(m[1]), Number(m[2])]);
+        pares.sort((x, y) => x[0] - y[0]);
+        curvaEmMemoria = pares;
+    } catch (e) {
+        curvaEmMemoria = [];
+    }
+    return curvaEmMemoria;
+}
+
+// Mesma regra do getLevelByExp do servidor (Masterserver/scripts/tools.js):
+// o ultimo nivel cuja exigencia cabe na experiencia. Repetir a regra e
+// inevitavel aqui, mas inventar outra faria o launcher mostrar uma
+// patente diferente da que o jogo mostra, que e pior.
+function patentePorExperiencia(exp) {
+    const curva = curvaDeExperiencia();
+    if (!curva.length) return null;
+
+    let nivel = 1, base = 0, proxima = null;
+    for (const [lv, req] of curva) {
+        if (req <= exp) { nivel = lv; base = req; }
+        else { proxima = { nivel: lv, exigencia: req }; break; }
+    }
+
+    const info = { numero: nivel, maxima: curva[curva.length - 1][0] };
+    if (proxima) {
+        info.proxima = proxima.nivel;
+        info.faltam = proxima.exigencia - exp;
+        info.progresso = Math.round(100 * (exp - base) / (proxima.exigencia - base));
+    } else {
+        info.progresso = 100;   // ja esta no topo da tabela
+    }
+    return info;
+}
+
+async function perfilDe(login) {
+    let cliente = null;
+    try {
+        cliente = await MongoClient.connect(MONGO, { serverSelectionTimeoutMS: 3000 });
+        const p = await cliente.db("warface").collection("profiles")
+                               .findOne({ _id: Number(login) });
+        if (!p) return null;
+
+        const exp = Number(p.experience) || 0;
+        return {
+            login: String(login),
+            nick: p.nick || "",
+            // O emulador so deixa usar comando de administrador para as
+            // contas 1 e 2, e o launcher precisa disso para mostrar a marca.
+            admin: CONTAS_ADMIN.includes(String(login)),
+            experiencia: exp,
+            patente: patentePorExperiencia(exp),
+            classe: Number(p.current_class) || 0,
+            moedas: {
+                gp: Number(p.game_money) || 0,
+                cash: Number(p.cry_money) || 0,
+                coroa: Number(p.crown_money) || 0,
+            },
+            cla: {
+                nome: p.clan_name || "",
+                pontos: Number(p.clan_points) || 0,
+                cargo: Number(p.clan_role) || 0,
+            },
+            pvp: { pontos: Number(p.pvp_rating_points) || 0 },
+        };
+    } catch (e) {
+        return null;
+    } finally {
+        if (cliente) { try { await cliente.close(); } catch (e) {} }
+    }
+}
+
 // Perfis criados: quantas contas chegaram a criar personagem. Nem toda
 // conta tem perfil, porque o perfil nasce dentro do jogo e nao no
 // cadastro.
@@ -168,7 +291,52 @@ function responder(res, codigo, corpo) {
     res.end(texto);
 }
 
-const servidor = http.createServer(async function (req, res) {
+// ---------------------------------------------------------------------
+//  Perfil: a unica rota que exige senha
+//
+//  Nick, patente e cla qualquer jogador ja ve no lobby. O saldo nao, e e
+//  por causa dele que esta rota pede autenticacao.
+//
+//  A senha viaja no cabecalho, e por isso a rota **so responde sobre
+//  conexao cifrada**. Em HTTP simples ela recusa e diz por que, em vez
+//  de funcionar e deixar a senha passar em texto claro na rede.
+// ---------------------------------------------------------------------
+async function tratarPerfil(req, res, cifrada) {
+    if (!cifrada) {
+        return responder(res, 400, {
+            erro: "esta rota exige conexao cifrada",
+            porque: "a senha viaja nela, e em HTTP simples qualquer um na rede a leria",
+        });
+    }
+
+    const login = String(req.headers["x-login"] || "");
+    const senha = String(req.headers["x-senha"] || "");
+    if (!login || !senha) {
+        return responder(res, 401, { erro: "informe login e senha" });
+    }
+
+    const correta = senhaDaConta(login);
+    if (!correta || !senhaConfere(senha, correta)) {
+        // A mesma resposta para conta inexistente e senha errada: dizer
+        // qual dos dois falhou entrega quais contas existem.
+        return responder(res, 401, { erro: "login ou senha invalidos" });
+    }
+
+    const perfil = await perfilDe(login);
+    if (!perfil) {
+        return responder(res, 200, {
+            temPerfil: false,
+            login: login,
+            admin: CONTAS_ADMIN.includes(login),
+            aviso: "a conta existe, mas o personagem ainda nao foi criado no jogo",
+        });
+    }
+
+    perfil.temPerfil = true;
+    return responder(res, 200, perfil);
+}
+
+async function tratar(req, res, cifrada) {
     if (req.method !== "GET") { return responder(res, 405, { erro: "somente GET" }); }
 
     // A rota vem sem a query: nenhum endpoint aceita parametro, entao
@@ -176,6 +344,7 @@ const servidor = http.createServer(async function (req, res) {
     const rota = (req.url || "/").split("?")[0].replace(/\/+$/, "") || "/";
 
     try {
+        if (rota === "/perfil") { return await tratarPerfil(req, res, cifrada); }
         if (rota === "/" || rota === "/status") {
             const s = await servicos();
             return responder(res, 200, {
@@ -199,14 +368,43 @@ const servidor = http.createServer(async function (req, res) {
         console.log("[API]:Erro em " + rota + ": " + e.message);
         return responder(res, 500, { erro: "falha interna" });
     }
-});
+}
 
-servidor.on("error", function (e) {
-    console.log("[API]:Falhou ao subir: " + e.message);
-    process.exit(1);
-});
+// ---------------------------------------------------------------------
+//  Dois servidores: um em claro e um cifrado
+//
+//  O cifrado usa o mesmo certificado do XmppServerTcp. Ele esta vencido
+//  e emitido para outro dominio, entao nenhum navegador vai aceita-lo, e
+//  o launcher aceita porque e nosso e sabe disso. Isso NAO autentica o
+//  servidor, mas cifra o caminho, que e o que impede alguem na mesma
+//  rede de ler a senha. Um certificado proprio de verdade resolveria os
+//  dois, e fica anotado no plano.
+//
+//  A porta em claro continua servindo tudo que e publico, para nada
+//  quebrar se o certificado sumir.
+// ---------------------------------------------------------------------
+function subir(servidor, p, rotulo) {
+    servidor.on("error", function (e) {
+        console.log("[API]:" + rotulo + " falhou: " + e.message);
+    });
+    servidor.listen(p, "0.0.0.0", function () {
+        console.log("[API]:" + rotulo + " na porta " + p);
+    });
+}
 
-servidor.listen(porta, "0.0.0.0", function () {
-    console.log("[API]:Rotas /status /online /contas /noticias");
-    console.log("[API]:Online na porta " + porta);
-});
+subir(http.createServer(function (req, res) { tratar(req, res, false); }),
+      porta, "Publica (sem cifra)");
+
+try {
+    const opcoes = {
+        key: fs.readFileSync(certificado.chave),
+        cert: fs.readFileSync(certificado.publico),
+    };
+    subir(https.createServer(opcoes, function (req, res) { tratar(req, res, true); }),
+          porta + 1, "Cifrada");
+} catch (e) {
+    console.log("[API]:Sem certificado, a rota /perfil fica indisponivel: " + e.message);
+}
+
+console.log("[API]:Rotas /status /online /contas /noticias /perfil");
+console.log("[API]:Online");
