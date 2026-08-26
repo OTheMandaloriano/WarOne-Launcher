@@ -1,89 +1,104 @@
 <Window x:Class="WarOne.SplashWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Warface" Height="220" Width="400"
+        Title="WarOne" Height="300" Width="420"
         WindowStyle="None" ResizeMode="NoResize"
         AllowsTransparency="True" Background="Transparent"
         WindowStartupLocation="CenterScreen" ShowInTaskbar="False"
         UseLayoutRounding="True" SnapsToDevicePixels="True">
 
-    <!-- Aparece enquanto a primeira consulta ao servidor acontece, que pode
-         levar alguns segundos quando ele está fora do ar. Sem isto, a janela
-         principal abre dizendo "verificando" e só depois se corrige, o que
-         parece hesitação.
+    <!-- Aparece enquanto o servidor é consultado pela primeira vez. Se a
+         consulta falhar, ela mostra o erro aqui em vez de abrir a janela
+         principal em silêncio, porque a pessoa precisa saber que o
+         problema é a conexão e não a senha dela.
 
-         Tudo aqui é substituível pelo arquivo de configuração: imagem de
-         fundo, logo, frase e cores. Sem nenhuma imagem, mostra o nome do
-         servidor em texto e continua funcionando. -->
-    <Border Background="{StaticResource Fundo}"
-            BorderBrush="{StaticResource Linha}"
+         Tudo é substituível pelo arquivo de configuração: imagem de fundo,
+         logo, frase e cores. Sem nenhuma imagem, mostra o nome do servidor
+         em texto e continua funcionando. -->
+    <Border Background="{DynamicResource Fundo}"
+            BorderBrush="{DynamicResource Linha}"
             BorderThickness="1" CornerRadius="3"
             ClipToBounds="True">
         <Grid>
-            <!-- Imagem de fundo, quando houver -->
-            <Image x:Name="ImagemDeFundo" Stretch="UniformToFill"
-                   Visibility="Collapsed"/>
+            <Image x:Name="ImagemDeFundo" Stretch="UniformToFill" Visibility="Collapsed"/>
+            <Rectangle x:Name="Veu" Fill="Black" Opacity="0" Visibility="Collapsed"/>
 
-            <!-- Véu que escurece a imagem para o texto continuar legível -->
-            <Rectangle x:Name="Veu" Fill="Black" Opacity="0"
-                       Visibility="Collapsed"/>
-
-            <Grid>
+            <Grid Margin="0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <StackPanel Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <StackPanel Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Center"
+                            Margin="30,0">
 
-                    <!-- Logo, quando houver -->
-                    <Image x:Name="Logo" MaxHeight="72" MaxWidth="300"
+                    <Image x:Name="Logo" MaxHeight="72" MaxWidth="320"
                            Stretch="Uniform" Visibility="Collapsed"
                            HorizontalAlignment="Center"/>
 
-                    <!-- Nome em texto, quando não houver logo -->
                     <StackPanel x:Name="NomeEmTexto" Orientation="Horizontal"
                                 HorizontalAlignment="Center">
-                        <Rectangle Width="4" Height="30" Fill="{StaticResource Acento}"
+                        <Rectangle Width="4" Height="30" Fill="{DynamicResource Acento}"
                                    VerticalAlignment="Center"/>
-                        <TextBlock x:Name="NomeDoServidor" Text="SERVIDOR WARFACE"
+                        <TextBlock x:Name="NomeDoServidor" Text="WARONE"
                                    FontFamily="Segoe UI" FontSize="21" FontWeight="Bold"
-                                   Foreground="{StaticResource Texto}"
+                                   Foreground="{DynamicResource Texto}"
                                    VerticalAlignment="Center" Margin="14,0,0,0"/>
                     </StackPanel>
 
-                    <TextBlock x:Name="TextoEtapa" Text="conectando ao servidor"
-                               FontFamily="Segoe UI" FontSize="12"
-                               Foreground="{StaticResource TextoFraco}"
-                               HorizontalAlignment="Center" Margin="0,18,0,0"/>
+                    <!-- ========== enquanto carrega ========== -->
+                    <StackPanel x:Name="PainelCarregando" Margin="0,22,0,0">
+                        <TextBlock x:Name="TextoEtapa" Text="verificando os arquivos"
+                                   FontFamily="Segoe UI" FontSize="12.5"
+                                   Foreground="{DynamicResource TextoFraco}"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="TextoPercentual" Text=""
+                                   FontFamily="Segoe UI" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Acento}"
+                                   HorizontalAlignment="Center" Margin="0,7,0,0"/>
+                    </StackPanel>
+
+                    <!-- ========== quando falha ========== -->
+                    <StackPanel x:Name="PainelErro" Margin="0,20,0,0" Visibility="Collapsed">
+                        <TextBlock x:Name="TextoErro" Text="Conexão indisponível"
+                                   FontFamily="Segoe UI" FontSize="13.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Perigo}"
+                                   HorizontalAlignment="Center" TextWrapping="Wrap"
+                                   TextAlignment="Center"/>
+                        <TextBlock x:Name="CodigoDoErro" Text=""
+                                   FontFamily="Consolas" FontSize="11"
+                                   Foreground="{DynamicResource TextoFraco}"
+                                   HorizontalAlignment="Center" Margin="0,7,0,0"/>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                                    Margin="0,20,0,0">
+                            <Button x:Name="BotaoTentar" Content="TENTAR NOVAMENTE"
+                                    Style="{StaticResource BotaoContorno}"
+                                    Click="Tentar_Click" Margin="0,0,10,0"/>
+                            <Button x:Name="BotaoSeguir" Content="CONTINUAR ASSIM MESMO"
+                                    Style="{StaticResource BotaoTexto}"
+                                    Click="Seguir_Click"/>
+                        </StackPanel>
+                    </StackPanel>
                 </StackPanel>
 
-                <!-- Barra de progresso indeterminada: um traço que percorre a
-                     largura. Comunica "trabalhando" sem prometer uma
-                     porcentagem que não temos como calcular. -->
-                <Border Grid.Row="1" Height="3" Background="{StaticResource SuperficieAlta}"
-                        ClipToBounds="True">
-                    <Rectangle x:Name="Trilha" Width="120" Height="3"
-                               Fill="{StaticResource Acento}"
-                               HorizontalAlignment="Left">
-                        <Rectangle.RenderTransform>
-                            <TranslateTransform x:Name="Deslocamento" X="-120"/>
-                        </Rectangle.RenderTransform>
-                        <Rectangle.Triggers>
-                            <EventTrigger RoutedEvent="Rectangle.Loaded">
-                                <BeginStoryboard>
-                                    <Storyboard RepeatBehavior="Forever">
-                                        <DoubleAnimation
-                                            Storyboard.TargetName="Deslocamento"
-                                            Storyboard.TargetProperty="X"
-                                            From="-120" To="400" Duration="0:0:1.1"/>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </EventTrigger>
-                        </Rectangle.Triggers>
-                    </Rectangle>
+                <!-- Barra de progresso. Vira determinada quando sabemos a
+                     etapa, e some quando aparece o erro. -->
+                <Border x:Name="TrilhaFundo" Grid.Row="1" Height="3"
+                        Background="{DynamicResource SuperficieAlta}" ClipToBounds="True">
+                    <Grid>
+                        <Rectangle x:Name="Progresso" Height="3" Width="0"
+                                   Fill="{DynamicResource Acento}"
+                                   HorizontalAlignment="Left"/>
+                    </Grid>
                 </Border>
             </Grid>
+
+            <!-- Fechar, para não prender ninguém numa tela de erro -->
+            <Button x:Name="BotaoFechar" Content="&#x2715;"
+                    Style="{StaticResource BotaoJanela}"
+                    HorizontalAlignment="Right" VerticalAlignment="Top"
+                    Click="Fechar_Click"/>
         </Grid>
     </Border>
 </Window>

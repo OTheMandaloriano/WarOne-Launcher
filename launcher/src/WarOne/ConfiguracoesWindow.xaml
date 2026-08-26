@@ -1,0 +1,175 @@
+<Window x:Class="WarOne.ConfiguracoesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Configurações" Width="480" SizeToContent="Height"
+        WindowStyle="None" ResizeMode="NoResize"
+        AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterOwner"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+
+    <!-- Só o que funciona sem servidor de API. Nome, patente e saldo
+         dependem do perfil do jogo, que só existe depois que a pessoa cria
+         o personagem, então aparecem aqui como um aviso em vez de campos
+         vazios que ninguém entende. -->
+    <Border Background="{DynamicResource Fundo}"
+            BorderBrush="{DynamicResource Linha}"
+            BorderThickness="1" CornerRadius="3">
+        <StackPanel>
+
+            <!-- ========== título ========== -->
+            <Border Background="{DynamicResource Superficie}"
+                    BorderBrush="{DynamicResource Linha}" BorderThickness="0,0,0,1"
+                    MouseLeftButtonDown="BarraDeTitulo_Arrastar">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" Margin="18,0,0,0" VerticalAlignment="Center">
+                        <Rectangle Width="3" Height="15" Fill="{DynamicResource Acento}"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock x:Name="Titulo" Text="CONTA E CONFIGURAÇÕES"
+                                   FontFamily="Segoe UI" FontSize="12.5" FontWeight="Bold"
+                                   Foreground="{DynamicResource Texto}"
+                                   VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    </StackPanel>
+                    <Button Style="{StaticResource BotaoFechar}" Content="&#x2715;"
+                            HorizontalAlignment="Right" Click="Fechar_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- ========== perfil ========== -->
+            <StackPanel Margin="20,18,20,0">
+                <TextBlock x:Name="RotuloPerfil" Text="PERFIL" Style="{StaticResource Rotulo}"/>
+
+                <Border Background="{DynamicResource SuperficieAlta}"
+                        BorderBrush="{DynamicResource Linha}" BorderThickness="1"
+                        CornerRadius="2" Padding="14,12">
+                    <StackPanel>
+                        <Grid>
+                            <TextBlock x:Name="RotuloLogin" Text="Login"
+                                       FontFamily="Segoe UI" FontSize="12"
+                                       Foreground="{DynamicResource TextoFraco}"/>
+                            <TextBlock x:Name="ValorLogin" Text="&#8212;"
+                                       HorizontalAlignment="Right"
+                                       FontFamily="Consolas" FontSize="12.5"
+                                       Foreground="{DynamicResource Texto}"/>
+                        </Grid>
+                        <Grid Margin="0,10,0,0">
+                            <TextBlock x:Name="RotuloServidor" Text="Servidor"
+                                       FontFamily="Segoe UI" FontSize="12"
+                                       Foreground="{DynamicResource TextoFraco}"/>
+                            <TextBlock x:Name="ValorServidor" Text="&#8212;"
+                                       HorizontalAlignment="Right"
+                                       FontFamily="Consolas" FontSize="12.5"
+                                       Foreground="{DynamicResource Texto}"/>
+                        </Grid>
+                        <Grid Margin="0,10,0,0">
+                            <TextBlock x:Name="RotuloVersao" Text="Versão do jogo"
+                                       FontFamily="Segoe UI" FontSize="12"
+                                       Foreground="{DynamicResource TextoFraco}"/>
+                            <TextBlock x:Name="ValorVersao" Text="&#8212;"
+                                       HorizontalAlignment="Right"
+                                       FontFamily="Consolas" FontSize="12.5"
+                                       Foreground="{DynamicResource Texto}"/>
+                        </Grid>
+
+                        <TextBlock x:Name="AvisoPerfil"
+                                   Text="Nome e patente aparecem depois que você entra no jogo pela primeira vez"
+                                   FontFamily="Segoe UI" FontSize="11" FontStyle="Italic"
+                                   Foreground="{DynamicResource TextoFraco}"
+                                   TextWrapping="Wrap" Margin="0,14,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- ========== opções ========== -->
+            <StackPanel Margin="20,20,20,0">
+                <TextBlock x:Name="RotuloOpcoes" Text="CONFIGURAÇÕES" Style="{StaticResource Rotulo}"/>
+
+                <!-- idioma -->
+                <Border Background="{DynamicResource SuperficieAlta}"
+                        BorderBrush="{DynamicResource Linha}" BorderThickness="1"
+                        CornerRadius="2" Padding="14,11">
+                    <Grid>
+                        <TextBlock x:Name="RotuloIdioma" Text="Idioma do launcher"
+                                   FontFamily="Segoe UI" FontSize="12.5"
+                                   Foreground="{DynamicResource Texto}"
+                                   VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button x:Name="BotaoPt" Content="PT" Style="{StaticResource BotaoOpcao}"
+                                    Click="Idioma_Click" Tag="pt" Margin="0,0,6,0"/>
+                            <Button x:Name="BotaoEn" Content="EN" Style="{StaticResource BotaoOpcao}"
+                                    Click="Idioma_Click" Tag="en"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- ações -->
+                <Button x:Name="BotaoLimparLogin" Style="{StaticResource BotaoLinha}"
+                        Click="LimparLogin_Click" Margin="0,8,0,0">
+                    <StackPanel>
+                        <TextBlock x:Name="TituloLimparLogin" Text="Limpar login salvo"
+                                   FontFamily="Segoe UI" FontSize="12.5"
+                                   Foreground="{DynamicResource Texto}"/>
+                        <TextBlock x:Name="SubLimparLogin" Text="Remove a conta lembrada deste computador"
+                                   FontFamily="Segoe UI" FontSize="11"
+                                   Foreground="{DynamicResource TextoFraco}" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="BotaoCapturas" Style="{StaticResource BotaoLinha}"
+                        Click="Capturas_Click" Margin="0,8,0,0">
+                    <StackPanel>
+                        <TextBlock x:Name="TituloCapturas" Text="Capturas de tela"
+                                   FontFamily="Segoe UI" FontSize="12.5"
+                                   Foreground="{DynamicResource Texto}"/>
+                        <TextBlock x:Name="SubCapturas" Text="Abre a pasta de capturas do jogo"
+                                   FontFamily="Segoe UI" FontSize="11"
+                                   Foreground="{DynamicResource TextoFraco}" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="BotaoArquivo" Style="{StaticResource BotaoLinha}"
+                        Click="Arquivo_Click" Margin="0,8,0,0">
+                    <StackPanel>
+                        <TextBlock x:Name="TituloArquivo" Text="Arquivo de configuração"
+                                   FontFamily="Segoe UI" FontSize="12.5"
+                                   Foreground="{DynamicResource Texto}"/>
+                        <TextBlock x:Name="SubArquivo" Text="Abre o launcher.config.json no bloco de notas"
+                                   FontFamily="Segoe UI" FontSize="11"
+                                   Foreground="{DynamicResource TextoFraco}" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="BotaoTrocarConta" Style="{StaticResource BotaoLinhaPerigo}"
+                        Click="TrocarConta_Click" Margin="0,8,0,0">
+                    <StackPanel>
+                        <TextBlock x:Name="TituloTrocarConta" Text="TROCAR CONTA"
+                                   FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Perigo}"/>
+                        <TextBlock x:Name="SubTrocarConta" Text="Sai da conta atual e volta para o login"
+                                   FontFamily="Segoe UI" FontSize="11"
+                                   Foreground="{DynamicResource TextoFraco}" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Button>
+
+                <!-- recado desta janela -->
+                <Border x:Name="CaixaRecado" Visibility="Collapsed"
+                        Background="{DynamicResource SuperficieAlta}"
+                        BorderThickness="2,0,0,0" BorderBrush="{DynamicResource Acento}"
+                        Padding="11,9" Margin="0,12,0,0" CornerRadius="2">
+                    <TextBlock x:Name="TextoRecado" Text=""
+                               FontFamily="Segoe UI" FontSize="12"
+                               Foreground="{DynamicResource Texto}" TextWrapping="Wrap"/>
+                </Border>
+            </StackPanel>
+
+            <!-- ========== rodapé ========== -->
+            <Border Background="{DynamicResource Superficie}"
+                    BorderBrush="{DynamicResource Linha}" BorderThickness="0,1,0,0"
+                    Padding="20,12" Margin="0,20,0,0">
+                <Button x:Name="BotaoFechar" Content="FECHAR"
+                        Style="{StaticResource BotaoContorno}"
+                        HorizontalAlignment="Right" Click="Fechar_Click"/>
+            </Border>
+
+        </StackPanel>
+    </Border>
+</Window>

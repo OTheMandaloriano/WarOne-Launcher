@@ -78,6 +78,10 @@ public sealed class Configuracao
     [JsonPropertyName("api")]
     public string Api { get; set; } = "";
 
+    /// <summary>Idioma da interface: "pt" ou "en".</summary>
+    [JsonPropertyName("idioma")]
+    public string Idioma { get; set; } = "pt";
+
     [JsonPropertyName("aparencia")]
     public Aparencia Aparencia { get; set; } = new();
 

@@ -25,6 +25,7 @@
         <SolidColorBrush x:Key="Superficie"     Color="{StaticResource CorSuperficie}"/>
         <SolidColorBrush x:Key="SuperficieAlta" Color="{StaticResource CorSuperficieAlta}"/>
         <SolidColorBrush x:Key="Linha"          Color="{StaticResource CorLinha}"/>
+        <SolidColorBrush x:Key="LinhaForte"     Color="#FF3A4348"/>
         <SolidColorBrush x:Key="Texto"          Color="{StaticResource CorTexto}"/>
         <SolidColorBrush x:Key="TextoFraco"     Color="{StaticResource CorTextoFraco}"/>
         <SolidColorBrush x:Key="Acento"         Color="{StaticResource CorAcento}"/>
@@ -145,6 +146,228 @@
                             <Trigger Property="IsKeyboardFocused" Value="True">
                                 <Setter TargetName="borda" Property="BorderBrush" Value="{DynamicResource Texto}"/>
                                 <Setter TargetName="borda" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ================================================================
+             Botão de opção: escolha entre poucas alternativas, como idioma
+             ================================================================ -->
+        <Style x:Key="BotaoOpcao" TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextoFraco}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Width" Value="42"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Tag" Value=""/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="borda" Background="{DynamicResource Fundo}"
+                                BorderBrush="{DynamicResource Linha}"
+                                BorderThickness="1" CornerRadius="2">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="borda" Property="BorderBrush" Value="{DynamicResource LinhaForte}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Mesma coisa, mas marcado. Trocado no código quando a opção muda. -->
+        <Style x:Key="BotaoOpcaoAtivo" TargetType="Button" BasedOn="{StaticResource BotaoOpcao}">
+            <Setter Property="Foreground" Value="{DynamicResource Acento}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{DynamicResource Fundo}"
+                                BorderBrush="{DynamicResource Acento}"
+                                BorderThickness="1" CornerRadius="2">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ================================================================
+             Linha clicável: uma ação com título e explicação
+             ================================================================ -->
+        <Style x:Key="BotaoLinha" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="borda"
+                                Background="{DynamicResource SuperficieAlta}"
+                                BorderBrush="{DynamicResource Linha}"
+                                BorderThickness="1" CornerRadius="2"
+                                Padding="14,11">
+                            <Grid>
+                                <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                <TextBlock Text="&#x203A;" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                           FontFamily="Segoe UI" FontSize="17"
+                                           Foreground="{DynamicResource TextoFraco}"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="borda" Property="BorderBrush" Value="{DynamicResource Acento}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="borda" Property="BorderBrush" Value="{DynamicResource Texto}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotaoLinhaPerigo" TargetType="Button" BasedOn="{StaticResource BotaoLinha}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="borda"
+                                Background="{DynamicResource SuperficieAlta}"
+                                BorderBrush="{DynamicResource Linha}"
+                                BorderThickness="1" CornerRadius="2"
+                                Padding="14,11">
+                            <Grid>
+                                <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                <TextBlock Text="&#x203A;" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                           FontFamily="Segoe UI" FontSize="17"
+                                           Foreground="{DynamicResource TextoFraco}"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="borda" Property="BorderBrush" Value="{DynamicResource Perigo}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="borda" Property="BorderBrush" Value="{DynamicResource Perigo}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ================================================================
+             Perfil na barra de título: abre a conta e as configurações
+             ================================================================ -->
+        <Style x:Key="BotaoPerfil" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="borda" Background="Transparent"
+                                BorderBrush="Transparent" BorderThickness="1"
+                                CornerRadius="2" Padding="12,5">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="borda" Property="Background" Value="#22FFFFFF"/>
+                                <Setter TargetName="borda" Property="BorderBrush" Value="{DynamicResource Linha}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="borda" Property="BorderBrush" Value="{DynamicResource Acento}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ================================================================
+             Botão do olho, dentro do campo de senha
+             ================================================================ -->
+        <Style x:Key="BotaoOlho" TargetType="Button">
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="borda" Background="Transparent" CornerRadius="2">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="borda" Property="Background" Value="#22FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ================================================================
+             Botão de contorno: ação secundária, como "tentar novamente"
+             ================================================================ -->
+        <Style x:Key="BotaoContorno" TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource Acento}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="16,9"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="borda" Background="Transparent"
+                                BorderBrush="{DynamicResource Acento}"
+                                BorderThickness="1" CornerRadius="2">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="borda" Property="Background" Value="{DynamicResource SuperficieAlta}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="borda" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ================================================================
+             Botão de texto: a saída discreta, sem peso visual
+             ================================================================ -->
+        <Style x:Key="BotaoTexto" TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextoFraco}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="10,9"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="borda" Background="Transparent" CornerRadius="2">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="borda" Property="BorderBrush" Value="{DynamicResource Linha}"/>
+                                <Setter TargetName="borda" Property="BorderThickness" Value="1"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>

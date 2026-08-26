@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -11,51 +10,52 @@ public partial class MainWindow : Window
     private readonly Configuracao _config;
     private readonly Servidor _servidor;
     private readonly Jogo _jogo;
-    private readonly Autenticador _autenticador;
+    private readonly Sessao _sessao;
     private readonly System.Windows.Threading.DispatcherTimer _relogio;
     private CancellationTokenSource? _consultaEmAndamento;
     private bool _ocupado;
 
-    public MainWindow() : this(Configuracao.Carregar(), null) { }
+    /// <summary>Verdadeiro quando a pessoa pediu para trocar de conta.</summary>
+    public bool QuerTrocarConta { get; private set; }
 
-    public MainWindow(Configuracao config, SituacaoDoServidor? situacaoInicial)
+    public MainWindow(Configuracao config, Sessao sessao, SituacaoDoServidor? situacaoInicial)
     {
         InitializeComponent();
 
         _config = config;
-        _servidor = new Servidor(_config);
-        _jogo = new Jogo(_config);
-        _autenticador = new Autenticador(_config);
+        _sessao = sessao;
+        _servidor = new Servidor(config);
+        _jogo = new Jogo(config);
 
-        TituloServidor.Text = _config.NomeDoServidor;
-        EnderecoServidor.Text = $"{_config.Endereco}:{_config.Porta}";
-        TextoVersao.Text = $"build {AbreviarVersao(_config.VersaoDoJogo)}";
+        TituloServidor.Text = config.NomeDoServidor;
+        EnderecoServidor.Text = $"{config.Endereco}:{config.Porta}";
 
-        var salvas = Credenciais.Carregar();
-        CampoLogin.Text = salvas.Login;
-        CampoSenhaTexto.Password = salvas.Senha;
-        MarcadorLembrar.IsChecked = salvas.Lembrar;
-
-        Loaded += (_, _) =>
-        {
-            if (string.IsNullOrEmpty(CampoLogin.Text)) CampoLogin.Focus();
-            else if (string.IsNullOrEmpty(CampoSenhaTexto.Password)) CampoSenhaTexto.Focus();
-            else BotaoEntrar.Focus();
-        };
-
+        AplicarTextos();
         AplicarImagemDeFundo();
-        AvisarSeJogoNaoEncontrado();
+        MostrarPerfil();
 
-        // A splash já consultou o servidor: aproveitamos o resultado em vez
-        // de mostrar "verificando" e refazer a mesma consulta.
         if (situacaoInicial is not null)
             MostrarStatus(situacaoInicial.Estado, situacaoInicial.JogadoresOnline);
         else
             _ = AtualizarStatusAsync();
 
+        AvisarSeJogoNaoEncontrado();
+
         _relogio = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(20) };
         _relogio.Tick += (_, _) => { if (!_ocupado) _ = AtualizarStatusAsync(); };
         _relogio.Start();
+    }
+
+    private void AplicarTextos()
+    {
+        RotuloNovidades.Text = Idioma.T("principal.novidades");
+        TituloNovidade.Text = Idioma.T("principal.novidadeTitulo");
+        TextoNovidade.Text = Idioma.T("principal.novidadeTexto");
+        EstadoDoCliente.Text = Idioma.T("principal.clientePronto");
+        TituloAbrindo.Text = Idioma.T("principal.abrindoTitulo");
+        DetalheAbrindo.Text = Idioma.T("principal.abrindoDetalhe");
+        TextoVersao.Text = string.Format(Idioma.T("rodape.build"), AbreviarVersao(_config.VersaoDoJogo));
+        if (!_ocupado) BotaoJogar.Content = Idioma.T("principal.jogar");
     }
 
     private static string AbreviarVersao(string versao)
@@ -64,8 +64,19 @@ public partial class MainWindow : Window
         return partes.Length >= 3 ? partes[2] : versao;
     }
 
+    /// <summary>
+    /// Mostra quem entrou. Nome e patente vivem no perfil do jogo, que só
+    /// existe depois que a pessoa cria o personagem, e chegarão pela API.
+    /// Até lá, o login é o que temos, e é honesto mostrar só isso.
+    /// </summary>
+    private void MostrarPerfil()
+    {
+        NomeDoJogador.Text = _sessao.Login;
+        PatenteDoJogador.Text = Idioma.T("principal.conectado");
+    }
+
     // =====================================================================
-    //  Status do servidor
+    //  Status
     // =====================================================================
     private async Task AtualizarStatusAsync()
     {
@@ -88,9 +99,9 @@ public partial class MainWindow : Window
     {
         var (cor, texto) = estado switch
         {
-            EstadoDoServidor.NoAr => (Recurso("Acento"), "no ar"),
-            EstadoDoServidor.Fora => (Recurso("Perigo"), "fora do ar"),
-            _                     => (Recurso("TextoFraco"), "verificando")
+            EstadoDoServidor.NoAr => (Recurso("Acento"), Idioma.T("servidor.noAr")),
+            EstadoDoServidor.Fora => (Recurso("Perigo"), Idioma.T("servidor.fora")),
+            _                     => (Recurso("TextoFraco"), Idioma.T("servidor.verificando"))
         };
 
         LuzStatus.Fill = cor;
@@ -100,15 +111,17 @@ public partial class MainWindow : Window
         ContagemJogadores.Text = jogadores switch
         {
             null => "",
-            0    => "ninguém jogando",
-            1    => "1 jogando",
-            _    => $"{jogadores} jogando"
+            0    => Idioma.T("servidor.ninguem"),
+            1    => Idioma.T("servidor.umJogando"),
+            _    => string.Format(Idioma.T("servidor.jogando"), jogadores)
         };
 
         if (_ocupado) return;
 
-        BotaoEntrar.IsEnabled = estado != EstadoDoServidor.Fora;
-        BotaoEntrar.Content = estado == EstadoDoServidor.Fora ? "SERVIDOR OFFLINE" : "JOGAR";
+        BotaoJogar.IsEnabled = estado != EstadoDoServidor.Fora;
+        BotaoJogar.Content = estado == EstadoDoServidor.Fora
+            ? Idioma.T("login.servidorFora")
+            : Idioma.T("principal.jogar");
     }
 
     private SolidColorBrush Recurso(string chave) => (SolidColorBrush)FindResource(chave);
@@ -116,74 +129,37 @@ public partial class MainWindow : Window
     // =====================================================================
     //  Jogar
     //
-    //  A ordem aqui é o ponto: confere a senha no servidor PRIMEIRO e só
-    //  abre o jogo depois. Abrir e avisar "se a senha estiver errada você
-    //  descobre lá dentro" empurra para a pessoa um trabalho que é nosso.
+    //  A senha já foi conferida na tela de login, então aqui só abrimos o
+    //  jogo. Não faz sentido conferir de novo: a pessoa acabou de entrar.
     // =====================================================================
     private async void Jogar_Click(object sender, RoutedEventArgs e)
     {
         if (_ocupado) return;
         EsconderRecado();
 
-        var login = CampoLogin.Text.Trim();
-        var senha = CampoSenhaTexto.Password;
-
-        if (string.IsNullOrEmpty(login)) { Recado("Digite o seu login."); CampoLogin.Focus(); return; }
-        if (string.IsNullOrEmpty(senha)) { Recado("Digite a sua senha."); CampoSenhaTexto.Focus(); return; }
-
         if (_jogo.EstaAberto())
         {
-            Recado("O jogo já está aberto nesta máquina.", aviso: true);
+            Recado(Idioma.T("recado.jaAberto"), aviso: true);
             return;
         }
 
-        var pasta = _config.DescobrirPastaDoJogo();
-        if (pasta is null)
+        if (_config.DescobrirPastaDoJogo() is null)
         {
-            Recado("Não encontrei a pasta do jogo. Abra as configurações e informe onde ela está.");
+            Recado(Idioma.T("recado.semPasta"));
             return;
         }
 
-        Ocupar("VERIFICANDO...");
+        _ocupado = true;
+        BotaoJogar.IsEnabled = false;
+        BotaoJogar.Content = Idioma.T("login.abrindo");
 
-        var resposta = await _autenticador.ConferirAsync(login, senha);
-
-        switch (resposta.Resultado)
-        {
-            case ResultadoDoLogin.SenhaErrada:
-                Liberar();
-                Recado(resposta.Detalhe ?? "Login ou senha incorretos.");
-                CampoSenhaTexto.Focus();
-                CampoSenhaTexto.SelectAll();
-                return;
-
-            case ResultadoDoLogin.ServidorFora:
-                Liberar();
-                Recado(resposta.Detalhe ?? "O servidor não respondeu. Ele pode estar desligado.");
-                _ = AtualizarStatusAsync();
-                return;
-
-            case ResultadoDoLogin.Erro:
-                Liberar();
-                Recado($"Não consegui conferir o login: {resposta.Detalhe}");
-                return;
-        }
-
-        // Credenciais conferidas: só agora salvamos e abrimos.
-        new Credenciais
-        {
-            Login = login,
-            Senha = senha,
-            Lembrar = MarcadorLembrar.IsChecked == true
-        }.Salvar();
-
-        Ocupar("ABRINDO...");
-
-        var resultado = _jogo.Abrir(login, senha);
+        var resultado = _jogo.Abrir(_sessao.Login, _sessao.Senha);
         if (!resultado.Deu)
         {
-            Liberar();
-            Recado(resultado.Erro ?? "Não consegui abrir o jogo.");
+            _ocupado = false;
+            BotaoJogar.IsEnabled = true;
+            BotaoJogar.Content = Idioma.T("principal.jogar");
+            Recado(resultado.Erro ?? Idioma.T("recado.naoAbriu"));
             return;
         }
 
@@ -193,47 +169,66 @@ public partial class MainWindow : Window
         if (_jogo.UltimoPid != 0)
             _ = DialogoDoJogo.ResponderQuandoAparecerAsync(_jogo.UltimoPid, TimeSpan.FromSeconds(45));
 
-        Recado("Login confirmado. O jogo está abrindo e leva cerca de um minuto.", aviso: true);
+        PainelAbrindo.Visibility = Visibility.Visible;
+        await Task.Delay(TimeSpan.FromSeconds(6));
 
-        await Task.Delay(TimeSpan.FromSeconds(10));
         WindowState = WindowState.Minimized;
-        Liberar();
-    }
-
-    private void Ocupar(string textoDoBotao)
-    {
-        _ocupado = true;
-        BotaoEntrar.IsEnabled = false;
-        BotaoEntrar.Content = textoDoBotao;
-        CampoLogin.IsEnabled = false;
-        CampoSenhaTexto.IsEnabled = false;
-    }
-
-    private void Liberar()
-    {
+        PainelAbrindo.Visibility = Visibility.Collapsed;
         _ocupado = false;
-        BotaoEntrar.IsEnabled = true;
-        BotaoEntrar.Content = "JOGAR";
-        CampoLogin.IsEnabled = true;
-        CampoSenhaTexto.IsEnabled = true;
-    }
-
-    private void Campo_Enter(object sender, KeyEventArgs e)
-    {
-        if (e.Key == Key.Enter) Jogar_Click(sender, new RoutedEventArgs());
-    }
-
-    /// <summary>
-    /// Um recado de erro fica obsoleto assim que a pessoa começa a corrigir
-    /// o que ele apontou. Deixá-lo na tela faz parecer que o erro continua.
-    /// </summary>
-    private void Campo_Mudou(object sender, RoutedEventArgs e)
-    {
-        if (!_ocupado && CaixaRecado.Visibility == Visibility.Visible) EsconderRecado();
+        BotaoJogar.IsEnabled = true;
+        BotaoJogar.Content = Idioma.T("principal.jogar");
     }
 
     // =====================================================================
-    //  Recados
+    //  Conta e configurações
+    // =====================================================================
+    private void Perfil_Click(object sender, RoutedEventArgs e) => AbrirConfiguracoes();
+
+    /// <summary>
+    /// F2 abre a conta e as configurações. Usa o evento de túnel para a
+    /// tecla passar pela janela antes de qualquer controle consumi-la.
+    /// </summary>
+    protected override void OnPreviewKeyDown(KeyEventArgs e)
+    {
+        if (e.Key == Key.F2 && !_ocupado)
+        {
+            AbrirConfiguracoes();
+            e.Handled = true;
+            return;
+        }
+        base.OnPreviewKeyDown(e);
+    }
+
+    private void AbrirConfiguracoes()
+    {
+        try
+        {
+            var janela = new ConfiguracoesWindow(_config, _sessao.Login) { Owner = this };
+            janela.ShowDialog();
+
+            if (janela.IdiomaMudou)
+            {
+                AplicarTextos();
+                MostrarPerfil();
+                _ = AtualizarStatusAsync();
+            }
+
+            // Trocar conta ou limpar o login salvo derruba a sessão: a
+            // pessoa precisa voltar para a tela de login.
+            if (janela.LimpouLogin)
+            {
+                QuerTrocarConta = true;
+                Close();
+            }
+        }
+        catch (Exception ex)
+        {
+            Recado($"Não consegui abrir as configurações: {ex.Message}");
+        }
+    }
+
+    // =====================================================================
+    //  Recados e janela
     // =====================================================================
     private void Recado(string texto, bool aviso = false)
     {
@@ -247,18 +242,16 @@ public partial class MainWindow : Window
     private void AvisarSeJogoNaoEncontrado()
     {
         if (_config.DescobrirPastaDoJogo() is null)
-            Recado("Não encontrei a pasta do jogo. Abra as configurações e informe onde ela está.");
+        {
+            Recado(Idioma.T("recado.semPasta"));
+            EstadoDoCliente.Text = Idioma.T("principal.clienteAusente");
+        }
     }
 
-    /// <summary>
-    /// Imagem de fundo opcional. Sem arquivo configurado, a janela fica com
-    /// o fundo liso e nada muda.
-    /// </summary>
     private void AplicarImagemDeFundo()
     {
         var caminho = Configuracao.ResolverArquivo(_config.Aparencia.ImagemDeFundo);
         if (caminho is null) return;
-
         var imagem = Tema.CarregarImagem(caminho);
         if (imagem is null) return;
 
@@ -266,16 +259,9 @@ public partial class MainWindow : Window
         ImagemDeFundo.Visibility = Visibility.Visible;
 
         var quanto = Math.Clamp(_config.Aparencia.EscurecerFundo, 0, 1);
-        if (quanto > 0)
-        {
-            Veu.Opacity = quanto;
-            Veu.Visibility = Visibility.Visible;
-        }
+        if (quanto > 0) { Veu.Opacity = quanto; Veu.Visibility = Visibility.Visible; }
     }
 
-    // =====================================================================
-    //  Janela
-    // =====================================================================
     private void BarraDeTitulo_Arrastar(object sender, MouseButtonEventArgs e)
     {
         if (e.ButtonState == MouseButtonState.Pressed) DragMove();
@@ -284,20 +270,4 @@ public partial class MainWindow : Window
     private void Minimizar_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
 
     private void Fechar_Click(object sender, RoutedEventArgs e) => Close();
-
-    private void Configuracoes_Click(object sender, RoutedEventArgs e)
-    {
-        try
-        {
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = Configuracao.CaminhoDoArquivo,
-                UseShellExecute = true
-            });
-        }
-        catch
-        {
-            Recado($"O arquivo de configuração fica em: {Configuracao.CaminhoDoArquivo}", aviso: true);
-        }
-    }
 }

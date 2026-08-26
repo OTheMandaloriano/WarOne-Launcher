@@ -1,14 +1,18 @@
 using System.Windows;
-using System.Windows.Media.Imaging;
 using WarOne.Nucleo;
 
 namespace WarOne;
 
+/// <summary>
+/// Resultado da abertura: o que a janela principal precisa saber para não
+/// refazer o mesmo trabalho.
+/// </summary>
+public sealed record ResultadoDaAbertura(SituacaoDoServidor? Situacao, bool Desistiu);
+
 public partial class SplashWindow : Window
 {
-    public SituacaoDoServidor? Situacao { get; private set; }
-
     private readonly Configuracao _config;
+    private TaskCompletionSource<ResultadoDaAbertura>? _espera;
 
     public SplashWindow(Configuracao config)
     {
@@ -16,11 +20,14 @@ public partial class SplashWindow : Window
         _config = config;
 
         NomeDoServidor.Text = config.NomeDoServidor.ToUpperInvariant();
-
-        if (!string.IsNullOrWhiteSpace(config.Aparencia.FraseDaAbertura))
-            TextoEtapa.Text = config.Aparencia.FraseDaAbertura;
-
         AplicarImagens();
+        AplicarTextos();
+    }
+
+    private void AplicarTextos()
+    {
+        BotaoTentar.Content = Idioma.T("abertura.tentarDeNovo");
+        BotaoSeguir.Content = Idioma.T("abertura.continuar");
     }
 
     private void AplicarImagens()
@@ -31,8 +38,6 @@ public partial class SplashWindow : Window
             ImagemDeFundo.Source = bmpFundo;
             ImagemDeFundo.Visibility = Visibility.Visible;
 
-            // A imagem escurece o quanto a configuração pedir, para o texto
-            // por cima continuar legível seja qual for a foto escolhida.
             var quanto = Math.Clamp(_config.Aparencia.EscurecerFundo, 0, 1);
             if (quanto > 0)
             {
@@ -51,26 +56,115 @@ public partial class SplashWindow : Window
     }
 
     /// <summary>
-    /// Faz a primeira consulta ao servidor com a abertura na tela e devolve
-    /// o resultado, para a janela principal já abrir com o status resolvido.
-    /// O tempo mínimo evita o efeito de piscar quando a resposta é imediata.
+    /// Faz a preparação com a janela na tela e só termina quando houver um
+    /// desfecho: servidor respondeu, ou a pessoa decidiu o que fazer diante
+    /// do erro.
     /// </summary>
-    public async Task<SituacaoDoServidor> PrepararAsync()
+    public Task<ResultadoDaAbertura> PrepararAsync()
     {
-        var comeco = DateTime.UtcNow;
+        _espera = new TaskCompletionSource<ResultadoDaAbertura>();
+        _ = ExecutarAsync();
+        return _espera.Task;
+    }
 
-        var servidor = new Servidor(_config);
-        var situacao = await servidor.ConsultarAsync();
+    private async Task ExecutarAsync()
+    {
+        MostrarCarregando();
 
-        TextoEtapa.Text = situacao.Estado == EstadoDoServidor.NoAr
-            ? "servidor no ar"
-            : "servidor não respondeu";
+        // Etapa 1: os arquivos do jogo estão no lugar?
+        await Etapa(Idioma.T("abertura.verificando"), 0.25);
+        var achouOJogo = _config.DescobrirPastaDoJogo() is not null;
+        await Task.Delay(250);
 
-        var decorrido = DateTime.UtcNow - comeco;
-        var minimo = TimeSpan.FromMilliseconds(900);
-        if (decorrido < minimo) await Task.Delay(minimo - decorrido);
+        // Etapa 2: o servidor responde?
+        await Etapa(Idioma.T("abertura.conectando"), 0.55);
 
-        Situacao = situacao;
-        return situacao;
+        SituacaoDoServidor situacao;
+        try
+        {
+            situacao = await new Servidor(_config).ConsultarAsync();
+        }
+        catch (Exception e)
+        {
+            MostrarErro(Idioma.T("abertura.erroTitulo"), "WO-1002", e.Message);
+            return;
+        }
+
+        if (situacao.Estado == EstadoDoServidor.Fora)
+        {
+            // Erro que a pessoa consegue agir: o servidor pode estar
+            // desligado no momento, ou o endereço pode estar errado.
+            MostrarErro(Idioma.T("abertura.erroTitulo"), "WO-1001",
+                        $"{_config.Endereco}:{_config.Porta}");
+            return;
+        }
+
+        await Etapa(Idioma.T("abertura.pronto"), 1.0);
+        await Task.Delay(500);
+
+        if (!achouOJogo)
+        {
+            // O servidor está no ar, mas o jogo não foi encontrado. Não é
+            // motivo para travar aqui: a janela principal avisa e oferece
+            // as configurações.
+            _espera?.TrySetResult(new ResultadoDaAbertura(situacao, false));
+            return;
+        }
+
+        _espera?.TrySetResult(new ResultadoDaAbertura(situacao, false));
+    }
+
+    private async Task Etapa(string texto, double fracao)
+    {
+        TextoEtapa.Text = texto;
+        TextoPercentual.Text = $"{(int)Math.Round(fracao * 100)}%";
+        Progresso.Width = Math.Max(0, TrilhaFundo.ActualWidth * fracao);
+        await Task.Delay(180);
+    }
+
+    private void MostrarCarregando()
+    {
+        PainelCarregando.Visibility = Visibility.Visible;
+        PainelErro.Visibility = Visibility.Collapsed;
+        TrilhaFundo.Visibility = Visibility.Visible;
+    }
+
+    /// <summary>
+    /// Um código curto acompanha a mensagem. Ele não ajuda quem está
+    /// olhando, mas ajuda muito quando essa pessoa manda um print pedindo
+    /// socorro: dá para saber exatamente em que ponto parou.
+    /// </summary>
+    private void MostrarErro(string mensagem, string codigo, string? detalhe)
+    {
+        PainelCarregando.Visibility = Visibility.Collapsed;
+        PainelErro.Visibility = Visibility.Visible;
+        TrilhaFundo.Visibility = Visibility.Collapsed;
+
+        TextoErro.Text = mensagem;
+        CodigoDoErro.Text = string.IsNullOrWhiteSpace(detalhe)
+            ? codigo
+            : $"{codigo}  ·  {detalhe}";
+
+        BotaoTentar.Focus();
+    }
+
+    private async void Tentar_Click(object sender, RoutedEventArgs e)
+    {
+        MostrarCarregando();
+        await Task.Delay(200);
+        await ExecutarAsync();
+    }
+
+    private void Seguir_Click(object sender, RoutedEventArgs e)
+    {
+        // A pessoa escolheu abrir o launcher mesmo sem servidor. Faz
+        // sentido: ela pode querer conferir as configurações ou trocar o
+        // endereço, e para isso precisa da janela principal.
+        _espera?.TrySetResult(new ResultadoDaAbertura(null, false));
+    }
+
+    private void Fechar_Click(object sender, RoutedEventArgs e)
+    {
+        _espera?.TrySetResult(new ResultadoDaAbertura(null, true));
     }
 }

@@ -43,3 +43,11 @@ referencia/
 Thumbs.db
 desktop.ini
 *.log
+
+# ---------------------------------------------------------------------
+#  Ícone do executável
+#
+#  Hoje é arte de terceiros (Crytek e Level Up), usada temporariamente.
+#  O build funciona sem ele: o csproj só o usa se existir.
+# ---------------------------------------------------------------------
+Recursos/app.ico

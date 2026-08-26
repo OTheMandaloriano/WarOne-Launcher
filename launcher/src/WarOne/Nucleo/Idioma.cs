@@ -1,0 +1,206 @@
+namespace WarOne.Nucleo;
+
+/// <summary>
+/// Textos da interface em português e inglês.
+///
+/// A abordagem é deliberadamente simples: um dicionário por idioma e uma
+/// função de busca. O caminho "oficial" do WPF (arquivos .resx com
+/// satélites por cultura) exige um assembly por idioma e complica o
+/// arquivo único que distribuímos, e o ganho não aparece num launcher com
+/// poucas dezenas de frases.
+///
+/// Chave ausente devolve a própria chave, para uma tradução esquecida
+/// aparecer na tela em vez de virar espaço em branco.
+/// </summary>
+public static class Idioma
+{
+    public const string Portugues = "pt";
+    public const string Ingles = "en";
+
+    public static string Atual { get; private set; } = Portugues;
+
+    public static event Action? Mudou;
+
+    public static void Definir(string codigo)
+    {
+        var novo = codigo?.ToLowerInvariant() switch
+        {
+            "en" or "en-us" => Ingles,
+            _ => Portugues
+        };
+
+        if (novo == Atual) return;
+        Atual = novo;
+        Mudou?.Invoke();
+    }
+
+    public static string T(string chave)
+    {
+        var tabela = Atual == Ingles ? _en : _pt;
+        return tabela.TryGetValue(chave, out var texto) ? texto : chave;
+    }
+
+    /// <summary>Nome do idioma para mostrar no seletor.</summary>
+    public static string NomeDoIdioma(string codigo) =>
+        codigo == Ingles ? "EN  English" : "PT  Português";
+
+    private static readonly Dictionary<string, string> _pt = new()
+    {
+        // Abertura
+        ["abertura.verificando"]   = "verificando os arquivos",
+        ["abertura.conectando"]    = "conectando ao servidor",
+        ["abertura.pronto"]        = "servidor no ar",
+        ["abertura.semResposta"]   = "servidor não respondeu",
+        ["abertura.erroTitulo"]    = "Conexão indisponível",
+        ["abertura.tentarDeNovo"]  = "TENTAR NOVAMENTE",
+        ["abertura.continuar"]     = "CONTINUAR ASSIM MESMO",
+
+        // Login
+        ["login.chamada"]          = "ENTRAR NO {0}",
+        ["login.subchamada"]       = "Informe seu login e senha para acessar o cliente.",
+        ["login.usuario"]          = "LOGIN",
+        ["login.senha"]            = "SENHA",
+        ["login.lembrar"]          = "Lembrar de mim",
+        ["login.permanecer"]       = "Permanecer conectado",
+        ["login.entrar"]           = "ENTRAR",
+
+        // Tela principal, depois de entrar
+        ["principal.jogar"]        = "JOGAR",
+        ["principal.conectado"]    = "conectado",
+        ["principal.novidades"]    = "NOVIDADES",
+        ["principal.novidadeTitulo"] = "Servidor no ar",
+        ["principal.novidadeTexto"]  = "Avisos e notas de atualização aparecem aqui quando o servidor passar a publicá-los.",
+        ["principal.clientePronto"]  = "Cliente pronto",
+        ["principal.clienteAusente"] = "Cliente não encontrado",
+        ["principal.abrindoTitulo"]  = "ABRINDO O JOGO",
+        ["principal.abrindoDetalhe"] = "Leva cerca de um minuto na primeira vez.",
+        ["login.verificando"]      = "VERIFICANDO...",
+        ["login.abrindo"]          = "ABRINDO...",
+        ["login.servidorFora"]     = "SERVIDOR OFFLINE",
+        ["login.mostrarSenha"]     = "Mostrar a senha",
+        ["login.ocultarSenha"]     = "Ocultar a senha",
+
+        // Estado do servidor
+        ["servidor.noAr"]          = "no ar",
+        ["servidor.fora"]          = "fora do ar",
+        ["servidor.verificando"]   = "verificando",
+        ["servidor.ninguem"]       = "ninguém jogando",
+        ["servidor.umJogando"]     = "1 jogando",
+        ["servidor.jogando"]       = "{0} jogando",
+
+        // Recados
+        ["recado.digiteLogin"]     = "Digite o seu login.",
+        ["recado.digiteSenha"]     = "Digite a sua senha.",
+        ["recado.jaAberto"]        = "O jogo já está aberto nesta máquina.",
+        ["recado.semPasta"]        = "Não encontrei a pasta do jogo. Abra as configurações e informe onde ela está.",
+        ["recado.senhaErrada"]     = "Login ou senha incorretos.",
+        ["recado.semResposta"]     = "O servidor não respondeu. Ele pode estar desligado.",
+        ["recado.naoConferi"]      = "Não consegui conferir o login: {0}",
+        ["recado.naoAbriu"]        = "Não consegui abrir o jogo.",
+
+        // Confirmação
+        ["confirmado.titulo"]      = "LOGIN CONFIRMADO",
+        ["confirmado.detalhe"]     = "Conta validada. Abrindo o jogo...",
+
+        // Configurações
+        ["config.titulo"]          = "CONTA E CONFIGURAÇÕES",
+        ["config.perfil"]          = "PERFIL",
+        ["config.login"]           = "Login",
+        ["config.perfilDepois"]    = "Nome e patente aparecem depois que você entra no jogo pela primeira vez",
+        ["config.opcoes"]          = "CONFIGURAÇÕES",
+        ["config.idioma"]          = "Idioma do launcher",
+        ["config.limparLogin"]     = "Limpar login salvo",
+        ["config.limparLoginSub"]  = "Remove a conta lembrada deste computador",
+        ["config.capturas"]        = "Capturas de tela",
+        ["config.capturasSub"]     = "Abre a pasta de capturas do jogo",
+        ["config.trocarConta"]     = "TROCAR CONTA",
+        ["config.trocarContaSub"]  = "Sai da conta atual e volta para o login",
+        ["config.arquivo"]         = "Arquivo de configuração",
+        ["config.arquivoSub"]      = "Abre o launcher.config.json no bloco de notas",
+        ["config.fechar"]          = "FECHAR",
+        ["config.servidor"]        = "Servidor",
+        ["config.versao"]          = "Versão do jogo",
+        ["config.loginLimpo"]      = "Login salvo removido deste computador.",
+        ["config.semCapturas"]     = "Não encontrei a pasta de capturas.",
+
+        // Rodapé
+        ["rodape.configuracoes"]   = "configurações",
+        ["rodape.build"]           = "build {0}",
+    };
+
+    private static readonly Dictionary<string, string> _en = new()
+    {
+        ["abertura.verificando"]   = "checking files",
+        ["abertura.conectando"]    = "connecting to server",
+        ["abertura.pronto"]        = "server is up",
+        ["abertura.semResposta"]   = "server did not respond",
+        ["abertura.erroTitulo"]    = "Connection unavailable",
+        ["abertura.tentarDeNovo"]  = "TRY AGAIN",
+        ["abertura.continuar"]     = "CONTINUE ANYWAY",
+
+        ["login.chamada"]          = "SIGN IN TO {0}",
+        ["login.subchamada"]       = "Enter your login and password to access the client.",
+        ["login.usuario"]          = "LOGIN",
+        ["login.senha"]            = "PASSWORD",
+        ["login.lembrar"]          = "Remember me",
+        ["login.permanecer"]       = "Stay signed in",
+        ["login.entrar"]           = "SIGN IN",
+
+        ["principal.jogar"]        = "PLAY",
+        ["principal.conectado"]    = "signed in",
+        ["principal.novidades"]    = "NEWS",
+        ["principal.novidadeTitulo"] = "Server is up",
+        ["principal.novidadeTexto"]  = "Announcements and patch notes will show up here once the server starts publishing them.",
+        ["principal.clientePronto"]  = "Client ready",
+        ["principal.clienteAusente"] = "Client not found",
+        ["principal.abrindoTitulo"]  = "STARTING THE GAME",
+        ["principal.abrindoDetalhe"] = "It takes about a minute the first time.",
+        ["login.verificando"]      = "CHECKING...",
+        ["login.abrindo"]          = "STARTING...",
+        ["login.servidorFora"]     = "SERVER OFFLINE",
+        ["login.mostrarSenha"]     = "Show password",
+        ["login.ocultarSenha"]     = "Hide password",
+
+        ["servidor.noAr"]          = "online",
+        ["servidor.fora"]          = "offline",
+        ["servidor.verificando"]   = "checking",
+        ["servidor.ninguem"]       = "nobody playing",
+        ["servidor.umJogando"]     = "1 playing",
+        ["servidor.jogando"]       = "{0} playing",
+
+        ["recado.digiteLogin"]     = "Enter your login.",
+        ["recado.digiteSenha"]     = "Enter your password.",
+        ["recado.jaAberto"]        = "The game is already running on this machine.",
+        ["recado.semPasta"]        = "Game folder not found. Open settings and point to it.",
+        ["recado.senhaErrada"]     = "Wrong login or password.",
+        ["recado.semResposta"]     = "The server did not respond. It may be offline.",
+        ["recado.naoConferi"]      = "Could not verify the login: {0}",
+        ["recado.naoAbriu"]        = "Could not start the game.",
+
+        ["confirmado.titulo"]      = "LOGIN CONFIRMED",
+        ["confirmado.detalhe"]     = "Account verified. Starting the game...",
+
+        ["config.titulo"]          = "ACCOUNT AND SETTINGS",
+        ["config.perfil"]          = "PROFILE",
+        ["config.login"]           = "Login",
+        ["config.perfilDepois"]    = "Name and rank appear after you enter the game for the first time",
+        ["config.opcoes"]          = "SETTINGS",
+        ["config.idioma"]          = "Launcher language",
+        ["config.limparLogin"]     = "Clear saved login",
+        ["config.limparLoginSub"]  = "Removes the remembered account from this computer",
+        ["config.capturas"]        = "Screenshots",
+        ["config.capturasSub"]     = "Opens the game screenshots folder",
+        ["config.trocarConta"]     = "SWITCH ACCOUNT",
+        ["config.trocarContaSub"]  = "Signs out and returns to the login screen",
+        ["config.arquivo"]         = "Configuration file",
+        ["config.arquivoSub"]      = "Opens launcher.config.json in Notepad",
+        ["config.fechar"]          = "CLOSE",
+        ["config.servidor"]        = "Server",
+        ["config.versao"]          = "Game version",
+        ["config.loginLimpo"]      = "Saved login removed from this computer.",
+        ["config.semCapturas"]     = "Screenshots folder not found.",
+
+        ["rodape.configuracoes"]   = "settings",
+        ["rodape.build"]           = "build {0}",
+    };
+}
