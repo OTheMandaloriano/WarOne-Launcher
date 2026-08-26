@@ -16,15 +16,29 @@ O que a investigação revelou, com o que foi verificado na prática e não dedu
 
 **A `helper.dll` resolveria na raiz, mas nao da para o launcher usa-la.** Ela e v1.3.4.4, declara `TargetVersion: 1.11700.452.21500 (BR)` e traz `FixTooManyApps`. E assim que os dedicados escapam do aviso: o `DedicatedServer.exe` os abre com `-inject`. O problema e que o `Game.exe` nao aceita `-inject`, e o jogo e de 32 bits enquanto o launcher e de 64: injetar entre arquiteturas exige vasculhar o PEB do WOW64, e e o padrao que antivirus tratam como malware. Num programa distribuido para amigos, o risco supera o ganho.
 
-**O jogo grava um `game.cfg` que ele mesmo nao consegue reler, e para de abrir.** Ao sair, ele escreve `Saved Games\My Games\Warface\game.cfg`. Nesta build esse arquivo e gravado cifrado, e na abertura seguinte o jogo morre com violacao de acesso (`0xc0000005`) sempre no mesmo endereco, `0x00adc259`, antes de tocar na rede.
+**O jogo trava ao abrir por incompatibilidade do driver grafico, e nao por configuracao.** O sintoma e a caixa do CrashRpt ("Warface Trunk has stopped working") pedindo para enviar um relatorio a um servidor que nao existe mais. Lido o minidump: `ACCESS_VIOLATION` (`0xC0000005`) numa **leitura do endereco 0x8528**, ou seja, ponteiro nulo com deslocamento, sempre em `Game.exe + 0xADC259`.
 
-O defeito se realimenta e por isso engana: o travamento tambem interrompe a gravacao, o arquivo e reescrito, e a proxima abertura falha de novo. Quem passa por isso ve o jogo parar de abrir "do nada", com a caixa do CrashRpt pedindo para enviar um relatorio que nao vai a lugar nenhum, porque o servidor da Level Up nao existe mais.
+O topo da pilha e `igd9dxva32.dll`, o driver DirectX 9 da Intel, com `igc32.dll` e `igdgmm32.dll` logo abaixo. O jogo pede algo ao driver, recebe vazio e usa sem conferir. O log ja avisava, com `Current display mode is 1920x1080x32, (Unknown graphics card)`.
 
-Medido: com o arquivo presente, tres aberturas seguidas travaram. Apagando-o antes de cada abertura, tres funcionaram. Deixando-o vazio e somente-leitura, tres funcionaram e ele continuou vazio. O launcher passou a desarma-lo antes de abrir o jogo.
+**E intermitente**, na casa de uma falha a cada tres a cinco aberturas, o que engana bastante: qualquer coisa que se faca antes de uma abertura bem-sucedida parece ter resolvido.
 
-O que se perde: o que iria para esse arquivo nao persiste entre sessoes. As contas, os perfis e o progresso nao passam por ali, vivem no servidor.
+**O que NAO e a causa**, cada um descartado com teste:
 
-**Os arquivos de configuracao do usuario sao cifrados nesta build.** Tanto o `game.cfg` quanto o `Profiles\defaultttributes.xml` sao binarios do primeiro byte ao ultimo. No Warchaos, que roda o mesmo motor, os equivalentes sao texto puro. Isso importa na hora de diagnosticar: "cheio de bytes nao-imprimiveis" nao prova corrupcao aqui, e olhar o conteudo nao ajuda.
+| Suspeita | Como foi descartada |
+|---|---|
+| O tratamento do aviso "Too many apps" | Travou 6 de 6, com e sem ele |
+| Falta de memoria | A correlacao e **inversa**: em 91 execucoes, 81% de sucesso abaixo de 1000 MB livres e 22% acima de 2000 MB |
+| Corrupcao da instalacao | Os 453 arquivos do jogo batem por hash contra o pacote |
+| O `game.cfg` | Vazio e somente-leitura, funcionou 3 vezes e depois travou igual |
+| O `QueryCache` | Funcionou com ele presente e travou sem ele |
+| O cache de shaders | Travou com o cache apagado |
+| A pasta de configuracao do usuario | Travou tambem com a pasta zerada |
+| Os servidores dedicados | Travou com eles parados |
+| O servidor | Nao registra conexao nenhuma nesses horarios: o jogo morre antes da rede |
+
+**A pasta de configuracao do usuario nao e a que o `system.cfg` manda.** Ele define `sys_user_folder ="My Games\GameK01-452BR"`, mas o jogo grava em `My Games\Warface`, que acumulou 1096 arquivos desde junho, de outras instalacoes. Reparar que a linha usa `nome ="valor"` enquanto todas as outras usam `nome = valor`: o parser provavelmente a rejeita. Forcar a pasta certa por linha de comando **nao resolveu** o travamento (3 de 3), entao e desarrumacao, nao causa.
+
+**Os arquivos de configuracao do usuario sao cifrados nesta build.** Tanto o `game.cfg` quanto o `Profiles\defaultttributes.xml` sao binarios do primeiro ao ultimo byte, enquanto no Warchaos, que roda o mesmo motor, sao texto puro. Isso importa ao diagnosticar: "cheio de bytes nao-imprimiveis" nao prova corrupcao aqui.
 
 **O `GameStart_UID1.vbs` parou de funcionar quando a conta 1 virou conta fixa.** Ele usa o mecanismo de token temporario: chama `/settoken?id=1&token=12345` e abre o jogo com essa senha. Mas o `clients.js` procura em `localAccounts` **antes** dos tokens temporarios, entao a conta fixa vence e a senha `12345` e recusada com `Incorrect account or password`. O atalho continua no pacote e nao funciona mais para contas cadastradas.
 

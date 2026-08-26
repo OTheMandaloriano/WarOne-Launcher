@@ -56,11 +56,6 @@ public sealed class Jogo(Configuracao config)
             "+online_use_tls", "1",
             "+online_use_protect", "0");
 
-        // O jogo grava um game.cfg que ele mesmo não consegue reler, e a
-        // partir daí não abre mais. Desarmamos isso antes de cada abertura;
-        // o motivo completo está em ConfiguracaoDoJogo.
-        ConfiguracaoDoJogo.Neutralizar();
-
         try
         {
             var processo = Process.Start(new ProcessStartInfo

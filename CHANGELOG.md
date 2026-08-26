@@ -49,9 +49,9 @@ Agora a tela de login sabe apenas usuário e senha, e seu botão diz "ENTRAR". A
 
 ### Corrigido
 
-**O jogo parava de abrir depois de algumas sessoes.** Ele grava um `game.cfg` ao sair que nao consegue reler, e trava na abertura seguinte com violacao de acesso, antes de tocar na rede. Como o travamento tambem interrompe a gravacao, o defeito se realimentava: uma vez quebrado, nao abria mais.
+**Investigado o travamento do jogo ao abrir.** O motivo esta no driver grafico, nao no launcher nem na instalacao: violacao de acesso lendo ponteiro nulo, com `igd9dxva32.dll` (o DirectX 9 da Intel) no topo da pilha. E intermitente, cerca de uma falha a cada tres a cinco aberturas.
 
-O launcher passou a deixar esse arquivo vazio e somente-leitura antes de cada abertura. Verificado em tres rodadas seguidas, todas entrando no servidor.
+Uma correcao anterior, que deixava o `game.cfg` vazio e somente-leitura, foi **revertida**: os testes mostraram que ele nao era a causa, e ela custava as configuracoes do jogador sem resolver nada. O levantamento completo, com tudo que foi descartado e como, esta em `docs/DESCOBERTAS.md`.
 
 **O aviso "Too many apps" nao aparece mais.** Ele ja era respondido pelo launcher, mas a caixa chegava a piscar por cerca de 58 ms antes de sumir, tempo suficiente para assustar quem esta abrindo o jogo.
 

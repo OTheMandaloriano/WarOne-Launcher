@@ -79,12 +79,6 @@ class Program
             }
         });
 
-        // O launcher desarma o game.cfg antes de abrir o jogo, porque o
-        // jogo grava um arquivo que ele mesmo nao consegue reler. O teste
-        // faz o mesmo, senao mede um caminho que ninguem percorre.
-        var desarmou = ConfiguracaoDoJogo.Neutralizar();
-        Console.WriteLine("  game.cfg desarmado: " + (desarmou ? "sim" : "nao"));
-
         var p = Process.Start(new ProcessStartInfo
         {
             FileName = jogo,
