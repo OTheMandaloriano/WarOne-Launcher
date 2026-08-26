@@ -118,14 +118,46 @@ if (-not $Avatares) {
 
 if ($Avatares -and (Test-Path $Avatares)) {
     $copiados = 0
-    foreach ($f in Get-ChildItem $Avatares -File | Where-Object { $_.Extension -match '(?i)\.(png|jpg|jpeg)$' }) {
+    Add-Type -AssemblyName System.Drawing
+
+    $reduzidos = 0
+    foreach ($f in Get-ChildItem $Avatares -File | Where-Object { $_.Extension -match "(?i)[.](png|jpg|jpeg)$" }) {
         # Nomes com espaco e parentese complicam caminho em XAML;
-        # numeramos para ficar previsivel.
-        $novo = Join-Path $pastaAvatares ("avatar{0}{1}" -f (++$copiados), $f.Extension.ToLower())
+        # numeramos para ficar previsivel. Tudo vira png.
+        $novo = Join-Path $pastaAvatares ("avatar{0}.png" -f (++$copiados))
         if ((Test-Path $novo) -and -not $Refazer) { continue }
-        Copy-Item $f.FullName $novo -Force
+
+        # O avatar aparece num quadrado de poucas dezenas de pixels.
+        # Guardar 1024x1024 com mais de 1 MB para isso desperdica memoria
+        # e disco sem ganho nenhum: reduzimos para um tamanho que ainda
+        # atende telas grandes.
+        try {
+            $img = [System.Drawing.Image]::FromFile($f.FullName)
+            try {
+                $alvo = 256
+                if ($img.Width -le $alvo -and $img.Height -le $alvo) {
+                    $img.Save($novo, [System.Drawing.Imaging.ImageFormat]::Png)
+                } else {
+                    $escala = [Math]::Min($alvo / $img.Width, $alvo / $img.Height)
+                    $w = [int]($img.Width * $escala)
+                    $h = [int]($img.Height * $escala)
+                    $menor = New-Object System.Drawing.Bitmap($w, $h)
+                    $g = [System.Drawing.Graphics]::FromImage($menor)
+                    $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+                    $g.DrawImage($img, 0, 0, $w, $h)
+                    $g.Dispose()
+                    $menor.Save($novo, [System.Drawing.Imaging.ImageFormat]::Png)
+                    $menor.Dispose()
+                    $reduzidos++
+                }
+            } finally { $img.Dispose() }
+        } catch {
+            # Imagem que nao abre: copia como esta, para nao perder o arquivo
+            Copy-Item $f.FullName $novo -Force
+        }
     }
     Ok "$copiados avatares copiados de $Avatares"
+    if ($reduzidos -gt 0) { Info "$reduzidos foram reduzidos para caber em 256 pixels" }
 } else {
     Aviso "pasta de avatares nao encontrada"
     Info  "informe com: .\baixar-assets.ps1 -Avatares 'C:\caminho'"
