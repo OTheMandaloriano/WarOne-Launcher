@@ -8,6 +8,14 @@ O que a investigação revelou, com o que foi verificado na prática e não dedu
 
 **Os servidores dedicados são o próprio `Game.exe`.** O `DedicatedServer.exe` é só um injetor: ele carrega a `CryDedicatedPatch.dll` e abre um `Game.exe` com `-dedicated`. Isso tem duas consequências que já morderam: a VPS precisa do jogo inteiro (5,5 GB), e qualquer código que conte processos por nome vai confundir os dedicados com o cliente.
 
+**O aviso "Too many apps" vem do proprio jogo, e a causa sao os dedicados.** O jogo so admite uma instancia de si mesmo e pergunta antes de abrir a segunda. Como os quatro servidores dedicados sao o proprio `Game.exe`, quem hospeda na propria maquina ve o aviso sempre. Verificado: com os dedicados no ar a caixa aparece em 0,5 s; com eles parados, nao aparece.
+
+**A caixa nasce invisivel e so aparece 15 ms depois.** Medido nesta build com um hook de eventos: `EVENT_OBJECT_CREATE` aos 907 ms com `visivel=False`, `EVENT_OBJECT_SHOW` aos 922 ms. Essa fresta e o que permite responder antes de ela ser desenhada. Quem tratar so o `SHOW` chega tarde: sobra um piscar de algumas dezenas de milissegundos.
+
+**O texto do aviso nao esta em nenhum binario.** Procurado em ASCII e UTF-16 no `Game.exe`, `CryOnline.dll`, `helper.dll`, `CryDedicatedPatch.dll` e nos DLLs de nome aleatorio: nada. Os botoes aparecem em portugues porque sao os do proprio `MessageBox`, traduzidos pelo Windows; o titulo e o texto vem do jogo, em ingles, e nao acompanham o idioma. Por isso procurar a janela pelo titulo funciona em qualquer Windows.
+
+**A `helper.dll` resolveria na raiz, mas nao da para o launcher usa-la.** Ela e v1.3.4.4, declara `TargetVersion: 1.11700.452.21500 (BR)` e traz `FixTooManyApps`. E assim que os dedicados escapam do aviso: o `DedicatedServer.exe` os abre com `-inject`. O problema e que o `Game.exe` nao aceita `-inject`, e o jogo e de 32 bits enquanto o launcher e de 64: injetar entre arquiteturas exige vasculhar o PEB do WOW64, e e o padrao que antivirus tratam como malware. Num programa distribuido para amigos, o risco supera o ganho.
+
 **O `GameStart_UID1.vbs` parou de funcionar quando a conta 1 virou conta fixa.** Ele usa o mecanismo de token temporario: chama `/settoken?id=1&token=12345` e abre o jogo com essa senha. Mas o `clients.js` procura em `localAccounts` **antes** dos tokens temporarios, entao a conta fixa vence e a senha `12345` e recusada com `Incorrect account or password`. O atalho continua no pacote e nao funciona mais para contas cadastradas.
 
 **A tabela de patentes vai ate 76, e nao ate 100.** O `ExpCurve.xml` do gamedata desta build define de `level1` a `level76`, e o canal `pvp_pro` cobre 26 a 76. Foram baixadas 100 insignias: as 24 ultimas nao aparecem nesta versao.

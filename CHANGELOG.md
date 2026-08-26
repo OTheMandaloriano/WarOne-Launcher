@@ -49,6 +49,12 @@ Agora a tela de login sabe apenas usuário e senha, e seu botão diz "ENTRAR". A
 
 ### Corrigido
 
+**O aviso "Too many apps" nao aparece mais.** Ele ja era respondido pelo launcher, mas a caixa chegava a piscar por cerca de 58 ms antes de sumir, tempo suficiente para assustar quem esta abrindo o jogo.
+
+A investigacao mostrou que a caixa nasce invisivel aos 907 ms e so e exibida aos 922. O launcher passou a agir nessa fresta: pede ao Windows para avisar quando ela e criada, esconde e responde antes de ela ser desenhada. Medido com amostragem a cada 2 ms, ela deixou de ser vista em qualquer momento, e o jogo entra normalmente.
+
+A causa e o servidor: os quatro dedicados sao o proprio `Game.exe`, e o jogo so admite uma instancia. Com os dedicados parados o aviso nao aparece. Quem so joga, sem hospedar, nunca o via.
+
 **O diagnóstico acusaria falha com tudo funcionando.** O `VERIFICAR-SAUDE` conta como "componente" qualquer `node.exe` que não seja o XMPP nem um Masterserver, e espera exatamente dois. O renovador de caches e a API são um terceiro e um quarto, e teriam virado `Componentes (4 de 2)`. Os dois passaram a ser conferidos em separado.
 
 **Os avatares iam para o disco em 1024x1024**, com mais de 1 MB cada, para aparecer num quadrado de 34 pixels. O script passou a reduzi-los ao copiar, e o conjunto caiu de 8,4 MB para 2,8 MB.
