@@ -51,6 +51,14 @@ New-NetFirewallRule -DisplayName "$prefixo - Login (TCP $WFPortaPublica)" `
     -Profile Any -ErrorAction Stop | Out-Null
 Write-Ok "TCP $WFPortaPublica liberada (login e lobby)"
 
+# A API serve numeros e avisos ao launcher. Ela e liberada de proposito,
+# e a 8081 do emulador continua bloqueada logo abaixo: e justamente para
+# nao precisar abrir aquela que esta existe.
+New-NetFirewallRule -DisplayName "$prefixo - API do launcher (TCP $WFPortaApi)" `
+    -Direction Inbound -Action Allow -Protocol TCP -LocalPort $WFPortaApi `
+    -Profile Any -ErrorAction Stop | Out-Null
+Write-Ok "TCP $WFPortaApi liberada (API do launcher)"
+
 $portasJogo = ($WFCanais | ForEach-Object { $_.porta })
 New-NetFirewallRule -DisplayName "$prefixo - Partidas (UDP $($portasJogo[0])-$($portasJogo[-1]))" `
     -Direction Inbound -Action Allow -Protocol UDP -LocalPort $portasJogo `

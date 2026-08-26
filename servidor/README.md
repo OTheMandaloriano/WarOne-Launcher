@@ -86,3 +86,16 @@ Os detalhes completos estão em [`../docs/DESCOBERTAS.md`](../docs/DESCOBERTAS.m
 ## O que não entra aqui
 
 `servidor-ip.txt`, `launcher.config.json`, `_logs\`, `_contas\` e o banco em `MongoDb\db\`. Todos são específicos de cada máquina e estão no `.gitignore`.
+
+---
+
+## A API do launcher
+
+O `_api.js` sobe junto com o servidor e publica, na porta 8095, quantos
+jogadores estao online, quantas contas existem e os avisos do momento.
+
+Para publicar um aviso, edite `IgEmulator/_noticias.json`. A API o rele a
+cada 15 segundos, sem precisar reiniciar nada. O modelo esta em
+`exemplos/noticias.json`.
+
+As rotas estao documentadas em [docs/API.md](../docs/API.md).

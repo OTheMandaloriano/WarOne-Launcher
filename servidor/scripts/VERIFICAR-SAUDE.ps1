@@ -27,7 +27,8 @@ if ($procs.Count -eq 0) {
     # masterserver. Sem exclui-lo aqui, ele virava um terceiro
     # "componente" e a checagem acusava falha com tudo funcionando.
     $renov = @($procs | Where-Object { $_.CommandLine -like '*_renovar-cache*' }).Count
-    $comp  = @($procs | Where-Object { $_.Name -eq 'node.exe' -and $_.CommandLine -notlike '*tls-min*' -and $_.CommandLine -notlike '*server_id=*' -and $_.CommandLine -notlike '*_renovar-cache*' }).Count
+    $api   = @($procs | Where-Object { $_.CommandLine -like '*_api.js*' }).Count
+    $comp  = @($procs | Where-Object { $_.Name -eq 'node.exe' -and $_.CommandLine -notlike '*tls-min*' -and $_.CommandLine -notlike '*server_id=*' -and $_.CommandLine -notlike '*_renovar-cache*' -and $_.CommandLine -notlike '*_api.js*' }).Count
     $ded   = @($procs | Where-Object { $_.Name -eq 'DedicatedServer.exe' }).Count
 
     if ($mongo -eq 1) { Write-Ok "MongoDB" } else { Write-Falha "MongoDB ($mongo de 1)"; $problemas++ }
@@ -36,6 +37,8 @@ if ($procs.Count -eq 0) {
     if ($ms -eq $WFCanais.Count) { Write-Ok "Masterservers ($ms canais)" } else { Write-Falha "Masterservers ($ms de $($WFCanais.Count))"; $problemas++ }
     if ($renov -eq 1) { Write-Ok "Renovador de caches" }
     else { Write-Aviso "Renovador de caches parado: o ranking de clãs congela no estado atual" }
+    if ($api -eq 1) { Write-Ok "API do launcher" }
+    else { Write-Aviso "API do launcher parada: o launcher fica sem online, contas e notícias" }
     if ($ded -eq $WFCanais.Count) { Write-Ok "Servidores dedicados ($ded)" } else { Write-Aviso "Servidores dedicados ($ded de $($WFCanais.Count))" }
 }
 
@@ -43,6 +46,9 @@ if ($procs.Count -eq 0) {
 Write-Passo "Portas"
 if (Test-PortaEmUso $WFPortaPublica) { Write-Ok "TCP $WFPortaPublica escutando (login dos jogadores)" }
 else { Write-Falha "TCP $WFPortaPublica fechada. Ninguém consegue entrar."; $problemas++ }
+
+if (Test-PortaEmUso $WFPortaApi) { Write-Ok "TCP $WFPortaApi escutando (API do launcher)" }
+else { Write-Aviso "TCP $WFPortaApi fechada: o launcher fica sem online, contas e notícias" }
 
 foreach ($p in $WFPortasInternas) {
     $conexoes = Get-NetTCPConnection -State Listen -LocalPort $p -ErrorAction SilentlyContinue

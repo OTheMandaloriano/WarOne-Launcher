@@ -23,12 +23,16 @@ function Get-Prioridade {
     if ($p.Name -eq 'DedicatedServer.exe' -or $p.Name -eq 'Game.exe')       { return 1 }  # dedicados
     # O renovador sai cedo: ele dispara processos filhos que escrevem no
     # banco, e um filho nascido durante o desligamento fica orfao.
-    if ($p.CommandLine -like '*_renovar-cache*')                            { return 2 }  # renovador
-    if ($p.CommandLine -like '*server_id=*')                                { return 3 }  # masterservers
-    if ($p.Name -eq 'node.exe' -and $p.CommandLine -notlike '*tls-min*')    { return 4 }  # componentes
-    if ($p.CommandLine -like '*tls-min*')                                   { return 5 }  # xmpp
-    if ($p.Name -eq 'mongod.exe')                                           { return 6 }  # banco
-    return 7
+    # A API sai primeiro entre os de apoio: ela so le, entao derruba-la
+    # cedo nao interrompe nada, e evita responder com numeros de um
+    # servidor que ja esta descendo.
+    if ($p.CommandLine -like '*_api.js*')                                   { return 2 }  # api
+    if ($p.CommandLine -like '*_renovar-cache*')                            { return 3 }  # renovador
+    if ($p.CommandLine -like '*server_id=*')                                { return 4 }  # masterservers
+    if ($p.Name -eq 'node.exe' -and $p.CommandLine -notlike '*tls-min*')    { return 5 }  # componentes
+    if ($p.CommandLine -like '*tls-min*')                                   { return 6 }  # xmpp
+    if ($p.Name -eq 'mongod.exe')                                           { return 7 }  # banco
+    return 8
 }
 
 $parados = 0
@@ -38,6 +42,7 @@ foreach ($p in ($procs | Sort-Object { Get-Prioridade $_ })) {
               elseif ($p.Name -eq 'mongod.exe') { 'MongoDB' }
               elseif ($p.CommandLine -like '*tls-min*') { 'XmppServerTcp' }
               elseif ($p.CommandLine -like '*_renovar-cache*') { 'Renovador de caches' }
+              elseif ($p.CommandLine -like '*_api.js*') { 'API do launcher' }
               else { $p.Name }
     try {
         $obj = Get-Process -Id $p.ProcessId -ErrorAction Stop

@@ -120,6 +120,22 @@ foreach ($c in $WFCanais) {
 }
 
 # --- Servidores dedicados ----------------------------------------------
+# --- 6b. API do launcher ------------------------------------------------
+#  Serve ao launcher o numero de jogadores online, as contas cadastradas
+#  e os avisos. Ela existe para NAO expor a 8081 do emulador, que nao tem
+#  autenticacao nenhuma: quem alcanca aquela porta entra como qualquer
+#  jogador e le senhas. Esta so devolve numeros e texto publico.
+$api = Join-Path $WFEmu '_api.js'
+if (Test-Path $api) {
+    if (Start-Servico 'API do launcher' $WFNode $WFEmu @('_api.js', "$WFPortaApi", $WFLocale, $WFVersao) 'api' 'API\]:Online' 15) {
+        Write-Info "http://<endereco>:$WFPortaApi/status"
+    } else {
+        Write-Aviso "A API nao subiu. O servidor funciona; o launcher e que fica sem numeros."
+    }
+} else {
+    Write-Aviso "_api.js nao encontrado: o launcher fica sem online, contas e noticias."
+}
+
 Write-Passo "Servidores dedicados (onde as partidas rodam)"
 foreach ($c in $WFCanais) {
     $nome = "$($c.recurso)_$($c.porta)"

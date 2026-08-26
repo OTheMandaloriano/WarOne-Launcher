@@ -34,6 +34,11 @@ $Global:WFPortasInternas = @(27017, 5224, 5347, 8081)
 # Única porta TCP que o jogador precisa alcançar.
 $Global:WFPortaPublica   = 5222
 
+# A API do launcher e a segunda porta que precisa ser alcancavel de fora.
+# Ela existe justamente para NAO expor a 8081, que nao tem autenticacao
+# nenhuma: serve so numeros e avisos, e nunca senha, token ou login.
+$Global:WFPortaApi       = 8095
+
 function Write-Passo   { param($t) Write-Host ""; Write-Host "  $t" -ForegroundColor Cyan }
 function Write-Ok      { param($t) Write-Host "    [ OK ] $t" -ForegroundColor Green }
 function Write-Falha   { param($t) Write-Host "    [FALHA] $t" -ForegroundColor Red }

@@ -1,0 +1,14 @@
+[
+  {
+    "data": "2026-08-26",
+    "titulo": "Servidor no ar",
+    "texto": "O WarOne esta funcionando. Qualquer problema, chama no grupo.",
+    "destaque": true
+  },
+  {
+    "data": "2026-08-20",
+    "titulo": "Como criar sua conta",
+    "texto": "Peca seu login e senha para o dono do servidor. Depois e so abrir o launcher e entrar.",
+    "destaque": false
+  }
+]

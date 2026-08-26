@@ -8,6 +8,14 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ### Adicionado
 
+**API do launcher**, em `IgEmulator/_api.js`, na porta 8095. Quatro rotas: `/status`, `/online`, `/contas` e `/noticias`. Sobe junto com o servidor e aparece no diagnóstico.
+
+Ela existe por segurança, não por conforto. As informações já estavam no emulador, atrás da porta 8081, que não tem autenticação nenhuma: quem a alcança entra como qualquer jogador, derruba quem está online e lê senhas. A API lê pelo loopback e serve para fora apenas números e texto que qualquer jogador já veria no jogo. Por isso a 8095 é liberada no firewall e a 8081 continua bloqueada.
+
+Ela não serve perfil nem saldo. Os dados existem, mas falta decidir como autenticar a consulta sem transportar senha em HTTP simples, e essa decisão merece ser tomada de propósito. A referência das rotas está em `docs/API.md`.
+
+**Avisos por arquivo.** O `_noticias.json`, ao lado da API, define o que o launcher mostra. Editar o arquivo basta: a API o relê a cada 15 segundos, sem reiniciar nada.
+
 **Renovação contínua dos caches.** Os caches eram gerados uma vez, na primeira subida, e nunca mais. O material original oferecia os `TimerCache*.bat` para isso, apresentados no guia como alternativa aos `Cache*.bat` quando na verdade são o modo contínuo: o mesmo comando em laço, a cada 240 segundos para o `clan_list` e 7200 para o `missions_pve`. Sem eles o ranking de clãs congela no estado da primeira geração.
 
 O `INICIAR-SERVIDOR` agora sobe um `_renovar-cache.js`, que faz o trabalho dos dois em um processo só. O `shop` fica de fora de propósito: ele só muda quando alguém edita a loja, e regerar 200 KB a toa a cada poucos minutos custa mais do que resolve.
@@ -41,7 +49,7 @@ Agora a tela de login sabe apenas usuário e senha, e seu botão diz "ENTRAR". A
 
 ### Corrigido
 
-**O diagnóstico acusaria falha com tudo funcionando.** O `VERIFICAR-SAUDE` conta como "componente" qualquer `node.exe` que não seja o XMPP nem um Masterserver, e espera exatamente dois. O renovador de caches é um terceiro, e teria virado `Componentes (3 de 2)`. Passou a ser conferido em separado.
+**O diagnóstico acusaria falha com tudo funcionando.** O `VERIFICAR-SAUDE` conta como "componente" qualquer `node.exe` que não seja o XMPP nem um Masterserver, e espera exatamente dois. O renovador de caches e a API são um terceiro e um quarto, e teriam virado `Componentes (4 de 2)`. Os dois passaram a ser conferidos em separado.
 
 **Os avatares iam para o disco em 1024x1024**, com mais de 1 MB cada, para aparecer num quadrado de 34 pixels. O script passou a reduzi-los ao copiar, e o conjunto caiu de 8,4 MB para 2,8 MB.
 
