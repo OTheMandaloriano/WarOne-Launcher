@@ -78,6 +78,18 @@ Medido: **com o hook, 5 de 7 aberturas em modo janela travaram; sem ele, 14 de 1
 
 ## Sobre segurança
 
+**A tela de "enviar relatorio de erro" pode ser desligada, e nao serve para nada aqui.** Quem a mostra e o `CrashSender1402.exe`, que tenta enviar o relatorio para `http://<internal-endpoint>/crashfix/...`, endereco da rede interna da Level Up. Testado: nao responde. A tela pede permissao para mandar algo a lugar nenhum.
+
+O `Game.exe` importa o `CrashRpt1402.dll`, que nao pode sair, mas **nao** cita o `CrashSender1402.exe`. Renomeando so o enviador, verificado com travamentos provocados de proposito: nenhuma tela apareceu, nenhum relatorio ficou pendente, e o jogo continuou normal.
+
+O custo e perder os minidumps, que sao o que permite diagnosticar um travamento. Para devolver, basta renomear de volta.
+
+**Nao da para apontar os relatorios para um servidor nosso.** Parecia possivel, porque o `system.cfg` tem `sys_crashserver_url` na linha 181. Testado: subi um receptor HTTP proprio, apontei a linha para ele e provoquei um travamento com o hook antigo. **Nada chegou**, embora o receptor respondesse a um teste manual.
+
+O motivo aparece na busca: `sys_crashserver_url`, `crashfix` e `<internal-endpoint>` **nao existem em binario nenhum** do jogo, nem em ASCII nem em UTF-16. Aquela linha e resto de configuracao que ninguem le mais. A URL real esta compilada dentro do executavel, provavelmente cifrada pela protecao da StarForce, e mudar isso exigiria editar o binario.
+
+Se um dia quisermos receber travamentos dos jogadores, o caminho e outro: o launcher enviar o minidump, que ele consegue achar em `%LOCALAPPDATA%\CrashRpt`, para uma rota da nossa API.
+
 **As contas de login `1` e `2` sao administradores, e isso esta fixo no codigo.** O `admin_cmd.js:436` decide assim: se o login nao for "1" nem "2", quem tentou um comando e expulso do servidor. Nao ha campo de permissao no perfil nem no banco.
 
 Duas consequencias praticas. A conta 2, que o CRIAR-CONTA gera como qualquer outra, **nasce com poder de administrador**: pode banir, expulsar, dar itens e ligar modo observador. Entregar o login 2 para um amigo e entregar o servidor. E mudar isso exige editar o emulador, porque o numero esta escrito no meio da funcao.

@@ -283,6 +283,22 @@ um e-mail) fecha esse buraco.
 
 A API `/status` já existe e devolve exatamente o que esse vigia precisa.
 
+### Receber os travamentos dos jogadores
+
+**Prioridade baixa, mas barato quando a API ja existe.** Quando um amigo
+tiver o jogo travando, hoje a unica saida e ele descrever o que
+aconteceu. O minidump que explica o travamento fica na maquina dele, em
+`%LOCALAPPDATA%\CrashRpt`, e ninguem olha.
+
+O caminho natural: o launcher percebe que o jogo morreu cedo demais,
+acha o minidump mais recente e oferece enviar para uma rota da API. Com
+ele em maos, da para ler a excecao, o endereco e a pilha, que foi
+exatamente como o travamento do `ddraw.dll` foi diagnosticado aqui.
+
+**O que nao funciona:** apontar o `sys_crashserver_url` do `system.cfg`
+para um servidor nosso. Essa linha nao e lida por ninguem, e o teste
+esta em [DESCOBERTAS](DESCOBERTAS.md).
+
 ### Convite em vez de cadastro manual
 
 Em vez de você criar cada conta na mão, gerar um código de convite que o
