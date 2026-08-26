@@ -24,6 +24,24 @@ Substitui o launcher original da Level Up, que depende de servidores desligados 
 
 O [roadmap](docs/ROADMAP.md) detalha cada um, com o que cada função exige.
 
+**Para retomar o trabalho, comece por [docs/ESTADO.md](docs/ESTADO.md):**
+onde o projeto está, o que falta e qual é o próximo passo.
+
+---
+
+## Organização do repositório
+
+| Pasta | O que é |
+|---|---|
+| `launcher/` | O projeto C# |
+| `servidor/` | Scripts de quem hospeda |
+| `cliente/` | Scripts de quem joga |
+| `ferramentas/` | Scripts de apoio ao desenvolvimento |
+| `docs/` | Estado, roadmap, decisões e levantamentos |
+
+Os scripts aqui são a origem, e os pacotes entregues são montados a
+partir deles. O contrário já custou um script perdido.
+
 ---
 
 ## Como usar
@@ -77,7 +95,7 @@ Os caminhos de imagem podem ser relativos à pasta do launcher, o que permite di
 ### Compilar
 
 ```bash
-cd src/WarOne
+cd launcher/src/WarOne
 dotnet build -c Release
 ```
 

@@ -1,6 +1,17 @@
 # Roadmap
 
-O que o launcher ainda vai ganhar, em que ordem, e o que cada função exige. Escrito para servir de referência quando o trabalho for retomado.
+O detalhe de cada função que o launcher ainda vai ganhar, e o que cada uma
+exige para existir.
+
+**A ordem de execução não está aqui, e sim em [ESTADO](ESTADO.md).** Este
+documento descreve as peças; aquele diz onde estamos e qual é a próxima.
+Manter a ordem em dois lugares garante que um dos dois fique errado.
+
+Uma correção de rumo vale registrar: a primeira versão deste roadmap punha
+"reparar arquivos" como fase 1 e a API como fase 3. Estava invertido. A API
+é mais barata, destrava mais coisas de uma vez (notícias, jogadores online,
+perfil, saldo), e monta a mesma infraestrutura HTTP de que o manifesto de
+reparo vai precisar depois. Ela passou a ser a primeira.
 
 ---
 
@@ -50,9 +61,9 @@ Esta é a parte que decide a ordem. Algumas funções são independentes, outras
 
 ---
 
-## Fase 1: reparar arquivos
+## Reparar arquivos
 
-**Por que primeiro:** resolve um problema real (arquivo corrompido faz o jogo travar ou fechar sozinho) e é mais simples que atualizar, apesar de usar a mesma base. Quem monta o reparo já tem metade da atualização pronta.
+**Por que vale:** resolve um problema real (arquivo corrompido faz o jogo travar ou fechar sozinho) e é mais simples que atualizar, apesar de usar a mesma base. Quem monta o reparo já tem metade da atualização pronta.
 
 **Como funciona:** o servidor publica um manifesto listando cada arquivo com tamanho e hash.
 
@@ -79,9 +90,9 @@ Nada disso é necessário na primeira versão. Baixar o arquivo inteiro é mais 
 
 ---
 
-## Fase 2: atualizar o próprio launcher
+## Atualizar o próprio launcher
 
-**Por que cedo:** sem isso, cada correção vira reenvio manual do programa para todo mundo por WhatsApp. É a função que mais economiza trabalho seu.
+**Por que vale:** sem isso, cada correção vira reenvio manual do programa para todo mundo por WhatsApp. É a função que mais economiza trabalho seu.
 
 **Como funciona:** um JSON com a versão mais recente e o endereço do executável. O launcher compara com a própria versão, avisa, baixa e se substitui na próxima abertura.
 
@@ -89,7 +100,7 @@ Nada disso é necessário na primeira versão. Baixar o arquivo inteiro é mais 
 
 ---
 
-## Fase 3: a API e as informações
+## A API e as informações
 
 Aqui entram as áreas que você quer, e todas dependem da mesma base.
 
@@ -112,9 +123,9 @@ Os dois primeiros já são fáceis: o emulador tem um `/getonline`, e a contagem
 
 ---
 
-## Fase 4: loja e cash
+## Loja e cash
 
-Deixada por último de propósito.
+Deixada para o fim de propósito.
 
 Com moeda do jogo, distribuída por você, é só mais uma tela consumindo a API.
 
