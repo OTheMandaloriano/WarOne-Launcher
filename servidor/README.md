@@ -99,3 +99,26 @@ cada 15 segundos, sem precisar reiniciar nada. O modelo esta em
 `exemplos/noticias.json`.
 
 As rotas estao documentadas em [docs/API.md](../docs/API.md).
+
+---
+
+## Limpeza
+
+O jogo e o servidor espalham log por onde passam, e nada limpa isso. Em
+poucas semanas a pasta do jogo fica cheia de arquivo que ninguem vai
+ler, e o que interessa se perde no meio.
+
+O `LIMPAR.bat` resolve. Ele **roda em modo de conferencia por padrao**:
+mostra o que sairia e nao apaga nada. Para apagar de verdade:
+
+```
+LIMPAR.bat -Apagar
+LIMPAR.bat -Apagar -Dias 7     mantem a ultima semana de log
+```
+
+O que nunca sai: o banco (contas, perfis, progresso), as contas em
+`_contas`, os recursos do launcher, os arquivos do jogo, os scripts e a
+configuracao.
+
+Com o servidor no ar, os logs em uso ficam de fora, e ele avisa. Para
+limpar tudo, pare o servidor antes.
