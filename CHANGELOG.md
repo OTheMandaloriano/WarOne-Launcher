@@ -8,6 +8,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ### Adicionado
 
+**Perfil com avatar, insígnia de patente e bandeira do idioma.** As imagens vêm do script `ferramentas/baixar-assets.ps1` e não do repositório, porque são arte de terceiros. Um clone limpo compila e roda sem elas.
+
+**Tratamento global de erro.** Qualquer falha não prevista vira uma mensagem na tela e uma linha em `erro.log`, ao lado do executável. Antes, uma exceção no caminho fechava o launcher em silêncio.
+
 **Botão de mostrar e ocultar a senha.** O `PasswordBox` do WPF não expõe o texto, então há um campo de texto no mesmo lugar e a troca é de qual dos dois aparece.
 
 **Tela de abertura com etapas e erro.** Ela mostra em que ponto está e, se a conexão falhar, apresenta a mensagem com um código (`WO-1001`, `WO-1002`) e os botões de tentar de novo ou seguir assim mesmo. Antes ela falhava em silêncio e abria a janela principal como se nada tivesse acontecido.
