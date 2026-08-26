@@ -23,13 +23,19 @@ if ($procs.Count -eq 0) {
     $mongo = @($procs | Where-Object { $_.Name -eq 'mongod.exe' }).Count
     $xmpp  = @($procs | Where-Object { $_.CommandLine -like '*tls-min*' }).Count
     $ms    = @($procs | Where-Object { $_.CommandLine -like '*server_id=*' }).Count
-    $comp  = @($procs | Where-Object { $_.Name -eq 'node.exe' -and $_.CommandLine -notlike '*tls-min*' -and $_.CommandLine -notlike '*server_id=*' }).Count
+    # O renovador tambem e node.exe e nao tem marca de xmpp nem de
+    # masterserver. Sem exclui-lo aqui, ele virava um terceiro
+    # "componente" e a checagem acusava falha com tudo funcionando.
+    $renov = @($procs | Where-Object { $_.CommandLine -like '*_renovar-cache*' }).Count
+    $comp  = @($procs | Where-Object { $_.Name -eq 'node.exe' -and $_.CommandLine -notlike '*tls-min*' -and $_.CommandLine -notlike '*server_id=*' -and $_.CommandLine -notlike '*_renovar-cache*' }).Count
     $ded   = @($procs | Where-Object { $_.Name -eq 'DedicatedServer.exe' }).Count
 
     if ($mongo -eq 1) { Write-Ok "MongoDB" } else { Write-Falha "MongoDB ($mongo de 1)"; $problemas++ }
     if ($xmpp  -eq 1) { Write-Ok "XmppServerTcp" } else { Write-Falha "XmppServerTcp ($xmpp de 1)"; $problemas++ }
     if ($comp  -eq 2) { Write-Ok "Componentes (Conference e WFC)" } else { Write-Falha "Componentes ($comp de 2)"; $problemas++ }
     if ($ms -eq $WFCanais.Count) { Write-Ok "Masterservers ($ms canais)" } else { Write-Falha "Masterservers ($ms de $($WFCanais.Count))"; $problemas++ }
+    if ($renov -eq 1) { Write-Ok "Renovador de caches" }
+    else { Write-Aviso "Renovador de caches parado: o ranking de clãs congela no estado atual" }
     if ($ded -eq $WFCanais.Count) { Write-Ok "Servidores dedicados ($ded)" } else { Write-Aviso "Servidores dedicados ($ded de $($WFCanais.Count))" }
 }
 

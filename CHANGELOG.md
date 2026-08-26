@@ -8,6 +8,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ### Adicionado
 
+**Renovação contínua dos caches.** Os caches eram gerados uma vez, na primeira subida, e nunca mais. O material original oferecia os `TimerCache*.bat` para isso, apresentados no guia como alternativa aos `Cache*.bat` quando na verdade são o modo contínuo: o mesmo comando em laço, a cada 240 segundos para o `clan_list` e 7200 para o `missions_pve`. Sem eles o ranking de clãs congela no estado da primeira geração.
+
+O `INICIAR-SERVIDOR` agora sobe um `_renovar-cache.js`, que faz o trabalho dos dois em um processo só. O `shop` fica de fora de propósito: ele só muda quando alguém edita a loja, e regerar 200 KB a toa a cada poucos minutos custa mais do que resolve.
+
+
+**`docs/ESTADO.md`**, com onde o projeto está, o que falta e o próximo passo. É a porta de entrada para retomar o trabalho.
+
 **Perfil com avatar, insígnia de patente e bandeira do idioma.** As imagens vêm do script `ferramentas/baixar-assets.ps1` e não do repositório, porque são arte de terceiros. Um clone limpo compila e roda sem elas.
 
 **Tratamento global de erro.** Qualquer falha não prevista vira uma mensagem na tela e uma linha em `erro.log`, ao lado do executável. Antes, uma exceção no caminho fechava o launcher em silêncio.
@@ -33,6 +40,8 @@ Agora a tela de login sabe apenas usuário e senha, e seu botão diz "ENTRAR". A
 **Projeto C# movido para `launcher/`**, com o servidor ao lado em `servidor/`.
 
 ### Corrigido
+
+**O diagnóstico acusaria falha com tudo funcionando.** O `VERIFICAR-SAUDE` conta como "componente" qualquer `node.exe` que não seja o XMPP nem um Masterserver, e espera exatamente dois. O renovador de caches é um terceiro, e teria virado `Componentes (3 de 2)`. Passou a ser conferido em separado.
 
 **Os avatares iam para o disco em 1024x1024**, com mais de 1 MB cada, para aparecer num quadrado de 34 pixels. O script passou a reduzi-los ao copiar, e o conjunto caiu de 8,4 MB para 2,8 MB.
 

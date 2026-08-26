@@ -36,25 +36,28 @@ confirmação. Falta apertar F2 à mão uma vez.
 
 ---
 
-## Lacuna conhecida: os caches nunca são renovados
+## Renovação contínua dos caches
 
-Os scripts geram `shop`, `clan_list` e `missions_pve` uma vez, na
-primeira subida, e nunca mais. O material original oferece uma variante
-`TimerCache` que repete a geração em laço: a cada 240 segundos para o
-`clan_list` e a cada 7200 para o `missions_pve`. O guia apresenta as duas
-com um "ou", como se fossem equivalentes, e não são.
+Os scripts geravam `shop`, `clan_list` e `missions_pve` uma vez, na
+primeira subida, e nunca mais. O material original oferece variantes
+`TimerCache` que repetem a geração em laço, e o guia as apresenta com um
+"ou", como se fossem equivalentes aos `Cache`. Não são: são o modo
+contínuo. Sem elas o ranking de clãs congela no estado da primeira
+geração.
 
-**A consequência prática:** o ranking de clãs fica congelado no estado da
-geração inicial. Hoje isso não aparece, porque ainda não há clãs. Vai
-aparecer no dia em que houver.
+O `INICIAR-SERVIDOR` passou a subir um `_renovar-cache.js`, que faz o
+trabalho das duas em um processo só: `clan_list` a cada 240 segundos e
+`missions_pve` a cada 7200. O `shop` fica de fora de propósito, porque só
+muda quando alguém edita a loja.
 
-Não quebra nada, e é por isso que passa despercebido. O detalhe técnico
-está em [DESCOBERTAS](DESCOBERTAS.md), inclusive o fato de o
-`TimerCache` das missões apontar para o locale russo.
+Funciona porque o Masterserver relê o banco a cada 10 segundos e
+recarrega quando o hash muda. Regravar o cache basta, sem reiniciar
+nada.
 
-**O que resolve:** o Masterserver relê o banco a cada 10 segundos, então
-basta regravar o cache para ele recarregar sozinho. Não é preciso
-reiniciar nada.
+Fechar isso expôs um segundo problema, que teria dado alarme falso: o
+`VERIFICAR-SAUDE` conta como "componente" qualquer `node.exe` que não
+seja o XMPP nem um Masterserver, e espera exatamente dois. O renovador
+seria um terceiro. Passou a ser conferido em separado.
 
 ---
 

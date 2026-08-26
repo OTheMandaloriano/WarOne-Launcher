@@ -91,6 +91,25 @@ if ($faltando.Count -gt 0) {
     }
 }
 
+# --- 5b. Renovacao continua dos caches ----------------------------------
+#  Gerar uma vez nao basta: o clan_list reflete o ranking, que muda a cada
+#  partida de cla. O Masterserver rele o banco a cada 10 segundos, entao
+#  regravar o cache e suficiente para ele recarregar sozinho.
+#
+#  O material original fazia isso com os TimerCache*.bat, uma janela de
+#  terminal por cache. Aqui e um processo so, que o PARAR-SERVIDOR ja
+#  encerra porque roda com o node.exe desta instalacao.
+$renovador = Join-Path $WFEmu '_renovar-cache.js'
+if (Test-Path $renovador) {
+    if (Start-Servico 'Renovador de caches' $WFNode $WFEmu @('_renovar-cache.js', $WFLocale, $WFVersao) 'renovador' 'Renovador\] Online' 15) {
+        Write-Info "clan_list a cada 4 min, missions_pve a cada 2 h"
+    } else {
+        Write-Aviso "O renovador nao subiu. O servidor funciona, mas o ranking de clas fica congelado."
+    }
+} else {
+    Write-Aviso "_renovar-cache.js nao encontrado: os caches nao serao renovados."
+}
+
 # --- 6. Masterservers ---------------------------------------------------
 Write-Passo "[6/6] Canais de jogo (Masterservers)"
 foreach ($c in $WFCanais) {
