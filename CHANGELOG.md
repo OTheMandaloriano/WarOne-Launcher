@@ -34,6 +34,8 @@ Agora a tela de login sabe apenas usuário e senha, e seu botão diz "ENTRAR". A
 
 ### Corrigido
 
+**Os avatares iam para o disco em 1024x1024**, com mais de 1 MB cada, para aparecer num quadrado de 34 pixels. O script passou a reduzi-los ao copiar, e o conjunto caiu de 8,4 MB para 2,8 MB.
+
 **O launcher encerrava sozinho ao trocar de janela.** Por padrão o WPF fecha o aplicativo quando a última janela some, e o fluxo tem instantes sem nenhuma janela aberta. Passou a usar encerramento explícito.
 
 ---
