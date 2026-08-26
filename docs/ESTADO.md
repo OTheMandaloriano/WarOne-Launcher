@@ -28,6 +28,7 @@ launcher consumir o que a API já serve.
 | Pacote do cliente | 5,25 GB, com o launcher atual, sem log de execução dentro |
 | Pacote do servidor | 50 MB, scripts conferidos byte a byte contra este repositório |
 | API do launcher | Quatro rotas no ar; o contador foi de 0 para 1 com o jogo aberto e voltou a 0 ao fechar |
+| Perfil no launcher | Nick, patente, saldo e cargo vindos do servidor, sobre conexão cifrada |
 
 ## Pronto, mas ainda não verificado
 
@@ -65,23 +66,19 @@ seria um terceiro. Passou a ser conferido em separado.
 
 ## O que falta, em ordem
 
-### 1. Notícias, online e perfil na tela do launcher
+### 1. Notícias e jogadores online na tela
 
-A API já serve os números. O que falta é o launcher consumi-los: hoje ele
-mostra o perfil com dados locais e não pergunta nada ao servidor além de
-"a porta responde?".
+O perfil já chegou: nick, patente, saldo e cargo vêm do servidor. Falta a
+área de avisos consumir `/noticias`, e o contador de quem está online
+aparecer na barra de status.
 
-É o que faz o launcher parecer vivo em vez de uma tela com um botão.
+### 2. Um certificado próprio para a API
 
-### 2. Perfil e saldo, com a decisão de autenticação tomada
-
-Os dados existem e são exatamente os que o launcher precisa: `nick`,
-`experience`, `game_money`, `cry_money`, `crown_money`, `clan_name`. O
-que falta não é o dado, é **decidir como autenticar a consulta sem
-transportar senha em HTTP simples**.
-
-Enquanto essa decisão não for tomada de propósito, a API não serve dado
-de conta nenhuma. Foi deixado assim de propósito, e não por esquecimento.
+A rota do perfil só responde por conexão cifrada, e hoje ela usa o
+certificado do XmppServerTcp: vencido desde 2016 e emitido para outro
+domínio. Ele cifra o caminho, que é o que impede alguém na rede de ler a
+senha, mas **não prova a identidade do servidor**. Um certificado próprio
+resolve os dois, e é barato de gerar.
 
 ### 3. Manifesto, verificar e reparar
 

@@ -50,6 +50,11 @@ public partial class MainWindow : Window
 
         AvisarSeJogoNaoEncontrado();
 
+        // O que só o servidor sabe (nick, patente de verdade, saldo e
+        // cargo) chega depois, sem segurar a tela. Sem API configurada
+        // ou com ela fora do ar, nada disso aparece e o resto funciona.
+        _ = CarregarPerfilDoServidorAsync();
+
         _relogio = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(20) };
         _relogio.Tick += (_, _) => { if (!_ocupado) _ = AtualizarStatusAsync(); };
         _relogio.Start();
@@ -102,6 +107,79 @@ public partial class MainWindow : Window
             Insignia.Visibility = Visibility.Collapsed;
             PatenteDoJogador.Text = Idioma.T("perfil.conectado");
         }
+    }
+
+    /// <summary>
+    /// Busca no servidor o que só ele sabe: nick, patente de verdade,
+    /// saldo e cargo.
+    ///
+    /// Roda depois da tela já estar montada, e em silêncio. Sem API
+    /// configurada, ou com ela fora do ar, nada muda: a tela continua
+    /// mostrando o login e a patente local, que é o que temos.
+    /// </summary>
+    private async Task CarregarPerfilDoServidorAsync()
+    {
+        var doServidor = await PerfilDoServidor.BuscarAsync(
+            _config, _sessao.Login, _sessao.Senha);
+
+        if (doServidor is null || !doServidor.TemPerfil) return;
+
+        if (!string.IsNullOrWhiteSpace(doServidor.Nick))
+            NomeDoJogador.Text = doServidor.Nick;
+
+        // O cargo vem do servidor, e não de regra nossa: são as contas que
+        // o emulador aceita em comando de administrador.
+        CargoDoJogador.Text = Idioma.T("perfil.administrador");
+        CargoDoJogador.Visibility = doServidor.Admin ? Visibility.Visible : Visibility.Collapsed;
+
+        var patente = doServidor.Patente?.Numero ?? 0;
+        if (patente > 0)
+        {
+            var insignia = ImagensDoPerfil.Insignia(patente);
+            if (insignia is not null)
+            {
+                Insignia.Source = insignia;
+                Insignia.Visibility = Visibility.Visible;
+            }
+            PatenteDoJogador.Text = NomesDePatente.Descrever(patente);
+
+            // Quanto falta para a próxima só interessa a quem for olhar,
+            // então vai na dica e não ocupa espaço na barra.
+            var p = doServidor.Patente!;
+            BotaoPerfil.ToolTip = p.Proxima > 0
+                ? string.Format(Idioma.T("perfil.progresso"), p.Progresso, p.Proxima, p.Faltam)
+                : null;
+        }
+
+        MostrarMoedas(doServidor.Moedas);
+    }
+
+    /// <summary>
+    /// Mostra o saldo na barra de status. Valores encurtados, porque três
+    /// números de sete dígitos lado a lado não cabem nem se leem; o exato
+    /// fica na dica.
+    /// </summary>
+    private void MostrarMoedas(MoedasDoJogador? moedas)
+    {
+        if (moedas is null) return;
+
+        void Pendurar(System.Windows.Controls.Image icone,
+                      System.Windows.Controls.TextBlock valor,
+                      string arquivo, long quanto)
+        {
+            var imagem = ImagensDoPerfil.Moeda(arquivo);
+            if (imagem is not null) icone.Source = imagem;
+            else icone.Visibility = Visibility.Collapsed;
+
+            valor.Text = PerfilDoServidor.Encurtar(quanto);
+            valor.ToolTip = quanto.ToString("N0");
+        }
+
+        Pendurar(IconeGp, ValorGp, "gp", moedas.Gp);
+        Pendurar(IconeCash, ValorCash, "cash", moedas.Cash);
+        Pendurar(IconeCoroa, ValorCoroa, "coroa", moedas.Coroa);
+
+        PainelMoedas.Visibility = Visibility.Visible;
     }
 
     // =====================================================================

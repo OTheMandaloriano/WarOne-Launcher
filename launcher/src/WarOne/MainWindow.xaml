@@ -64,6 +64,16 @@
                                                FontFamily="Segoe UI" FontSize="12" FontWeight="SemiBold"
                                                Foreground="{DynamicResource Texto}"
                                                HorizontalAlignment="Right"/>
+
+                                    <!-- Cargo. Só aparece para quem tem um, e o
+                                         servidor é quem diz: são as contas que o
+                                         emulador aceita em comando de administrador. -->
+                                    <TextBlock x:Name="CargoDoJogador" Text="Administrador do servidor"
+                                               FontFamily="Segoe UI" FontSize="9.5"
+                                               Foreground="{DynamicResource Acento}"
+                                               HorizontalAlignment="Right" Visibility="Collapsed"
+                                               Margin="0,1,0,0"/>
+
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
                                                 Margin="0,1,0,0">
                                         <Image x:Name="Insignia" Height="15" MaxWidth="22"
@@ -106,6 +116,36 @@
                                    FontFamily="Consolas" FontSize="11"
                                    Foreground="{DynamicResource TextoFraco}"
                                    VerticalAlignment="Center" Margin="14,0,0,0"/>
+                    </StackPanel>
+
+                    <!-- Saldo. Fica na barra de status, à direita, porque é
+                         informação do servidor como o resto dela. Só aparece
+                         quando a API responde; sem ela, a barra fica como
+                         sempre foi. Os valores vêm encurtados, e o exato
+                         aparece ao passar o mouse. -->
+                    <StackPanel x:Name="PainelMoedas" Orientation="Horizontal"
+                                HorizontalAlignment="Right" VerticalAlignment="Center"
+                                Visibility="Collapsed">
+                        <Image x:Name="IconeGp" Height="14" Width="14" Stretch="Uniform"
+                               Margin="0,0,5,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="ValorGp" Text="&#8212;"
+                                   FontFamily="Segoe UI" FontSize="11.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Texto}"
+                                   VerticalAlignment="Center" Margin="0,0,16,0"/>
+
+                        <Image x:Name="IconeCash" Height="14" Width="14" Stretch="Uniform"
+                               Margin="0,0,5,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="ValorCash" Text="&#8212;"
+                                   FontFamily="Segoe UI" FontSize="11.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Texto}"
+                                   VerticalAlignment="Center" Margin="0,0,16,0"/>
+
+                        <Image x:Name="IconeCoroa" Height="14" Width="14" Stretch="Uniform"
+                               Margin="0,0,5,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="ValorCoroa" Text="&#8212;"
+                                   FontFamily="Segoe UI" FontSize="11.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Texto}"
+                                   VerticalAlignment="Center"/>
                     </StackPanel>
 
                     <TextBlock x:Name="ContagemJogadores" Text=""

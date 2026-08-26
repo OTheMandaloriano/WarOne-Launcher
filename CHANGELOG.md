@@ -49,6 +49,14 @@ Agora a tela de login sabe apenas usuário e senha, e seu botão diz "ENTRAR". A
 
 ### Corrigido
 
+**O launcher passou a mostrar o perfil de verdade**, vindo do servidor: nick, patente calculada da experiencia, saldo das tres moedas e o cargo. Antes ele so sabia o login.
+
+O cargo aparece como linha propria abaixo do nick, e so para quem tem um. Quem decide nao somos nos: sao as contas que o emulador aceita em comando de administrador, hoje a 1 e a 2.
+
+Os saldos aparecem encurtados, e **truncados em vez de arredondados**: 9.978.000 vira "9,9 M" e nao "10 M", porque em numero de dinheiro errar para baixo e o unico lado aceitavel. O valor exato fica na dica.
+
+Nada disso segura a tela nem impede de jogar: chega depois que a janela ja esta montada, e sem API configurada o launcher continua como era.
+
 **Encontrada a causa do travamento do jogo: um `ddraw.dll` de terceiros** na pasta `Bin32Release`, que e um hook de overlay Dear ImGui enfiado no meio das chamadas de video. Com ele, 5 de 7 aberturas em modo janela travavam; sem ele, 14 de 14 funcionaram nos dois modos.
 
 Duas correcoes que eu tinha feito caem junto, porque as medidas estavam contaminadas por esse hook: forcar tela cheia deixou de ser padrao (fica como contorno opcional em `abrirEmTelaCheia`), e os textos sobre limpar os ajustes salvos deixaram de prometer que aquilo resolve travamento.

@@ -141,6 +141,8 @@ public static class Idioma
         ["perfil.patenteNumero"]   = "Patente {0}",
         ["perfil.semPerfil"]       = "Personagem ainda não criado",
         ["perfil.conectado"]       = "conectado",
+        ["perfil.administrador"]   = "Administrador do servidor",
+        ["perfil.progresso"]       = "{0}% do caminho para a patente {1}. Faltam {2:N0} de experiência.",
     };
 
     private static readonly Dictionary<string, string> _en = new()
@@ -231,5 +233,7 @@ public static class Idioma
         ["perfil.patenteNumero"]   = "Rank {0}",
         ["perfil.semPerfil"]       = "Character not created yet",
         ["perfil.conectado"]       = "signed in",
+        ["perfil.administrador"]   = "Server administrator",
+        ["perfil.progresso"]       = "{0}% of the way to rank {1}. {2:N0} experience to go.",
     };
 }

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>WarOne.Ferramentas.TesteDePerfil</RootNamespace>
+    <AssemblyName>testar-perfil</AssemblyName>
+  </PropertyGroup>
+
+  <!-- Os arquivos REAIS do launcher, por Link: medir uma copia mediria a
+       copia, e o original poderia mudar sem o teste perceber. -->
+  <ItemGroup>
+    <Compile Include="..\..\launcher\src\WarOne\Nucleo\PerfilDoServidor.cs">
+      <Link>PerfilDoServidor.cs</Link>
+    </Compile>
+    <Compile Include="..\..\launcher\src\WarOne\Nucleo\Configuracao.cs">
+      <Link>Configuracao.cs</Link>
+    </Compile>
+  </ItemGroup>
+
+</Project>
