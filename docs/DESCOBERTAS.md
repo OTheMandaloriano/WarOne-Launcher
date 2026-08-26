@@ -40,15 +40,13 @@ O topo da pilha e `igd9dxva32.dll`, o driver DirectX 9 da Intel, com `igc32.dll`
 
 **Os arquivos de configuracao do usuario sao cifrados nesta build.** Tanto o `game.cfg` quanto o `Profiles\defaultttributes.xml` sao binarios do primeiro ao ultimo byte, enquanto no Warchaos, que roda o mesmo motor, sao texto puro. Isso importa ao diagnosticar: "cheio de bytes nao-imprimiveis" nao prova corrupcao aqui.
 
-**O modo janela derruba o jogo ao abrir; tela cheia nao.** Medido com a pasta de ajustes zerada, alternando os modos a cada rodada para o tempo nao favorecer nenhum: **tela cheia 0 de 7 travaram; janela 5 de 7**. Bate com o que o minidump aponta, porque trocar de modo obriga o DirectX 9 a recriar o device grafico, e e ali que o ponteiro volta nulo.
+**O que derrubava o jogo era um hook de overlay, o `ddraw.dll`.** Um arquivo com esse nome na pasta `Bin32Release` nao e DirectDraw de verdade: e a tecnica classica de sequestro de DLL, em que o programa carrega o impostor achando que carrega o do sistema. Este trazia `Direct3DCreate9`, `opengl32` e, o que o entrega, `imgui.ini` e `imgui_log.txt`: e um hook de interface Dear ImGui, do tipo `ImGui-DirectX-9-Kiero-Hook`, que se enfia no meio das chamadas de video do jogo.
 
-Importa saber que **Alt+Enter durante o jogo cai no mesmo caminho, e a escolha fica salva**: depois disso a proxima abertura ja nasce em modo janela e trava. Quem nao souber disso vai achar que o jogo quebrou sozinho.
+Medido: **com o hook, 5 de 7 aberturas em modo janela travaram; sem ele, 14 de 14 funcionaram**, nos dois modos. Bate com o minidump, que apontava ponteiro nulo com `igd9dxva32.dll` no topo da pilha: o hook conversa com o driver grafico de um jeito que ele nao espera, e a coisa desanda quando o device e recriado, que e o que trocar de modo faz.
 
-O launcher passou a abrir em tela cheia por padrao, com `abrirEmTelaCheia` no `launcher.config.json` para quem tiver outra placa e quiser janela.
+**Duas conclusoes anteriores caem junto, porque as medidas estavam contaminadas.** Enquanto o hook estava instalado, o modo janela parecia ser a causa, e a pasta de ajustes do usuario tambem. Removido o hook, os dois funcionam: 14 de 14 aberturas nos dois modos, e 6 de 6 com a pasta de 1096 arquivos que antes parecia culpada.
 
-**A pasta de ajustes salvos acumula e chega a impedir o jogo de abrir.** Ela fica em `Saved Games\My Games\Warface` e nao e limpa por ninguem. Nesta maquina tinha 1096 arquivos, o mais antigo de dois meses antes, misturando ajustes de outras instalacoes do mesmo jogo, cache de shaders e respostas antigas do servidor.
-
-Medido: **com essa pasta, 6 de 6 aberturas travaram, em qualquer modo de video**; recriada do zero, 7 de 7 funcionaram em tela cheia. Nada ali e insubstituivel: o jogo recria tudo, e conta, perfil e progresso vivem no servidor. O launcher ganhou botao para abrir e para limpar essa pasta, com o aviso do que se perde.
+**A licao vale mais que o caso.** Um componente de terceiros no meio do caminho invalida qualquer medida feita com ele presente. Vale conferir o que existe na pasta do jogo **antes** de medir qualquer coisa, e nao depois de tres hipoteses descartadas. O arquivo estava la, com data do proprio dia, e passou despercebido em duas listagens.
 
 **O `GameStart_UID1.vbs` parou de funcionar quando a conta 1 virou conta fixa.** Ele usa o mecanismo de token temporario: chama `/settoken?id=1&token=12345` e abre o jogo com essa senha. Mas o `clients.js` procura em `localAccounts` **antes** dos tokens temporarios, entao a conta fixa vence e a senha `12345` e recusada com `Incorrect account or password`. O atalho continua no pacote e nao funciona mais para contas cadastradas.
 

@@ -157,7 +157,7 @@
                         <TextBlock x:Name="TituloLimparAjustes" Text="Limpar os ajustes salvos"
                                    FontFamily="Segoe UI" FontSize="12.5"
                                    Foreground="{DynamicResource Texto}"/>
-                        <TextBlock x:Name="SubLimparAjustes" Text="Use se o jogo travar ao abrir. O jogo recria tudo."
+                        <TextBlock x:Name="SubLimparAjustes" Text="Devolve o jogo ao estado de instalação. Ele recria tudo."
                                    FontFamily="Segoe UI" FontSize="11"
                                    Foreground="{DynamicResource TextoFraco}" Margin="0,3,0,0"
                                    TextWrapping="Wrap"/>

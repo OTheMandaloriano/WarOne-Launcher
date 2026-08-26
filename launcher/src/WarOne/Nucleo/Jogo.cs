@@ -58,9 +58,9 @@ public sealed class Jogo(Configuracao config)
             "+online_use_protect", "0"
         };
 
-        // O modo janela derruba o jogo ao abrir nesta build, e com
-        // frequência: medido em 5 de 7 aberturas, contra 0 de 7 em tela
-        // cheia. O motivo está em Configuracao.AbrirEmTelaCheia.
+        // Contorno opcional, desligado por padrão: só entra na linha de
+        // comando se alguém ligar. O porquê está em
+        // Configuracao.AbrirEmTelaCheia.
         if (config.AbrirEmTelaCheia)
         {
             partes.Add("+r_Fullscreen");
