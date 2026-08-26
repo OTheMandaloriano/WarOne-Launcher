@@ -89,10 +89,14 @@ O servidor publica uma lista de arquivos com tamanho e hash, e o launcher
 baixa só o que estiver diferente. Resolve arquivo corrompido, que hoje
 faz o jogo fechar sozinho sem explicação.
 
-Detalhe que decide o desenho: conferir hash de 5,5 GB leva minutos.
-Comparar o tamanho primeiro descarta a maioria sem ler o conteúdo.
+Conferir tudo por hash leva cerca de 20 segundos, e não minutos: SHA-256
+roda a 279 MB/s aqui. O que decide o desenho é outra coisa: dezessete
+arquivos carregam 78,7% do peso, e o maior tem 811 MB. Mudar uma textura
+dentro dele faria cada jogador baixar 811 MB.
 
 A infraestrutura HTTP já está de pé, então o manifesto é mais uma rota.
+O plano completo, com os números medidos, está em
+[PLANO-ATUALIZACAO-E-VPS](PLANO-ATUALIZACAO-E-VPS.md).
 
 ### 4. Atualizar o próprio launcher
 
@@ -169,6 +173,7 @@ bem.
 
 | Documento | Para quê |
 |---|---|
+| [PLANO-ATUALIZACAO-E-VPS](PLANO-ATUALIZACAO-E-VPS.md) | Como a atualização vai funcionar, o que contratar de VPS e o que vem depois |
 | [ROADMAP](ROADMAP.md) | O detalhe de cada fase e o que o jogo suporta |
 | [DECISOES](DECISOES.md) | Por que cada escolha foi feita, e o que foi descartado |
 | [DESCOBERTAS](DESCOBERTAS.md) | As armadilhas já pagas. Ler antes de mexer no servidor |

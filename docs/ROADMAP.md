@@ -80,7 +80,8 @@ O launcher percorre a lista, compara o que existe na máquina, e baixa só o que
 
 **Cuidados que valem projetar desde já:**
 
-- Conferir hash de 5,5 GB leva minutos. Verificar o tamanho primeiro descarta a maioria dos arquivos sem ler o conteúdo, e só o que passa nesse filtro é lido por inteiro.
+- Conferir hash de 5,5 GB **leva cerca de 20 segundos**, e não minutos como estava escrito aqui antes. Medido: SHA-256 a 279 MB/s em SSD; num HD comum seriam uns 60 segundos. Verificar o tamanho primeiro continua valendo como otimização, e leva 0,1 s para os 667 arquivos, mas deixou de ser o que decide o desenho.
+- **O que decide o desenho é o tamanho do que muda.** Dezessete arquivos carregam 78,7% do peso, e o maior tem 811 MB: mudar uma textura dentro dele faria cada jogador baixar 811 MB. O detalhamento está em [PLANO-ATUALIZACAO-E-VPS](PLANO-ATUALIZACAO-E-VPS.md).
 - Precisa poder continuar de onde parou. Ninguém aceita recomeçar um download de 800 MB porque a internet caiu.
 - O manifesto deve ser gerado por um script do lado do servidor, nunca à mão.
 
