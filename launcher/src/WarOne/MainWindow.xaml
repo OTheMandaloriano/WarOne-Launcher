@@ -208,68 +208,176 @@
             <!-- ========== conteúdo, uma aba por vez ========== -->
             <Grid Grid.Row="2" Margin="24,20,24,16">
 
-                <!-- INÍCIO -->
+                <!-- INÍCIO ==================================================
+
+                     Um destaque grande em cima, e embaixo os cartões do que
+                     mais há para ver. Os cartões fazem dois trabalhos ao
+                     mesmo tempo: dizem o que existe, e marcam qual banner
+                     está no ar. É o que o launcher do concorrente faz, e a
+                     razão de funcionar é que um pontinho cinza de carrossel
+                     não informa nada, enquanto um cartão com título informa
+                     e ainda ocupa um espaço que ficaria vazio.
+
+                     A troca é a cada oito segundos, e para de vez assim que
+                     alguém clica num cartão. Quem escolheu o que quer ler
+                     não deve ter a leitura trocada embaixo do dedo. -->
                 <Grid x:Name="PainelInicio">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
-                    <Border Grid.Row="0" Background="{DynamicResource SuperficieAlta}"
-                            BorderBrush="{DynamicResource Linha}" BorderThickness="1"
-                            CornerRadius="3" Padding="26,22">
-                        <StackPanel VerticalAlignment="Center">
-                            <TextBlock x:Name="RotuloNovidades" Text="NOVIDADES"
-                                       Style="{StaticResource Rotulo}" Margin="0,0,0,12"/>
-                            <TextBlock x:Name="TituloNovidade" Text="Servidor no ar"
-                                       FontFamily="Segoe UI" FontSize="20" FontWeight="SemiBold"
-                                       Foreground="{DynamicResource Texto}" TextWrapping="Wrap"/>
-                            <TextBlock x:Name="TextoNovidade"
-                                       Text="Avisos e notas de atualização aparecem aqui quando o servidor passar a publicá-los."
-                                       FontFamily="Segoe UI" FontSize="12.5"
-                                       Foreground="{DynamicResource TextoFraco}"
-                                       TextWrapping="Wrap" Margin="0,10,0,0" MaxWidth="560"
-                                       HorizontalAlignment="Left"/>
-                        </StackPanel>
+                    <Border Grid.Row="0" CornerRadius="3" ClipToBounds="True"
+                            Background="{DynamicResource SuperficieAlta}"
+                            BorderBrush="{DynamicResource Linha}" BorderThickness="1">
+                        <Grid>
+                            <Rectangle Fill="{StaticResource TramaDeFundo}"/>
+                            <Image x:Name="ArteDoBanner" Stretch="UniformToFill"
+                                   Visibility="Collapsed"/>
+
+                            <!-- O texto fica na esquerda, então é a esquerda
+                                 que escurece. Cobrir a imagem inteira por
+                                 igual apagaria a arte sem necessidade. -->
+                            <Rectangle>
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#F20D1012" Offset="0"/>
+                                        <GradientStop Color="#CC0D1012" Offset="0.42"/>
+                                        <GradientStop Color="#400D1012" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+
+                            <Grid Margin="26,22">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center"
+                                            Margin="0,0,20,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Width="3" Height="13"
+                                                   Fill="{DynamicResource Acento}"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="RotuloNovidades" Text="NOVIDADES"
+                                                   Style="{StaticResource Rotulo}"
+                                                   Foreground="{DynamicResource Acento}"
+                                                   Margin="9,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+
+                                    <TextBlock x:Name="TituloNovidade" Text="Servidor no ar"
+                                               FontFamily="Segoe UI" FontSize="25" FontWeight="Bold"
+                                               Foreground="{DynamicResource Texto}"
+                                               TextWrapping="Wrap" Margin="0,12,0,0"/>
+                                    <TextBlock x:Name="TextoNovidade"
+                                               Text="Avisos e notas de atualização aparecem aqui quando o servidor passar a publicá-los."
+                                               FontFamily="Segoe UI" FontSize="12.5" LineHeight="19"
+                                               Foreground="{DynamicResource TextoFraco}"
+                                               TextWrapping="Wrap" Margin="0,10,0,0"
+                                               MaxWidth="470" HorizontalAlignment="Left"/>
+                                    <TextBlock x:Name="DataNovidade" Text=""
+                                               FontFamily="Segoe UI" FontSize="10.5"
+                                               Foreground="{DynamicResource TextoFraco}"
+                                               Margin="0,12,0,0" Visibility="Collapsed"/>
+                                </StackPanel>
+
+                                <!-- Links do servidor. Cada um aparece só se
+                                     estiver configurado; ver Configuracao.Links. -->
+                                <StackPanel x:Name="PainelDeLinks" Grid.Column="1"
+                                            VerticalAlignment="Center">
+                                    <Button x:Name="LinkSite" Style="{StaticResource BotaoLink}"
+                                            Click="Link_Click" Tag="site" ToolTip="Site"
+                                            Visibility="Collapsed" Margin="0,0,0,6">
+                                        <Path Stretch="Uniform" Width="17" Height="17"
+                                              Fill="{Binding Foreground,
+                                                     RelativeSource={RelativeSource AncestorType=Button}}"
+                                              Data="M12,2 A10,10 0 1 0 12,22 A10,10 0 1 0 12,2 Z M12,4 C13.7,6 14.7,8.9 14.9,11 L9.1,11 C9.3,8.9 10.3,6 12,4 Z M12,20 C10.3,18 9.3,15.1 9.1,13 L14.9,13 C14.7,15.1 13.7,18 12,20 Z M7.1,11 L4.1,11 C4.4,8.5 6,6.4 8.2,5.3 C7.6,7 7.2,8.9 7.1,11 Z M7.1,13 C7.2,15.1 7.6,17 8.2,18.7 C6,17.6 4.4,15.5 4.1,13 Z M16.9,11 C16.8,8.9 16.4,7 15.8,5.3 C18,6.4 19.6,8.5 19.9,11 Z M16.9,13 L19.9,13 C19.6,15.5 18,17.6 15.8,18.7 C16.4,17 16.8,15.1 16.9,13 Z"/>
+                                    </Button>
+                                    <Button x:Name="LinkDiscord" Style="{StaticResource BotaoLink}"
+                                            Click="Link_Click" Tag="discord" ToolTip="Discord"
+                                            Visibility="Collapsed" Margin="0,0,0,6">
+                                        <Path Stretch="Uniform" Width="17" Height="17"
+                                              Fill="{Binding Foreground,
+                                                     RelativeSource={RelativeSource AncestorType=Button}}"
+                                              Data="M4,3 L20,3 A2,2 0 0 1 22,5 L22,15 A2,2 0 0 1 20,17 L11,17 L6,21 L6,17 L4,17 A2,2 0 0 1 2,15 L2,5 A2,2 0 0 1 4,3 Z M8,8 A1.3,1.6 0 1 0 8,11.2 A1.3,1.6 0 1 0 8,8 Z M16,8 A1.3,1.6 0 1 0 16,11.2 A1.3,1.6 0 1 0 16,8 Z"/>
+                                    </Button>
+                                    <Button x:Name="LinkSuporte" Style="{StaticResource BotaoLink}"
+                                            Click="Link_Click" Tag="suporte" ToolTip="Suporte"
+                                            Visibility="Collapsed">
+                                        <Path Stretch="Uniform" Width="17" Height="17"
+                                              Fill="{Binding Foreground,
+                                                     RelativeSource={RelativeSource AncestorType=Button}}"
+                                              Data="M12,2 A10,10 0 1 0 12,22 A10,10 0 1 0 12,2 Z M12,17.2 A1.2,1.2 0 1 1 12,19.6 A1.2,1.2 0 1 1 12,17.2 Z M12,5.5 C14.2,5.5 15.8,7 15.8,9 C15.8,10.7 14.9,11.4 13.9,12.1 C13.1,12.7 12.9,13.1 12.9,14 L11.1,14 C11.1,12.4 11.6,11.7 12.7,10.9 C13.5,10.3 13.9,10 13.9,9.1 C13.9,8.1 13.1,7.3 12,7.3 C10.9,7.3 10.1,8.1 10.1,9.3 L8.2,9.3 C8.2,7 9.8,5.5 12,5.5 Z"/>
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
                     </Border>
 
-                    <!-- Três atalhos, como o launcher do concorrente faz.
-                         Cada um leva para onde a informação realmente está,
-                         em vez de repetir conteúdo aqui. -->
-                    <UniformGrid Grid.Row="1" Columns="3" Margin="0,16,0,0">
-                        <Button Style="{StaticResource CartaoAtalho}" Tag="noticias" Click="Aba_Click"
-                                Margin="0,0,8,0">
-                            <StackPanel>
-                                <TextBlock Text="AVISOS" Style="{StaticResource RotuloCartao}"/>
-                                <TextBlock x:Name="CartaoNoticiasTitulo" Text="Notícias do servidor"
-                                           Style="{StaticResource TituloCartao}"/>
-                                <TextBlock x:Name="CartaoNoticiasSub" Text="Nenhum aviso publicado"
-                                           Style="{StaticResource SubCartao}"/>
-                            </StackPanel>
-                        </Button>
+                    <!-- Os cartões. A margem negativa compensa o respiro
+                         que cada um leva à direita, para o conjunto ficar
+                         alinhado com o destaque de cima. -->
+                    <ItemsControl x:Name="ListaDeBanners" Grid.Row="1" Margin="0,14,-10,0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Rows="1"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource CartaoBanner}"
+                                        Height="76" Margin="0,0,10,0" Click="Banner_Click">
+                                    <Grid>
+                                        <Image Source="{Binding Arte}" Stretch="UniformToFill"
+                                               Opacity="0.35"
+                                               Visibility="{Binding VisibilidadeDaArte}"/>
+                                        <Rectangle>
+                                            <Rectangle.Fill>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                    <GradientStop Color="#F015191C" Offset="0"/>
+                                                    <GradientStop Color="#9015191C" Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </Rectangle.Fill>
+                                        </Rectangle>
 
-                        <Button Style="{StaticResource CartaoAtalho}" Tag="ranking" Click="Aba_Click"
-                                Margin="4,0,4,0">
-                            <StackPanel>
-                                <TextBlock Text="COMPETIÇÃO" Style="{StaticResource RotuloCartao}"/>
-                                <TextBlock x:Name="CartaoRankingTitulo" Text="Ranking de jogadores"
-                                           Style="{StaticResource TituloCartao}"/>
-                                <TextBlock x:Name="CartaoRankingSub" Text="Quem está na frente"
-                                           Style="{StaticResource SubCartao}"/>
-                            </StackPanel>
-                        </Button>
+                                        <StackPanel Margin="13,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Etiqueta}"
+                                                       FontFamily="Segoe UI" FontSize="9"
+                                                       FontWeight="Bold"
+                                                       Foreground="{DynamicResource Acento}"
+                                                       TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding Titulo}"
+                                                       FontFamily="Segoe UI" FontSize="12.5"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource Texto}"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       Margin="0,5,0,0"/>
+                                            <TextBlock Text="{Binding Texto}"
+                                                       FontFamily="Segoe UI" FontSize="10.5"
+                                                       Foreground="{DynamicResource TextoFraco}"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       Margin="0,3,0,0"/>
+                                        </StackPanel>
 
-                        <Button Style="{StaticResource CartaoAtalho}" Click="Perfil_Click"
-                                Margin="8,0,0,0">
-                            <StackPanel>
-                                <TextBlock Text="CONTA" Style="{StaticResource RotuloCartao}"/>
-                                <TextBlock x:Name="CartaoContaTitulo" Text="Sua conta"
-                                           Style="{StaticResource TituloCartao}"/>
-                                <TextBlock x:Name="CartaoContaSub" Text="Perfil e configurações"
-                                           Style="{StaticResource SubCartao}"/>
-                            </StackPanel>
-                        </Button>
-                    </UniformGrid>
+                                        <Rectangle x:Name="faixa" Height="3"
+                                                   VerticalAlignment="Bottom"
+                                                   Fill="{DynamicResource Acento}"
+                                                   Visibility="Collapsed"/>
+                                    </Grid>
+                                    <Button.ToolTip>
+                                        <ToolTip Content="{Binding Titulo}"/>
+                                    </Button.ToolTip>
+                                </Button>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding Ativo}" Value="True">
+                                        <Setter TargetName="faixa" Property="Visibility"
+                                                Value="Visible"/>
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
                 </Grid>
 
                 <!-- NOTÍCIAS -->
@@ -394,31 +502,45 @@
                 </Border>
             </Grid>
 
-            <!-- ========== ação ========== -->
+            <!-- ========== ação ==========
+
+                 A barra de progresso mora aqui, e não numa tela separada,
+                 porque a verificação acontece com a janela já aberta e não
+                 impede de olhar as notícias enquanto roda. O JOGAR fica
+                 desligado enquanto ela não termina: deixá-lo clicável
+                 abriria o jogo no meio de uma troca de arquivo. -->
             <Border Grid.Row="3" Background="{DynamicResource Superficie}"
                     BorderBrush="{DynamicResource Linha}" BorderThickness="0,1,0,0"
-                    Padding="20,14">
+                    Padding="20,13">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
-                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                        <TextBlock x:Name="EstadoDoCliente" Text="Cliente pronto"
-                                   FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource Texto}"/>
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,22,0">
+                        <Grid>
+                            <TextBlock x:Name="EstadoDoCliente" Text="Verificando o cliente"
+                                       FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource Texto}"
+                                       TextTrimming="CharacterEllipsis"
+                                       HorizontalAlignment="Left" Margin="0,0,60,0"/>
+                            <TextBlock x:Name="PercentualDoCliente" Text=""
+                                       FontFamily="Segoe UI" FontSize="12.5" FontWeight="Bold"
+                                       Foreground="{DynamicResource Acento}"
+                                       HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <ProgressBar x:Name="BarraDoCliente" Style="{StaticResource Barra}"
+                                     Margin="0,8,0,0" Minimum="0" Maximum="100" Value="0"/>
+
                         <TextBlock x:Name="TextoVersao" Text="build 452"
                                    FontFamily="Segoe UI" FontSize="10.5"
-                                   Foreground="{DynamicResource TextoFraco}" Margin="0,3,0,0"/>
+                                   Foreground="{DynamicResource TextoFraco}"
+                                   TextTrimming="CharacterEllipsis" Margin="0,7,0,0"/>
                     </StackPanel>
 
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
-                        <!-- Reparar. Está aqui e desligado de propósito: o
-                             botão só faz sentido com o manifesto de arquivos,
-                             que ainda não existe. Deixá-lo visível e
-                             explicando o que falta é mais honesto que
-                             esconder a função ou fingir que ela funciona. -->
                         <Button x:Name="BotaoReparar" Content="REPARAR"
                                 Style="{StaticResource BotaoContorno}" Width="130" Height="46"
                                 Click="Reparar_Click" Margin="0,0,12,0"/>
@@ -434,8 +556,8 @@
             <Grid x:Name="PainelAbrindo" Grid.RowSpan="4"
                   Background="#F00D1012" Visibility="Collapsed" Panel.ZIndex="10">
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                    <Ellipse Width="52" Height="52" HorizontalAlignment="Center"
-                             Stroke="{DynamicResource Acento}" StrokeThickness="2"/>
+                    <ContentControl Style="{StaticResource AnelCarregando}"
+                                    Width="52" Height="52" HorizontalAlignment="Center"/>
                     <TextBlock x:Name="TituloAbrindo" Text="ABRINDO O JOGO"
                                FontFamily="Segoe UI" FontSize="15" FontWeight="Bold"
                                Foreground="{DynamicResource Texto}"

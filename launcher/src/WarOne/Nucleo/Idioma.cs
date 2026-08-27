@@ -67,9 +67,6 @@ public static class Idioma
         // Tela principal, depois de entrar
         ["principal.jogar"]        = "JOGAR",
         ["principal.conectado"]    = "conectado",
-        ["principal.novidades"]    = "NOVIDADES",
-        ["principal.novidadeTitulo"] = "Servidor no ar",
-        ["principal.novidadeTexto"]  = "Avisos e notas de atualização aparecem aqui quando o servidor passar a publicá-los.",
         ["principal.clientePronto"]  = "Cliente pronto",
         ["principal.clienteAusente"] = "Cliente não encontrado",
         ["principal.abrindoTitulo"]  = "ABRINDO O JOGO",
@@ -142,10 +139,37 @@ public static class Idioma
         ["perfil.semPerfil"]       = "Personagem ainda não criado",
         ["perfil.conectado"]       = "conectado",
         ["perfil.administrador"]   = "Administrador do servidor",
-        ["painel.umAviso"]         = "1 aviso publicado",
-        ["painel.avisos"]          = "{0} avisos publicados",
-        ["painel.noRanking"]       = "{0} jogadores no ranking",
-        ["principal.repararFalta"] = "Reparar arquivos ainda não está pronto. Falta o servidor publicar a lista de arquivos do jogo, e sem ela não há como saber o que conferir.",
+        ["principal.linkFalhou"]   = "Não consegui abrir o endereço. Confira o link nas configurações do servidor.",
+
+        // Banners padrão, para quando o servidor não publica notícia
+        // nenhuma. Descrevem o estado real do launcher: não são notícia
+        // inventada, são o que já está na tela dito de outro jeito.
+        ["banner.servidorRotulo"]  = "servidor",
+        ["banner.servidorTexto"]   = "Você está conectado. Entre para jogar com quem está no ar agora.",
+        ["banner.clienteRotulo"]   = "cliente",
+        ["banner.clienteTitulo"]   = "Arquivos conferidos",
+        ["banner.clienteTexto"]    = "O launcher confere os arquivos do jogo a cada abertura.",
+        ["banner.contaRotulo"]     = "conta",
+        ["banner.contaTexto"]      = "Sua patente, saldo e progresso aparecem na barra de cima.",
+
+        // Verificação dos arquivos
+        ["cliente.procurandoManifesto"] = "Procurando atualizações",
+        ["cliente.verificando"]    = "Verificando os arquivos",
+        ["cliente.verificandoCompleta"] = "Verificação completa",
+        ["cliente.atualizado"]     = "Cliente atualizado",
+        ["cliente.conferidos"]     = "{0} arquivos conferidos. Nenhuma atualização encontrada.",
+        ["cliente.faltam"]         = "{0} arquivos para atualizar",
+        ["cliente.baixando"]       = "Baixando {0:N1} MB",
+        ["cliente.baixados"]       = "{0} arquivos atualizados.",
+        ["cliente.aindaFaltam"]    = "{0} arquivos ainda divergem",
+        ["cliente.tenteReparar"]   = "Use REPARAR para uma verificação completa.",
+        ["cliente.conferindoDeNovo"] = "Conferindo o que foi baixado",
+        ["cliente.semManifesto"]   = "O servidor não publica a lista de arquivos. Nada a verificar.",
+        ["cliente.semOndeBaixar"]  = "O manifesto não diz de onde baixar. Fale com quem administra o servidor.",
+        ["cliente.semJogo"]        = "Jogo não encontrado",
+        ["cliente.falhouVerificar"] = "Não consegui verificar",
+        ["cliente.falhouBaixar"]   = "Não consegui baixar",
+        ["cliente.aguarde"]        = "AGUARDE",
         ["perfil.progresso"]       = "{0}% do caminho para a patente {1}. Faltam {2:N0} de experiência.",
     };
 
@@ -169,9 +193,6 @@ public static class Idioma
 
         ["principal.jogar"]        = "PLAY",
         ["principal.conectado"]    = "signed in",
-        ["principal.novidades"]    = "NEWS",
-        ["principal.novidadeTitulo"] = "Server is up",
-        ["principal.novidadeTexto"]  = "Announcements and patch notes will show up here once the server starts publishing them.",
         ["principal.clientePronto"]  = "Client ready",
         ["principal.clienteAusente"] = "Client not found",
         ["principal.abrindoTitulo"]  = "STARTING THE GAME",
@@ -238,10 +259,35 @@ public static class Idioma
         ["perfil.semPerfil"]       = "Character not created yet",
         ["perfil.conectado"]       = "signed in",
         ["perfil.administrador"]   = "Server administrator",
-        ["painel.umAviso"]         = "1 notice published",
-        ["painel.avisos"]          = "{0} notices published",
-        ["painel.noRanking"]       = "{0} players ranked",
-        ["principal.repararFalta"] = "Repairing files is not ready yet. The server still has to publish the game file list, and without it there is nothing to check against.",
+        ["principal.linkFalhou"]   = "Could not open the address. Check the link in the server settings.",
+
+        // Default banners, for when the server publishes no news at all.
+        ["banner.servidorRotulo"]  = "server",
+        ["banner.servidorTexto"]   = "You are connected. Jump in and play with whoever is online now.",
+        ["banner.clienteRotulo"]   = "client",
+        ["banner.clienteTitulo"]   = "Files checked",
+        ["banner.clienteTexto"]    = "The launcher checks the game files every time it opens.",
+        ["banner.contaRotulo"]     = "account",
+        ["banner.contaTexto"]      = "Your rank, balance and progress show in the top bar.",
+
+        // File verification
+        ["cliente.procurandoManifesto"] = "Looking for updates",
+        ["cliente.verificando"]    = "Checking files",
+        ["cliente.verificandoCompleta"] = "Full check",
+        ["cliente.atualizado"]     = "Client up to date",
+        ["cliente.conferidos"]     = "{0} files checked. No updates found.",
+        ["cliente.faltam"]         = "{0} files to update",
+        ["cliente.baixando"]       = "Downloading {0:N1} MB",
+        ["cliente.baixados"]       = "{0} files updated.",
+        ["cliente.aindaFaltam"]    = "{0} files still differ",
+        ["cliente.tenteReparar"]   = "Use REPAIR for a full check.",
+        ["cliente.conferindoDeNovo"] = "Checking what was downloaded",
+        ["cliente.semManifesto"]   = "The server publishes no file list. Nothing to check.",
+        ["cliente.semOndeBaixar"]  = "The manifest does not say where to download from. Ask the server admin.",
+        ["cliente.semJogo"]        = "Game not found",
+        ["cliente.falhouVerificar"] = "Could not verify",
+        ["cliente.falhouBaixar"]   = "Could not download",
+        ["cliente.aguarde"]        = "PLEASE WAIT",
         ["perfil.progresso"]       = "{0}% of the way to rank {1}. {2:N0} experience to go.",
     };
 }

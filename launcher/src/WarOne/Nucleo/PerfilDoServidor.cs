@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text.Json.Serialization;
@@ -52,18 +53,65 @@ public sealed class PerfilDoJogador
     [JsonPropertyName("aviso")]       public string? Aviso { get; set; }
 }
 
-/// <summary>Um aviso publicado pelo servidor.</summary>
-public sealed class Noticia
+/// <summary>
+/// Um aviso publicado pelo servidor, e também um dos banners do topo.
+///
+/// <para>São a mesma coisa de propósito. Manter duas listas separadas
+/// significaria publicar a novidade duas vezes, e é questão de tempo até
+/// uma delas ficar para trás e o launcher anunciar um evento que já
+/// acabou ao lado do aviso de que ele acabou.</para>
+/// </summary>
+public sealed class Noticia : INotifyPropertyChanged
 {
-    [JsonPropertyName("data")]     public string Data { get; set; } = "";
-    [JsonPropertyName("titulo")]   public string Titulo { get; set; } = "";
-    [JsonPropertyName("texto")]    public string Texto { get; set; } = "";
-    [JsonPropertyName("destaque")] public bool Destaque { get; set; }
+    [JsonPropertyName("data")]      public string Data { get; set; } = "";
+    [JsonPropertyName("categoria")] public string Categoria { get; set; } = "";
+    [JsonPropertyName("titulo")]    public string Titulo { get; set; } = "";
+    [JsonPropertyName("texto")]     public string Texto { get; set; } = "";
+    [JsonPropertyName("destaque")]  public bool Destaque { get; set; }
+
+    /// <summary>
+    /// Arte do banner: nome de arquivo em <c>Recursos/banners/</c> ou um
+    /// endereço http. Vazio mostra o banner só com texto, que continua
+    /// legível porque o fundo não depende da imagem.
+    /// </summary>
+    [JsonPropertyName("imagem")] public string Imagem { get; set; } = "";
 
     /// <summary>A tela usa isto direto, para não precisar de conversor.</summary>
     [JsonIgnore]
     public System.Windows.Visibility VisibilidadeDestaque =>
         Destaque ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+
+    /// <summary>Preenchida pela tela ao carregar. Null quando não há arte.</summary>
+    [JsonIgnore] public System.Windows.Media.ImageSource? Arte { get; set; }
+
+    [JsonIgnore]
+    public System.Windows.Visibility VisibilidadeDaArte =>
+        Arte is null ? System.Windows.Visibility.Collapsed : System.Windows.Visibility.Visible;
+
+    /// <summary>
+    /// Qual banner está no ar. É a única propriedade que muda depois de
+    /// carregada, e por isso é a única que avisa a tela.
+    /// </summary>
+    private bool _ativo;
+    [JsonIgnore]
+    public bool Ativo
+    {
+        get => _ativo;
+        set
+        {
+            if (_ativo == value) return;
+            _ativo = value;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Ativo)));
+        }
+    }
+
+    /// <summary>A categoria em maiúsculas, ou "AVISO" quando não vier.</summary>
+    [JsonIgnore]
+    public string Etiqueta => string.IsNullOrWhiteSpace(Categoria)
+        ? "AVISO"
+        : Categoria.ToUpperInvariant();
+
+    public event PropertyChangedEventHandler? PropertyChanged;
 }
 
 /// <summary>Uma posição do ranking, de jogador ou de clã.</summary>

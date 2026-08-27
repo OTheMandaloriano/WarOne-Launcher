@@ -21,6 +21,14 @@ public partial class MainWindow : Window
     private bool _rankingCarregado;
     private bool _rankingDeClas;
 
+    private List<Noticia> _banners = new();
+    private int _banner;
+    private System.Windows.Threading.DispatcherTimer? _giroDeBanner;
+
+    private Manifesto? _manifesto;
+    private IReadOnlyList<Divergencia> _divergencias = Array.Empty<Divergencia>();
+    private CancellationTokenSource? _verificando;
+
     /// <summary>Verdadeiro quando a pessoa pediu para trocar de conta.</summary>
     public bool QuerTrocarConta { get; private set; }
 
@@ -66,16 +74,24 @@ public partial class MainWindow : Window
         // inicial mostra a mais recente: sem isso ele nasceria vazio.
         _ = CarregarNoticiasAsync();
 
-        _relogio = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(20) };
+        MostrarLinks();
+
+        // A verificação dos arquivos começa junto com a janela e o JOGAR
+        // fica desligado até ela terminar. É rápida quando não há nada a
+        // fazer, e quando há, é exatamente o que precisava ser feito antes
+        // de alguém entrar no jogo com o cliente desatualizado.
+        _ = VerificarClienteAsync();
+
+                _relogio = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(20) };
         _relogio.Tick += (_, _) => { if (!_ocupado) _ = AtualizarStatusAsync(); };
         _relogio.Start();
     }
 
     private void AplicarTextos()
     {
-        RotuloNovidades.Text = Idioma.T("principal.novidades");
-        TituloNovidade.Text = Idioma.T("principal.novidadeTitulo");
-        TextoNovidade.Text = Idioma.T("principal.novidadeTexto");
+        // O destaque não entra aqui: quem escreve nele é o banner que
+        // estiver no ar, e sobrescrever na troca de idioma apagaria a
+        // notícia por cima do texto de exemplo.
         EstadoDoCliente.Text = Idioma.T("principal.clientePronto");
         TituloAbrindo.Text = Idioma.T("principal.abrindoTitulo");
         DetalheAbrindo.Text = Idioma.T("principal.abrindoDetalhe");
@@ -217,18 +233,9 @@ public partial class MainWindow : Window
         ListaNoticias.ItemsSource = lista;
         AvisoSemNoticias.Visibility = lista.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
-        // O cartão da tela inicial mostra o aviso mais recente, para quem
-        // não for até a aba saber que existe algo novo.
-        var primeira = lista.FirstOrDefault();
-        if (primeira is not null)
-        {
-            CartaoNoticiasTitulo.Text = primeira.Titulo;
-            CartaoNoticiasSub.Text = lista.Count == 1
-                ? Idioma.T("painel.umAviso")
-                : string.Format(Idioma.T("painel.avisos"), lista.Count);
-            TituloNovidade.Text = primeira.Titulo;
-            TextoNovidade.Text = primeira.Texto;
-        }
+        // Os avisos e os banners do topo são a mesma lista. Ver o
+        // comentário na classe Noticia sobre por que não são duas.
+        MontarBanners(lista);
     }
 
     private async Task CarregarRankingAsync(bool clas)
@@ -241,19 +248,380 @@ public partial class MainWindow : Window
         ListaRanking.ItemsSource = lista;
         AvisoSemRanking.Visibility = lista.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
-        if (!clas && lista.Count > 0)
-            CartaoRankingSub.Text = string.Format(Idioma.T("painel.noRanking"), lista.Count);
+    }
+
+    // =================================================================
+    //  Banners
+    // =================================================================
+
+    /// <summary>
+    /// Monta os banners a partir das notícias e liga a rotação.
+    ///
+    /// <para><b>Quando o servidor não publica nada</b>, entram três banners
+    /// que descrevem o estado real do launcher: o servidor, o cliente e a
+    /// conta. Não são notícias inventadas, são o que já está na tela dito
+    /// de outro jeito. A alternativa seria um destaque vazio na abertura,
+    /// que é a primeira coisa que a pessoa vê.</para>
+    /// </summary>
+    private void MontarBanners(List<Noticia> noticias)
+    {
+        _banners = noticias.Count > 0 ? noticias.Take(4).ToList() : BannersPadrao();
+
+        foreach (var banner in _banners)
+            banner.Arte = CarregarArte(banner.Imagem);
+
+        ListaDeBanners.ItemsSource = _banners;
+        _banner = 0;
+        MostrarBanner(0);
+
+        // Um banner só não é carrossel: girar sozinho sem ter para onde ir
+        // só faria a tela piscar de tempos em tempos.
+        if (_banners.Count > 1 && _giroDeBanner is null)
+        {
+            _giroDeBanner = new System.Windows.Threading.DispatcherTimer
+            {
+                Interval = TimeSpan.FromSeconds(8)
+            };
+            _giroDeBanner.Tick += (_, _) => MostrarBanner((_banner + 1) % _banners.Count);
+            _giroDeBanner.Start();
+        }
+    }
+
+    private List<Noticia> BannersPadrao() => new()
+    {
+        new Noticia
+        {
+            Categoria = Idioma.T("banner.servidorRotulo"),
+            Titulo = _config.NomeDoServidor,
+            Texto = Idioma.T("banner.servidorTexto"),
+        },
+        new Noticia
+        {
+            Categoria = Idioma.T("banner.clienteRotulo"),
+            Titulo = Idioma.T("banner.clienteTitulo"),
+            Texto = Idioma.T("banner.clienteTexto"),
+        },
+        new Noticia
+        {
+            Categoria = Idioma.T("banner.contaRotulo"),
+            Titulo = _sessao.Login,
+            Texto = Idioma.T("banner.contaTexto"),
+        },
+    };
+
+    /// <summary>
+    /// Carrega a arte de um banner: arquivo em <c>Recursos/banners/</c> ou
+    /// endereço http.
+    ///
+    /// <para>Uma imagem que não carrega devolve null e o banner aparece só
+    /// com texto. Nada aqui pode derrubar a tela inicial por causa de um
+    /// arquivo torto publicado no servidor.</para>
+    /// </summary>
+    private static System.Windows.Media.ImageSource? CarregarArte(string nome)
+    {
+        if (string.IsNullOrWhiteSpace(nome)) return null;
+
+        try
+        {
+            if (nome.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
+                nome.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+            {
+                var remota = new System.Windows.Media.Imaging.BitmapImage();
+                remota.BeginInit();
+                remota.UriSource = new Uri(nome);
+                remota.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
+                remota.CreateOptions = System.Windows.Media.Imaging.BitmapCreateOptions.IgnoreImageCache;
+                remota.EndInit();
+                return remota;
+            }
+
+            var caminho = Configuracao.ResolverArquivo(System.IO.Path.Combine("banners", nome))
+                       ?? Configuracao.ResolverArquivo(nome);
+            return caminho is null ? null : Tema.CarregarImagem(caminho);
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private void MostrarBanner(int indice)
+    {
+        if (_banners.Count == 0) return;
+        _banner = Math.Clamp(indice, 0, _banners.Count - 1);
+
+        for (var i = 0; i < _banners.Count; i++)
+            _banners[i].Ativo = i == _banner;
+
+        var atual = _banners[_banner];
+        RotuloNovidades.Text = atual.Etiqueta;
+        TituloNovidade.Text = atual.Titulo;
+        TextoNovidade.Text = atual.Texto;
+
+        DataNovidade.Text = atual.Data;
+        DataNovidade.Visibility = string.IsNullOrWhiteSpace(atual.Data)
+            ? Visibility.Collapsed
+            : Visibility.Visible;
+
+        if (atual.Arte is not null)
+        {
+            ArteDoBanner.Source = atual.Arte;
+            ArteDoBanner.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            ArteDoBanner.Visibility = Visibility.Collapsed;
+        }
     }
 
     /// <summary>
-    /// Reparar arquivos. Ainda não existe, e o botão diz isso.
-    ///
-    /// Esconder a função enquanto ela não existe faz o launcher parecer
-    /// menos capaz do que vai ser; deixá-la clicável sem fazer nada é pior
-    /// ainda. Mostrar e explicar o que falta é o meio-termo honesto.
+    /// Clique num cartão. Além de trocar o banner, <b>para a rotação de
+    /// vez</b>: quem escolheu o que ler não deve ter a leitura trocada
+    /// embaixo do dedo oito segundos depois.
     /// </summary>
-    private void Reparar_Click(object sender, RoutedEventArgs e) =>
-        Recado(Idioma.T("principal.repararFalta"));
+    private void Banner_Click(object sender, RoutedEventArgs e)
+    {
+        _giroDeBanner?.Stop();
+        _giroDeBanner = null;
+
+        if (sender is FrameworkElement elemento && elemento.DataContext is Noticia escolhida)
+        {
+            var indice = _banners.IndexOf(escolhida);
+            if (indice >= 0) MostrarBanner(indice);
+        }
+    }
+
+    private void Link_Click(object sender, RoutedEventArgs e)
+    {
+        var qual = (sender as FrameworkElement)?.Tag as string;
+        var endereco = qual switch
+        {
+            "site"    => _config.Links.Site,
+            "discord" => _config.Links.Discord,
+            "suporte" => _config.Links.Suporte,
+            _ => "",
+        };
+
+        if (string.IsNullOrWhiteSpace(endereco)) return;
+
+        try
+        {
+            System.Diagnostics.Process.Start(
+                new System.Diagnostics.ProcessStartInfo(endereco) { UseShellExecute = true });
+        }
+        catch
+        {
+            Recado(Idioma.T("principal.linkFalhou"), aviso: true);
+        }
+    }
+
+    /// <summary>
+    /// Mostra só os links que existem. Um ícone que abre página em branco
+    /// é pior que ícone nenhum.
+    /// </summary>
+    private void MostrarLinks()
+    {
+        LinkSite.Visibility = Ligado(_config.Links.Site);
+        LinkDiscord.Visibility = Ligado(_config.Links.Discord);
+        LinkSuporte.Visibility = Ligado(_config.Links.Suporte);
+
+        static Visibility Ligado(string endereco) =>
+            string.IsNullOrWhiteSpace(endereco) ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    // =================================================================
+    //  Verificação dos arquivos
+    // =================================================================
+
+    /// <summary>
+    /// A verificação rápida da abertura.
+    ///
+    /// <para>Olha existência e tamanho de cada arquivo do manifesto, o que
+    /// roda em segundos mesmo num jogo de vários gigabytes porque não lê o
+    /// conteúdo de nada. É a mesma checagem que o launcher do concorrente
+    /// faz antes de liberar o botão de jogar.</para>
+    ///
+    /// <para><b>Sem manifesto publicado, ela não acontece</b>, e a tela diz
+    /// isso em vez de fingir que verificou. Nesse caso o JOGAR é liberado
+    /// na hora: não haver com o que comparar não é motivo para impedir
+    /// alguém de jogar.</para>
+    /// </summary>
+    private async Task VerificarClienteAsync(bool completa = false)
+    {
+        var pasta = _config.DescobrirPastaDoJogo();
+        if (pasta is null)
+        {
+            EstadoDoCliente.Text = Idioma.T("cliente.semJogo");
+            BarraDoCliente.Visibility = Visibility.Collapsed;
+            LiberarJogar(false);
+            return;
+        }
+
+        _verificando?.Cancel();
+        _verificando = new CancellationTokenSource();
+        var ct = _verificando.Token;
+
+        LiberarJogar(false);
+        BotaoReparar.IsEnabled = false;
+        BarraDoCliente.Visibility = Visibility.Visible;
+        BarraDoCliente.IsIndeterminate = true;
+        PercentualDoCliente.Text = "";
+        EstadoDoCliente.Text = Idioma.T("cliente.procurandoManifesto");
+        TextoVersao.Text = string.Format(Idioma.T("rodape.build"), AbreviarVersao(_config.VersaoDoJogo));
+
+        var manifesto = await VerificadorDeArquivos.BaixarManifestoAsync(_config, ct);
+        if (manifesto is null)
+        {
+            BarraDoCliente.IsIndeterminate = false;
+            BarraDoCliente.Visibility = Visibility.Collapsed;
+            EstadoDoCliente.Text = Idioma.T("principal.clientePronto");
+            TextoVersao.Text = Idioma.T("cliente.semManifesto");
+            LiberarJogar(true);
+            return;
+        }
+
+        _manifesto = manifesto;
+
+        BarraDoCliente.IsIndeterminate = false;
+        EstadoDoCliente.Text = completa
+            ? Idioma.T("cliente.verificandoCompleta")
+            : Idioma.T("cliente.verificando");
+
+        var andamento = new Progress<AndamentoDaVerificacao>(a =>
+        {
+            BarraDoCliente.Value = a.Fracao * 100;
+            PercentualDoCliente.Text = $"{(int)Math.Round(a.Fracao * 100)}%";
+            TextoVersao.Text = a.Arquivo;
+        });
+
+        RelatorioDaVerificacao relatorio;
+        try
+        {
+            relatorio = await Task.Run(
+                () => VerificadorDeArquivos.VerificarAsync(
+                    manifesto, pasta, andamento, completa, ct), ct);
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+        catch (Exception erro)
+        {
+            EstadoDoCliente.Text = Idioma.T("cliente.falhouVerificar");
+            TextoVersao.Text = erro.Message;
+            BarraDoCliente.Visibility = Visibility.Collapsed;
+            LiberarJogar(true);
+            return;
+        }
+
+        _divergencias = relatorio.Divergencias;
+        await ConcluirVerificacaoAsync(relatorio, pasta, ct);
+    }
+
+    private async Task ConcluirVerificacaoAsync(
+        RelatorioDaVerificacao relatorio, string pasta, CancellationToken ct)
+    {
+        BotaoReparar.IsEnabled = true;
+
+        if (relatorio.EstaIntacto)
+        {
+            BarraDoCliente.Value = 100;
+            PercentualDoCliente.Text = "100%";
+            EstadoDoCliente.Text = Idioma.T("cliente.atualizado");
+            TextoVersao.Text = string.Format(
+                Idioma.T("cliente.conferidos"), relatorio.Conferidos);
+            LiberarJogar(true);
+            return;
+        }
+
+        // Há divergência. Se o manifesto diz de onde baixar, baixa; se não
+        // diz, aponta o problema e deixa a pessoa decidir.
+        var quantos = relatorio.Divergencias.Count;
+        EstadoDoCliente.Text = string.Format(Idioma.T("cliente.faltam"), quantos);
+
+        if (string.IsNullOrWhiteSpace(_manifesto?.BaseDeDownload))
+        {
+            TextoVersao.Text = Idioma.T("cliente.semOndeBaixar");
+            LiberarJogar(true);
+            return;
+        }
+
+        var mb = relatorio.TotalABaixar / (1024d * 1024d);
+        TextoVersao.Text = string.Format(Idioma.T("cliente.baixando"), mb);
+
+        var andamento = new Progress<AndamentoDaVerificacao>(a =>
+        {
+            BarraDoCliente.Value = a.Fracao * 100;
+            PercentualDoCliente.Text = $"{(int)Math.Round(a.Fracao * 100)}%";
+            TextoVersao.Text = a.Arquivo;
+        });
+
+        try
+        {
+            await VerificadorDeArquivos.BaixarAsync(
+                _manifesto!, relatorio.Divergencias, pasta, andamento, ct);
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+        catch (Exception erro)
+        {
+            EstadoDoCliente.Text = Idioma.T("cliente.falhouBaixar");
+            TextoVersao.Text = erro.Message;
+            LiberarJogar(true);
+            return;
+        }
+
+        // Confere de novo o que foi baixado. Um download que terminou não é
+        // a mesma coisa que um arquivo correto no lugar certo.
+        EstadoDoCliente.Text = Idioma.T("cliente.conferindoDeNovo");
+        var segunda = await Task.Run(
+            () => VerificadorDeArquivos.VerificarAsync(_manifesto!, pasta, null, false, ct), ct);
+
+        _divergencias = segunda.Divergencias;
+
+        if (segunda.EstaIntacto)
+        {
+            BarraDoCliente.Value = 100;
+            PercentualDoCliente.Text = "100%";
+            EstadoDoCliente.Text = Idioma.T("cliente.atualizado");
+            TextoVersao.Text = string.Format(Idioma.T("cliente.baixados"), quantos);
+        }
+        else
+        {
+            EstadoDoCliente.Text = string.Format(
+                Idioma.T("cliente.aindaFaltam"), segunda.Divergencias.Count);
+            TextoVersao.Text = Idioma.T("cliente.tenteReparar");
+        }
+
+        LiberarJogar(true);
+    }
+
+    /// <summary>
+    /// Liga e desliga o JOGAR. O texto muda junto: um botão apagado sem
+    /// explicação faz a pessoa clicar várias vezes achando que travou.
+    /// </summary>
+    private void LiberarJogar(bool pode)
+    {
+        BotaoJogar.IsEnabled = pode && !_ocupado;
+        if (!_ocupado)
+            BotaoJogar.Content = pode
+                ? Idioma.T("principal.jogar")
+                : Idioma.T("cliente.aguarde");
+    }
+
+    /// <summary>
+    /// Reparar: a verificação completa, que calcula o hash de cada arquivo.
+    ///
+    /// Pega corrupção que o tamanho não pega, e por isso lê todos os bytes
+    /// do disco. É lento de propósito, e é por isso que nunca roda sozinho.
+    /// </summary>
+    private async void Reparar_Click(object sender, RoutedEventArgs e)
+    {
+        EsconderRecado();
+        await VerificarClienteAsync(completa: true);
+    }
 
     /// <summary>
     /// Mostra o saldo na barra de status. Valores encurtados, porque três

@@ -50,6 +50,21 @@ public sealed class Aparencia
 /// de versão do jogo tem que ser editar um arquivo de texto, e não
 /// recompilar e redistribuir o programa para todo mundo de novo.
 /// </summary>
+/// <summary>
+/// Endereços do servidor fora do jogo: site, Discord, suporte.
+///
+/// <para>Cada um vira um botão na tela inicial, e <b>o que estiver vazio
+/// não vira botão nenhum</b>. Um ícone que abre uma página em branco é
+/// pior que ícone nenhum, porque a pessoa clica, não acontece nada, e ela
+/// fica achando que o launcher travou.</para>
+/// </summary>
+public sealed class Links
+{
+    public string Site { get; set; } = "";
+    public string Discord { get; set; } = "";
+    public string Suporte { get; set; } = "";
+}
+
 public sealed class Configuracao
 {
     [JsonPropertyName("nomeDoServidor")]
@@ -109,6 +124,9 @@ public sealed class Configuracao
 
     [JsonPropertyName("aparencia")]
     public Aparencia Aparencia { get; set; } = new();
+
+    /// <summary>Site, Discord e suporte. Vazios não aparecem na tela.</summary>
+    public Links Links { get; set; } = new();
 
     private static readonly JsonSerializerOptions Opcoes = new()
     {
