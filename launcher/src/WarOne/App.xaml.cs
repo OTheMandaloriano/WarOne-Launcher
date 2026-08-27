@@ -51,7 +51,11 @@ public partial class App : Application
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
         var config = Configuracao.Carregar();
-        Idioma.Definir(config.Idioma);
+        // Vazio quer dizer que ninguém escolheu ainda: vale o do
+        // sistema. Uma escolha gravada vence, porque foi uma decisão.
+        Idioma.Definir(string.IsNullOrWhiteSpace(config.Idioma)
+            ? Idioma.DoSistema()
+            : config.Idioma);
 
         // As cores do arquivo de configuração entram antes de qualquer
         // janela existir, para todas já nascerem com o tema escolhido.

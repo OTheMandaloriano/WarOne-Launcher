@@ -1,0 +1,220 @@
+<Window x:Class="WarOne.PerfilWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Perfil" Width="420" Height="620"
+        WindowStyle="None" ResizeMode="NoResize"
+        AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+
+    <!-- Só o perfil: quem é, quanto tem, e a saída para trocar de conta.
+         As configurações do launcher moraram aqui e saíram para a janela
+         da engrenagem.
+
+         A separação não é arrumação: perfil é o que o servidor sabe sobre
+         a pessoa, e configuração é o que a pessoa decidiu sobre a máquina
+         dela. Juntos, a tela obrigava a passar por opções de sistema para
+         ver o próprio saldo. -->
+    <Border Background="{DynamicResource Fundo}"
+            BorderBrush="{DynamicResource Linha}"
+            BorderThickness="1" CornerRadius="6" ClipToBounds="True">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- ========== cabeçalho ========== -->
+            <Border Grid.Row="0" Background="{DynamicResource Superficie}"
+                    BorderBrush="{DynamicResource Linha}" BorderThickness="0,0,0,1"
+                    Padding="20,16" MouseLeftButtonDown="Arrastar">
+                <Grid>
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="46" Height="46" CornerRadius="6"
+                                Background="{DynamicResource SuperficieAlta}"
+                                BorderBrush="{DynamicResource Linha}" BorderThickness="1"
+                                ClipToBounds="True">
+                            <Image x:Name="Avatar" Stretch="UniformToFill"/>
+                        </Border>
+
+                        <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="Apelido" Text="&#8212;"
+                                       FontFamily="Segoe UI" FontSize="16" FontWeight="Bold"
+                                       Foreground="{DynamicResource Texto}"
+                                       TextTrimming="CharacterEllipsis" MaxWidth="230"/>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                <Border x:Name="EtiquetaCargo" CornerRadius="3"
+                                        Padding="6,1" Visibility="Collapsed"
+                                        Background="#1A00D96A" BorderThickness="1"
+                                        BorderBrush="#4D00D96A" VerticalAlignment="Center">
+                                    <TextBlock x:Name="Cargo" Text="Administrador"
+                                               FontFamily="Segoe UI" FontSize="9.5"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource Acento}"/>
+                                </Border>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                <Image x:Name="Insignia" Height="14" MaxWidth="20"
+                                       Stretch="Uniform" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="Patente" Text="&#8212;"
+                                           FontFamily="Segoe UI" FontSize="11.5"
+                                           Foreground="{DynamicResource TextoFraco}"
+                                           VerticalAlignment="Center" Margin="6,0,0,0"
+                                           TextTrimming="CharacterEllipsis" MaxWidth="210"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Button Style="{StaticResource BotaoFechar}" Content="&#x2715;"
+                            HorizontalAlignment="Right" VerticalAlignment="Top"
+                            Margin="0,-8,-10,0" Click="Fechar_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- ========== corpo ========== -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                          Padding="20,18,20,18">
+                <StackPanel>
+
+                    <!-- progresso para a próxima patente -->
+                    <Border x:Name="CaixaProgresso" CornerRadius="5" Padding="14,12"
+                            Background="{DynamicResource Superficie}"
+                            BorderBrush="{DynamicResource Linha}" BorderThickness="1"
+                            Visibility="Collapsed">
+                        <StackPanel>
+                            <Grid>
+                                <TextBlock x:Name="RotuloProximaPatente" Text="PRÓXIMA PATENTE"
+                                           Style="{StaticResource Rotulo}"/>
+                                <TextBlock x:Name="PercentualPatente" Text=""
+                                           FontFamily="Segoe UI" FontSize="11" FontWeight="Bold"
+                                           Foreground="{DynamicResource Acento}"
+                                           HorizontalAlignment="Right"/>
+                            </Grid>
+                            <ProgressBar x:Name="BarraPatente" Style="{StaticResource Barra}"
+                                         Margin="0,9,0,0" Minimum="0" Maximum="100"/>
+                            <TextBlock x:Name="FaltamXp" Text=""
+                                       FontFamily="Segoe UI" FontSize="10.5"
+                                       Foreground="{DynamicResource TextoFraco}"
+                                       Margin="0,8,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ========== saldo ========== -->
+                    <TextBlock x:Name="RotuloSaldo" Text="SALDO"
+                               Style="{StaticResource Rotulo}" Margin="0,20,0,10"/>
+
+                    <UniformGrid x:Name="PainelSaldo" Columns="2" Margin="0,0,-10,0">
+                        <Border Style="{StaticResource CaixaDeSaldo}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Image x:Name="IconeGp" Width="20" Height="20"
+                                           Stretch="Uniform"/>
+                                    <TextBlock x:Name="RotuloGp" Text="GP"
+                                               Style="{StaticResource RotuloDoSaldo}"/>
+                                </StackPanel>
+                                <TextBlock x:Name="ValorGp" Text="&#8212;"
+                                           Style="{StaticResource ValorDoSaldo}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CaixaDeSaldo}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Image x:Name="IconeCash" Width="20" Height="20"
+                                           Stretch="Uniform"/>
+                                    <TextBlock x:Name="RotuloCash" Text="Warcash"
+                                               Style="{StaticResource RotuloDoSaldo}"/>
+                                </StackPanel>
+                                <TextBlock x:Name="ValorCash" Text="&#8212;"
+                                           Style="{StaticResource ValorDoSaldo}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CaixaDeSaldo}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Image x:Name="IconeCoroa" Width="20" Height="20"
+                                           Stretch="Uniform"/>
+                                    <TextBlock x:Name="RotuloCoroa" Text="Coroas"
+                                               Style="{StaticResource RotuloDoSaldo}"/>
+                                </StackPanel>
+                                <TextBlock x:Name="ValorCoroa" Text="&#8212;"
+                                           Style="{StaticResource ValorDoSaldo}"/>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <!-- ========== conta ========== -->
+                    <TextBlock x:Name="RotuloConta" Text="CONTA"
+                               Style="{StaticResource Rotulo}" Margin="0,22,0,10"/>
+
+                    <Border Background="{DynamicResource Superficie}"
+                            BorderBrush="{DynamicResource Linha}" BorderThickness="1"
+                            CornerRadius="5" Padding="14,4">
+                        <StackPanel>
+                            <Grid Style="{StaticResource LinhaDeDado}">
+                                <TextBlock x:Name="RotuloLogin" Text="Login"
+                                           Style="{StaticResource ChaveDoDado}"/>
+                                <TextBlock x:Name="ValorLogin" Text="&#8212;"
+                                           Style="{StaticResource ValorDoDado}"/>
+                            </Grid>
+                            <Grid Style="{StaticResource LinhaDeDado}">
+                                <TextBlock x:Name="RotuloXp" Text="Experiência"
+                                           Style="{StaticResource ChaveDoDado}"/>
+                                <TextBlock x:Name="ValorXp" Text="&#8212;"
+                                           Style="{StaticResource ValorDoDado}"/>
+                            </Grid>
+                            <Grid Style="{StaticResource LinhaDeDado}">
+                                <TextBlock x:Name="RotuloCla" Text="Clã"
+                                           Style="{StaticResource ChaveDoDado}"/>
+                                <TextBlock x:Name="ValorCla" Text="&#8212;"
+                                           Style="{StaticResource ValorDoDado}"/>
+                            </Grid>
+                            <Grid Style="{StaticResource LinhaDeDado}">
+                                <TextBlock x:Name="RotuloServidor" Text="Servidor"
+                                           Style="{StaticResource ChaveDoDado}"/>
+                                <TextBlock x:Name="ValorServidor" Text="&#8212;"
+                                           Style="{StaticResource ValorDoDado}"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Sem perfil no jogo, os campos acima ficam vazios e
+                         isto explica por quê. Campo vazio sem explicação
+                         parece defeito do launcher. -->
+                    <Border x:Name="CaixaSemPerfil" Visibility="Collapsed"
+                            Background="{DynamicResource SuperficieAlta}"
+                            BorderThickness="2,0,0,0" BorderBrush="{DynamicResource Atencao}"
+                            Padding="12,10" Margin="0,14,0,0" CornerRadius="3">
+                        <TextBlock x:Name="TextoSemPerfil" Text=""
+                                   FontFamily="Segoe UI" FontSize="11.5"
+                                   Foreground="{DynamicResource TextoFraco}"
+                                   TextWrapping="Wrap"/>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ========== rodapé ========== -->
+            <Border Grid.Row="2" Background="{DynamicResource Superficie}"
+                    BorderBrush="{DynamicResource Linha}" BorderThickness="0,1,0,0"
+                    Padding="20,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="BotaoTrocarConta" Grid.Column="0"
+                            Content="TROCAR CONTA"
+                            Style="{StaticResource BotaoContorno}" Height="40"
+                            Margin="0,0,6,0" Click="TrocarConta_Click"/>
+                    <Button x:Name="BotaoFechar" Grid.Column="1" Content="FECHAR"
+                            Style="{StaticResource BotaoContorno}" Height="40"
+                            Margin="6,0,0,0" Click="Fechar_Click"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

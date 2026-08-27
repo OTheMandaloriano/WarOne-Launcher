@@ -21,6 +21,11 @@
         <Color x:Key="CorAcentoEscuro">#FF00A050</Color>
         <Color x:Key="CorPerigo">#FFE45C5C</Color>
 
+        <!-- Manutencao tem cor propria, e nao o vermelho de fora do ar.
+             Sao situacoes diferentes: uma quebrou, a outra foi planejada.
+             Vermelho pediria socorro para algo que esta sob controle. -->
+        <Color x:Key="CorAtencao">#FFE0A33C</Color>
+
         <SolidColorBrush x:Key="Fundo"          Color="{StaticResource CorFundo}"/>
         <SolidColorBrush x:Key="Superficie"     Color="{StaticResource CorSuperficie}"/>
         <SolidColorBrush x:Key="SuperficieAlta" Color="{StaticResource CorSuperficieAlta}"/>
@@ -32,6 +37,7 @@
         <SolidColorBrush x:Key="AcentoEscuro"   Color="{StaticResource CorAcentoEscuro}"/>
         <SolidColorBrush x:Key="AcentoClaro"    Color="#FF1BEC80"/>
         <SolidColorBrush x:Key="Perigo"         Color="{StaticResource CorPerigo}"/>
+        <SolidColorBrush x:Key="Atencao"        Color="{StaticResource CorAtencao}"/>
 
         <!-- ================================================================
              Rótulo de campo
@@ -115,45 +121,7 @@
         <!-- ================================================================
              Botão principal: a única área de cor cheia da janela
              ================================================================ -->
-        <Style x:Key="BotaoJogar" TargetType="Button">
-            <Setter Property="FontFamily" Value="Segoe UI"/>
-            <Setter Property="FontSize" Value="15"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Foreground" Value="#FF06120B"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Height" Value="46"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="borda"
-                                Background="{DynamicResource Acento}"
-                                BorderThickness="0"
-                                CornerRadius="2">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="borda" Property="Background" Value="{DynamicResource AcentoClaro}"/>
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="borda" Property="Background" Value="{DynamicResource AcentoEscuro}"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="borda" Property="Background" Value="#FF283034"/>
-                                <Setter Property="Foreground" Value="#FF5C666B"/>
-                                <Setter Property="Cursor" Value="Arrow"/>
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="borda" Property="BorderBrush" Value="{DynamicResource Texto}"/>
-                                <Setter TargetName="borda" Property="BorderThickness" Value="2"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!-- ================================================================
+                <!-- ================================================================
              Aba da barra superior
              ================================================================
              A aba aberta ganha um traço embaixo na cor de destaque. É o que
@@ -530,46 +498,7 @@
         <!-- ================================================================
              Lembrar de mim
              ================================================================ -->
-        <Style x:Key="Marcador" TargetType="CheckBox">
-            <Setter Property="FontFamily" Value="Segoe UI"/>
-            <Setter Property="FontSize" Value="12.5"/>
-            <Setter Property="Foreground" Value="{DynamicResource TextoFraco}"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="CheckBox">
-                        <StackPanel Orientation="Horizontal" Background="Transparent">
-                            <Border x:Name="caixa" Width="15" Height="15"
-                                    Background="{DynamicResource SuperficieAlta}"
-                                    BorderBrush="{DynamicResource Linha}"
-                                    BorderThickness="1" CornerRadius="2"
-                                    VerticalAlignment="Center">
-                                <Path x:Name="visto" Data="M 2,6 L 5.5,9.5 L 11,3"
-                                      Stroke="{DynamicResource Acento}" StrokeThickness="2"
-                                      Visibility="Collapsed"
-                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
-                            </Border>
-                            <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="visto" Property="Visibility" Value="Visible"/>
-                                <Setter TargetName="caixa" Property="BorderBrush" Value="{DynamicResource Acento}"/>
-                            </Trigger>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="caixa" Property="BorderBrush" Value="{DynamicResource Texto}"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-
-        <!-- ==================================================================
+                <!-- ==================================================================
              Anel de carregamento
 
              Era uma elipse parada. Um círculo que não gira não comunica
@@ -814,8 +743,310 @@
         <SolidColorBrush x:Key="PilulaOnlineBorda"  Color="#5900D96A"/>
         <SolidColorBrush x:Key="PilulaOfflineFundo" Color="#1AE45C5C"/>
         <SolidColorBrush x:Key="PilulaOfflineBorda" Color="#59E45C5C"/>
+        <SolidColorBrush x:Key="PilulaAtencaoFundo" Color="#1AE0A33C"/>
+        <SolidColorBrush x:Key="PilulaAtencaoBorda" Color="#59E0A33C"/>
         <SolidColorBrush x:Key="PilulaNeutraFundo"  Color="#141D2225"/>
         <SolidColorBrush x:Key="PilulaNeutraBorda"  Color="#FF3A4348"/>
+
+
+        <!-- ==================================================================
+             Botão principal, refeito
+
+             Era um retângulo de acento chapado com texto quase preto, e
+             chapado é o que fazia parecer um bloco de cor em vez de um
+             botão. As três mudanças:
+
+             O degradê é sutil, do acento claro para o escuro, e é o que dá
+             a leitura de superfície com volume. Uma cor sólida em área
+             grande não tem para onde a luz ir.
+
+             A borda inferior mais escura é a sombra do próprio botão, e o
+             que faz o estado pressionado ser sentido: ao apertar ela some
+             e o conteúdo desce um pixel, que é o gesto que o olho lê como
+             afundar.
+
+             O texto ganhou espaçamento entre letras. Em maiúsculas curtas
+             e negrito, sem espaçamento as letras grudam e a palavra vira
+             uma mancha.
+             ================================================================== -->
+        <Style x:Key="BotaoJogar" TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#FF05130A"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border x:Name="borda" CornerRadius="4"
+                                    BorderThickness="0,0,0,2"
+                                    BorderBrush="#FF008A45">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#FF1BEC80" Offset="0"/>
+                                        <GradientStop Color="#FF00C25F" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <ContentPresenter x:Name="conteudo"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  TextElement.FontSize="{TemplateBinding FontSize}"/>
+                            </Border>
+
+                            <!-- Anel de foco por fora, e não borda por
+                                 dentro. Por dentro, ele encolhia o botão
+                                 dois pixels quando o teclado chegava e a
+                                 tela dava um solavanco. -->
+                            <Border x:Name="foco" CornerRadius="6" Margin="-3"
+                                    BorderThickness="2" BorderBrush="Transparent"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="borda" Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#FF3AFF95" Offset="0"/>
+                                            <GradientStop Color="#FF00D96A" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="borda" Property="BorderThickness" Value="0"/>
+                                <Setter TargetName="conteudo" Property="Margin" Value="0,2,0,0"/>
+                                <Setter TargetName="borda" Property="Background"
+                                        Value="{DynamicResource AcentoEscuro}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="foco" Property="BorderBrush"
+                                        Value="{DynamicResource AcentoClaro}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="borda" Property="Background" Value="#FF232A2E"/>
+                                <Setter TargetName="borda" Property="BorderBrush" Value="#FF1A2023"/>
+                                <Setter Property="Foreground" Value="#FF616B70"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ==================================================================
+             Marcador, refeito
+
+             A caixa cresceu de 15 para 17 e ganhou canto arredondado. O
+             que mudou de verdade é o estado marcado: antes só o risco
+             aparecia sobre o mesmo fundo escuro, e de relance ficava
+             difícil dizer se estava marcado. Agora a caixa inteira se
+             preenche de acento e o risco vira escuro por cima, que é a
+             leitura imediata de "ligado" em qualquer interface.
+             ================================================================== -->
+        <Style x:Key="Marcador" TargetType="CheckBox">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextoFraco}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                            <Border x:Name="caixa" Width="17" Height="17"
+                                    Background="{DynamicResource SuperficieAlta}"
+                                    BorderBrush="{DynamicResource LinhaForte}"
+                                    BorderThickness="1.4" CornerRadius="4"
+                                    VerticalAlignment="Center">
+                                <Path x:Name="visto" Data="M 3,7 L 6.2,10.2 L 12,4"
+                                      Stroke="{DynamicResource Texto}" StrokeThickness="2"
+                                      Visibility="Collapsed"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round"/>
+                            </Border>
+                            <ContentPresenter Margin="9,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="visto" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="visto" Property="Stroke" Value="#FF05130A"/>
+                                <Setter TargetName="caixa" Property="Background"
+                                        Value="{DynamicResource Acento}"/>
+                                <Setter TargetName="caixa" Property="BorderBrush"
+                                        Value="{DynamicResource Acento}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
+                                <Setter TargetName="caixa" Property="BorderBrush"
+                                        Value="{DynamicResource Acento}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="caixa" Property="BorderBrush"
+                                        Value="{DynamicResource Texto}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ==================================================================
+             Dica dentro do campo
+
+             O campo vazio não diz o que espera receber, e "LOGIN" acima
+             dele responde o quê mas não o formato. A dica some assim que a
+             pessoa digita a primeira letra.
+
+             É um TextBlock por cima, e não parte do campo: o TextBox do
+             WPF não tem dica nativa, e o PasswordBox nem sequer expõe o
+             conteúdo para saber se está vazio. Como os dois precisam do
+             mesmo tratamento, a mesma solução serve para os dois.
+
+             IsHitTestVisible falso é o que faz o clique na dica cair no
+             campo embaixo. Sem isso, clicar em cima do texto não põe o
+             cursor no campo, e o campo parece quebrado.
+             ================================================================== -->
+        <Style x:Key="DicaDoCampo" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="Foreground" Value="#FF636D73"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="13,0,0,0"/>
+            <Setter Property="IsHitTestVisible" Value="False"/>
+        </Style>
+
+        <!-- ==================================================================
+             Seletor de idioma
+
+             Um botão que abre a lista, no lugar de um que revezava entre
+             dois idiomas a cada clique. O revezamento funcionava com dois
+             e deixaria de funcionar no terceiro, e mais grave: não dava
+             para ver quais existem sem clicar e observar o que acontece.
+             ================================================================== -->
+        <Style x:Key="BotaoIdioma" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="9,6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="caixa" Background="Transparent"
+                                CornerRadius="4" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="caixa" Property="Background"
+                                        Value="#1AFFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ItemDeIdioma" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="caixa" Background="Transparent"
+                                CornerRadius="4" Padding="11,8">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="caixa" Property="Background"
+                                        Value="{DynamicResource SuperficieAlta}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+        <!-- ==================================================================
+             Peças da tela de perfil
+             ================================================================== -->
+        <Style x:Key="CaixaDeSaldo" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource Superficie}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Linha}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="Padding" Value="13,11"/>
+            <Setter Property="Margin" Value="0,0,10,10"/>
+        </Style>
+
+        <Style x:Key="RotuloDoSaldo" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextoFraco}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="8,0,0,0"/>
+        </Style>
+
+        <!-- Números alinham por dígito. Sem isso, uma coluna de saldos com
+             larguras de algarismo diferentes fica com as casas decimais
+             desencontradas e o olho não consegue comparar valores. -->
+        <Style x:Key="ValorDoSaldo" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
+            <Setter Property="Margin" Value="0,7,0,0"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+
+        <Style x:Key="LinhaDeDado" TargetType="Grid">
+            <Setter Property="Height" Value="38"/>
+        </Style>
+
+        <Style x:Key="ChaveDoDado" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextoFraco}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="ValorDoDado" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="MaxWidth" Value="230"/>
+        </Style>
+
+        <!-- Engrenagem, ao lado do perfil -->
+        <Style x:Key="BotaoEngrenagem" TargetType="Button">
+            <Setter Property="Width" Value="34"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextoFraco}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="caixa" Background="Transparent" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="caixa" Property="Background"
+                                        Value="{DynamicResource SuperficieAlta}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Acento}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
     </Application.Resources>
 </Application>

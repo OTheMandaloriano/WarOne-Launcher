@@ -15,16 +15,21 @@
             BorderThickness="1" CornerRadius="3"
             ClipToBounds="True">
         <Grid>
+            <!-- Três linhas, e não quatro. A faixa de status ocupava uma
+                 linha inteira para carregar uma pílula à esquerda, e o
+                 saldo, que dividia essa linha com ela, mudou-se para o
+                 perfil. Uma linha de 50 px por causa de uma pílula é
+                 espaço tirado do conteúdo, então a pílula subiu para a
+                 barra e a linha deixou de existir. -->
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>   <!-- barra com perfil -->
-                <RowDefinition Height="Auto"/>   <!-- status -->
-                <RowDefinition Height="*"/>      <!-- novidades -->
+                <RowDefinition Height="Auto"/>   <!-- barra: abas, status, perfil -->
+                <RowDefinition Height="*"/>      <!-- conteúdo -->
                 <RowDefinition Height="Auto"/>   <!-- ação -->
             </Grid.RowDefinitions>
 
-            <Image x:Name="ImagemDeFundo" Grid.RowSpan="4"
+            <Image x:Name="ImagemDeFundo" Grid.RowSpan="3"
                    Stretch="UniformToFill" Visibility="Collapsed" Panel.ZIndex="-2"/>
-            <Rectangle x:Name="Veu" Grid.RowSpan="4"
+            <Rectangle x:Name="Veu" Grid.RowSpan="3"
                        Fill="Black" Opacity="0" Visibility="Collapsed" Panel.ZIndex="-1"/>
 
             <!-- ========== barra com o perfil ========== -->
@@ -61,12 +66,54 @@
                                 Content="NOTÍCIAS" Tag="noticias" Click="Aba_Click"/>
                         <Button x:Name="AbaRanking" Style="{StaticResource BotaoAba}"
                                 Content="RANKING" Tag="ranking" Click="Aba_Click"/>
+
+                        <!-- Estado do servidor, ao lado das abas. Subiu de
+                             uma faixa própria, que gastava uma linha
+                             inteira da janela para carregar só isto.
+
+                             O endereço não aparece: não ajuda quem vai
+                             jogar e vaza em toda captura publicada pedindo
+                             ajuda. Fica na dica do mouse. -->
+                        <Border x:Name="PilulaStatus" Style="{StaticResource Pilula}"
+                                Margin="26,0,0,0">
+                            <Border.ToolTip>
+                                <ToolTip x:Name="DicaDoEndereco" Content="&#8212;"/>
+                            </Border.ToolTip>
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse x:Name="LuzStatus" Width="7" Height="7"
+                                         Fill="{DynamicResource TextoFraco}"
+                                         VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TextoStatus" Text="Verificando"
+                                           FontFamily="Segoe UI" FontSize="11.5"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextoFraco}"
+                                           VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                <TextBlock x:Name="SeparadorStatus" Text="&#183;"
+                                           FontFamily="Segoe UI" FontSize="11.5"
+                                           Foreground="{DynamicResource TextoFraco}"
+                                           VerticalAlignment="Center" Margin="7,0"
+                                           Visibility="Collapsed"/>
+                                <TextBlock x:Name="ContagemJogadores" Text=""
+                                           FontFamily="Segoe UI" FontSize="11.5"
+                                           Foreground="{DynamicResource TextoFraco}"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock x:Name="EnderecoServidor" Text="&#8212;"
+                                   Visibility="Collapsed"/>
+
                     </StackPanel>
 
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
-                        <!-- O perfil abre a conta e as configurações, como
-                             na tela do concorrente. Só faz sentido aqui,
-                             depois de autenticado. -->
+                        <!-- Duas portas, e não uma. O nome leva ao perfil:
+                             quem é, patente, saldo. A engrenagem ao lado
+                             leva às opções do launcher.
+
+                             Antes o clique no nome levava às configurações,
+                             e era o único caminho para ver o próprio saldo:
+                             para conferir quanto tinha, a pessoa passava
+                             por idioma e limpeza de cache. -->
                         <Button x:Name="BotaoPerfil" Style="{StaticResource BotaoPerfil}"
                                 Click="Perfil_Click" Margin="0,0,4,0">
                             <StackPanel Orientation="Horizontal">
@@ -122,6 +169,15 @@
                             </StackPanel>
                         </Button>
 
+                        <Button x:Name="BotaoEngrenagem" Style="{StaticResource BotaoEngrenagem}"
+                                Click="Engrenagem_Click" Margin="4,0,10,0"
+                                VerticalAlignment="Center">
+                            <Path Stretch="Uniform" Width="17" Height="17"
+                                  Fill="{Binding Foreground,
+                                         RelativeSource={RelativeSource AncestorType=Button}}"
+                                  Data="M19.14,12.94 A7.07,7.07 0 0 0 19.2,12 A7.07,7.07 0 0 0 19.14,11.06 L21.17,9.48 A0.5,0.5 0 0 0 21.29,8.87 L19.37,5.55 A0.5,0.5 0 0 0 18.78,5.33 L16.38,6.29 A7,7 0 0 0 14.75,5.35 L14.39,2.81 A0.5,0.5 0 0 0 13.89,2.4 L10.05,2.4 A0.5,0.5 0 0 0 9.55,2.81 L9.19,5.35 A7,7 0 0 0 7.56,6.29 L5.16,5.33 A0.5,0.5 0 0 0 4.57,5.55 L2.65,8.87 A0.5,0.5 0 0 0 2.77,9.48 L4.8,11.06 A7.07,7.07 0 0 0 4.74,12 A7.07,7.07 0 0 0 4.8,12.94 L2.77,14.52 A0.5,0.5 0 0 0 2.65,15.13 L4.57,18.45 A0.5,0.5 0 0 0 5.16,18.67 L7.56,17.71 A7,7 0 0 0 9.19,18.65 L9.55,21.19 A0.5,0.5 0 0 0 10.05,21.6 L13.89,21.6 A0.5,0.5 0 0 0 14.39,21.19 L14.75,18.65 A7,7 0 0 0 16.38,17.71 L18.78,18.67 A0.5,0.5 0 0 0 19.37,18.45 L21.29,15.13 A0.5,0.5 0 0 0 21.17,14.52 Z M11.97,15.6 A3.6,3.6 0 1 1 11.97,8.4 A3.6,3.6 0 0 1 11.97,15.6 Z"/>
+                        </Button>
+
                         <Button Style="{StaticResource BotaoJanela}" Content="&#x2500;"
                                 Click="Minimizar_Click" ToolTip="Minimizar"/>
                         <Button Style="{StaticResource BotaoFechar}" Content="&#x2715;"
@@ -130,95 +186,8 @@
                 </Grid>
             </Border>
 
-            <!-- ========== status do servidor ========== -->
-            <Border Grid.Row="1" Background="{DynamicResource Superficie}"
-                    BorderBrush="{DynamicResource Linha}" BorderThickness="0,0,0,1"
-                    Padding="20,14">
-                <!-- Duas colunas de verdade, e não dois painéis soltos num
-                     Grid. Sobrepostos, o saldo passava por cima do endereço
-                     do servidor quando os valores ficavam longos, e o
-                     último número saía cortado na borda. Com colunas, o
-                     endereço encolhe e o saldo fica inteiro. -->
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-
-                    <StackPanel Grid.Column="0" Orientation="Horizontal">
-                        <!-- O endereço não aparece mais. Ele não ajuda quem
-                             vai jogar, e aparece em toda captura de tela que
-                             alguém publica pedindo ajuda. Continua na dica
-                             do mouse, para quem precisa dele conferir sem
-                             abrir o arquivo de configuração. -->
-                        <Border x:Name="PilulaStatus" Style="{StaticResource Pilula}">
-                            <Border.ToolTip>
-                                <ToolTip x:Name="DicaDoEndereco" Content="&#8212;"/>
-                            </Border.ToolTip>
-                            <StackPanel Orientation="Horizontal">
-                                <Ellipse x:Name="LuzStatus" Width="7" Height="7"
-                                         Fill="{DynamicResource TextoFraco}"
-                                         VerticalAlignment="Center"/>
-                                <TextBlock x:Name="TextoStatus" Text="Verificando"
-                                           FontFamily="Segoe UI" FontSize="12"
-                                           FontWeight="SemiBold"
-                                           Foreground="{DynamicResource TextoFraco}"
-                                           VerticalAlignment="Center" Margin="8,0,0,0"/>
-                            </StackPanel>
-                        </Border>
-
-                        <TextBlock x:Name="EnderecoServidor" Text="&#8212;"
-                                   Visibility="Collapsed"/>
-                    </StackPanel>
-
-                    <!-- Quantos estão jogando. Fica junto do estado do
-                         servidor, que é a informação da mesma natureza.
-                         Antes dividia canto com o saldo e os dois se
-                         atropelavam. -->
-                    <StackPanel Grid.Column="0" Orientation="Horizontal"
-                                HorizontalAlignment="Right" VerticalAlignment="Center"
-                                Margin="0,0,24,0">
-                        <Ellipse Width="4" Height="4" Fill="{DynamicResource TextoFraco}"
-                                 VerticalAlignment="Center" Margin="0,0,10,0"/>
-                        <TextBlock x:Name="ContagemJogadores" Text=""
-                                   FontFamily="Segoe UI" FontSize="12"
-                                   Foreground="{DynamicResource TextoFraco}"
-                                   VerticalAlignment="Center"/>
-                    </StackPanel>
-
-                    <!-- Saldo, à direita e com ícone legível. Só aparece
-                         quando a API responde; sem ela a barra fica como
-                         sempre foi. Os valores vêm encurtados, e o exato
-                         aparece ao passar o mouse. -->
-                    <StackPanel x:Name="PainelMoedas" Grid.Column="1"
-                                Orientation="Horizontal" VerticalAlignment="Center"
-                                Visibility="Collapsed">
-                        <Image x:Name="IconeGp" Height="18" Width="18" Stretch="Uniform"
-                               Margin="0,0,7,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="ValorGp" Text="&#8212;"
-                                   FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource Texto}"
-                                   VerticalAlignment="Center" Margin="0,0,20,0"/>
-
-                        <Image x:Name="IconeCash" Height="18" Width="18" Stretch="Uniform"
-                               Margin="0,0,7,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="ValorCash" Text="&#8212;"
-                                   FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource Texto}"
-                                   VerticalAlignment="Center" Margin="0,0,20,0"/>
-
-                        <Image x:Name="IconeCoroa" Height="18" Width="18" Stretch="Uniform"
-                               Margin="0,0,7,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="ValorCoroa" Text="&#8212;"
-                                   FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource Texto}"
-                                   VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Grid>
-            </Border>
-
             <!-- ========== conteúdo, uma aba por vez ========== -->
-            <Grid Grid.Row="2" Margin="24,20,24,16">
+            <Grid Grid.Row="1" Margin="24,20,24,16">
 
                 <!-- INÍCIO ==================================================
 
@@ -521,7 +490,7 @@
                  impede de olhar as notícias enquanto roda. O JOGAR fica
                  desligado enquanto ela não termina: deixá-lo clicável
                  abriria o jogo no meio de uma troca de arquivo. -->
-            <Border Grid.Row="3" Background="{DynamicResource Superficie}"
+            <Border Grid.Row="2" Background="{DynamicResource Superficie}"
                     BorderBrush="{DynamicResource Linha}" BorderThickness="0,1,0,0"
                     Padding="20,13">
                 <Grid>
@@ -565,7 +534,7 @@
             </Border>
 
             <!-- ========== abrindo o jogo ========== -->
-            <Grid x:Name="PainelAbrindo" Grid.RowSpan="4"
+            <Grid x:Name="PainelAbrindo" Grid.RowSpan="3"
                   Background="#F00D1012" Visibility="Collapsed" Panel.ZIndex="10">
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                     <ContentControl Style="{StaticResource AnelCarregando}"

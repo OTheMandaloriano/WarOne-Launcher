@@ -8,13 +8,39 @@ public enum EstadoDoServidor
 {
     Verificando,
     NoAr,
+
+    /// <summary>
+    /// Servidor de pé, mas fechado de propósito.
+    ///
+    /// <para>É um estado separado de <see cref="Fora"/> porque a causa é
+    /// outra e o que a pessoa deve fazer é outro. Fora do ar significa que
+    /// algo quebrou e vale tentar de novo; em manutenção significa que
+    /// alguém desligou de propósito e tentar de novo não vai adiantar
+    /// antes da hora anunciada.</para>
+    /// </summary>
+    Manutencao,
+
     Fora
 }
 
 public sealed record SituacaoDoServidor(
     EstadoDoServidor Estado,
     int? JogadoresOnline,
-    string? Detalhe);
+    string? Detalhe)
+{
+    /// <summary>Recado de quem ligou a manutenção. Vazio quando não há.</summary>
+    public string Aviso { get; init; } = "";
+
+    /// <summary>
+    /// Se dá para entrar no jogo agora.
+    ///
+    /// <para>Manutenção conta como não. O servidor responde na porta, então
+    /// tecnicamente o jogo abriria, e é justamente por isso que a decisão
+    /// precisa estar aqui: sem ela, alguém entraria no meio de uma
+    /// migração de banco e perderia progresso.</para>
+    /// </summary>
+    public bool PodeJogar => Estado == EstadoDoServidor.NoAr;
+}
 
 /// <summary>
 /// Consulta a situação do servidor.
@@ -39,8 +65,11 @@ public sealed class Servidor(Configuracao config)
         if (!noAr)
             return new SituacaoDoServidor(EstadoDoServidor.Fora, null, "sem resposta");
 
-        var jogadores = await ContarJogadoresAsync(ct);
-        return new SituacaoDoServidor(EstadoDoServidor.NoAr, jogadores, null);
+        var (jogadores, manutencao, aviso) = await ConsultarApiAsync(ct);
+
+        return manutencao
+            ? new SituacaoDoServidor(EstadoDoServidor.Manutencao, jogadores, null) { Aviso = aviso }
+            : new SituacaoDoServidor(EstadoDoServidor.NoAr, jogadores, null);
     }
 
     /// <summary>
@@ -68,26 +97,48 @@ public sealed class Servidor(Configuracao config)
         }
     }
 
-    private async Task<int?> ContarJogadoresAsync(CancellationToken ct)
+    /// <summary>
+    /// Pergunta à API quantos estão jogando e se há manutenção.
+    ///
+    /// <para>As duas coisas vêm da mesma rota de propósito. Numa chamada
+    /// separada, o launcher levaria um ciclo inteiro a mais para descobrir
+    /// que o servidor entrou em manutenção, e um ciclo é vinte segundos
+    /// em que alguém ainda consegue entrar.</para>
+    ///
+    /// <para>A API é opcional: sem ela o launcher mostra o estado da porta
+    /// e esconde o resto. <b>Sem API não há manutenção detectável</b>, e
+    /// isso é o comportamento certo: inventar manutenção porque a API não
+    /// respondeu impediria de jogar num servidor que está perfeito.</para>
+    /// </summary>
+    private async Task<(int? Jogadores, bool Manutencao, string Aviso)> ConsultarApiAsync(
+        CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(config.Api)) return null;
+        if (string.IsNullOrWhiteSpace(config.Api)) return (null, false, "");
 
         try
         {
             var resposta = await Http.GetStringAsync($"{config.Api.TrimEnd('/')}/online", ct);
             using var json = JsonDocument.Parse(resposta);
-            if (json.RootElement.TryGetProperty("online", out var valor) &&
-                valor.TryGetInt32(out var quantidade))
-            {
-                return quantidade;
-            }
+            var raiz = json.RootElement;
+
+            int? jogadores = raiz.TryGetProperty("online", out var valor) &&
+                             valor.TryGetInt32(out var quantidade)
+                ? quantidade
+                : null;
+
+            var manutencao = raiz.TryGetProperty("manutencao", out var m) &&
+                             m.ValueKind == JsonValueKind.True;
+
+            var aviso = raiz.TryGetProperty("manutencaoMensagem", out var a) &&
+                        a.ValueKind == JsonValueKind.String
+                ? a.GetString() ?? ""
+                : "";
+
+            return (jogadores, manutencao, aviso);
         }
         catch
         {
-            // A API é opcional. Sem ela, o launcher mostra o status do
-            // servidor e esconde a contagem.
+            return (null, false, "");
         }
-
-        return null;
     }
 }

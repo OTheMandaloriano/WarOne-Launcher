@@ -68,27 +68,92 @@ public partial class LoginWindow : Window
         MarcadorLembrar.Content = Idioma.T("login.permanecer");
         TituloConfirmado.Text = Idioma.T("confirmado.titulo");
         DetalheConfirmado.Text = Idioma.T("confirmado.detalhe");
+        DicaLogin.Text = Idioma.T("login.dicaUsuario");
+        DicaSenha.Text = Idioma.T("login.dicaSenha");
+
         SiglaIdioma.Text = Idioma.Atual.ToUpperInvariant();
-        var bandeira = ImagensDoPerfil.Bandeira(Idioma.Atual);
-        if (bandeira is not null)
-        {
-            Bandeira.Source = bandeira;
-            Bandeira.Visibility = Visibility.Visible;
-        }
+        Bandeira.Source = ImagensDoPerfil.Bandeira(Idioma.Atual);
+        BotaoIdioma.ToolTip = Idioma.Descrever(Idioma.Atual).Nome;
+
         AtualizarDicaDoOlho();
+        AtualizarDicasDosCampos();
         if (!_ocupado) BotaoEntrar.Content = Idioma.T("login.entrar");
     }
 
     // =====================================================================
     //  Idioma
     // =====================================================================
+    /// <summary>
+    /// Abre a lista de idiomas.
+    ///
+    /// <para>Antes o botão revezava entre dois a cada clique. Funcionava
+    /// com dois e deixaria de funcionar no terceiro, e mais grave: não
+    /// dava para saber quais existem sem clicar e observar o que
+    /// acontece.</para>
+    /// </summary>
     private void Idioma_Click(object sender, RoutedEventArgs e)
     {
-        Idioma.Definir(Idioma.Atual == Idioma.Portugues ? Idioma.Ingles : Idioma.Portugues);
+        MontarListaDeIdiomas();
+        ListaDeIdiomas.IsOpen = !ListaDeIdiomas.IsOpen;
+    }
+
+    private void MontarListaDeIdiomas()
+    {
+        ItensDeIdioma.ItemsSource = Idioma.Idiomas
+            .Select(i => new
+            {
+                i.Codigo,
+                i.Nome,
+                Arte = ImagensDoPerfil.Bandeira(i.Codigo),
+                VisibilidadeDoVisto = i.Codigo == Idioma.Atual
+                    ? Visibility.Visible
+                    : Visibility.Collapsed,
+            })
+            .ToList();
+    }
+
+    /// <summary>
+    /// Escolhe um idioma, e <b>grava a escolha</b>.
+    ///
+    /// <para>Gravar é o que faz a escolha vencer o idioma do sistema nas
+    /// próximas aberturas. Antes de alguém escolher, o launcher segue o
+    /// sistema; depois, segue a pessoa.</para>
+    /// </summary>
+    private void EscolherIdioma_Click(object sender, RoutedEventArgs e)
+    {
+        ListaDeIdiomas.IsOpen = false;
+
+        if ((sender as FrameworkElement)?.Tag is not string codigo) return;
+        if (codigo == Idioma.Atual) return;
+
+        Idioma.Definir(codigo);
         _config.Idioma = Idioma.Atual;
         _config.Salvar();
         AplicarTextos();
         _ = AtualizarStatusAsync();
+    }
+
+    /// <summary>
+    /// Mostra a dica só no campo vazio.
+    ///
+    /// <para>O PasswordBox não expõe o conteúdo como propriedade
+    /// observável, então não dá para o XAML decidir isso sozinho. Como o
+    /// campo de senha visível tem o mesmo problema pelo outro lado (é ele
+    /// que vale quando o olho está aberto), os dois passam por aqui.</para>
+    /// </summary>
+    private void AtualizarDicasDosCampos()
+    {
+        DicaLogin.Visibility = CampoLogin.Text.Length == 0
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+
+        var senha = CampoSenhaVisivel.Visibility == Visibility.Visible
+            ? CampoSenhaVisivel.Text
+            : CampoSenhaOculta.Password;
+
+        DicaSenha.Visibility = senha.Length == 0
+            ? Visibility.Visible
+            : Visibility.Collapsed;
     }
 
     // =====================================================================
@@ -128,6 +193,10 @@ public partial class LoginWindow : Window
 
     private void Senha_Mudou(object sender, RoutedEventArgs e)
     {
+        // A dica atualiza mesmo durante a sincronização entre os dois
+        // campos de senha: é o momento em que o olho troca qual deles
+        // aparece, e a dica precisa acompanhar o que está visível.
+        AtualizarDicasDosCampos();
         if (_sincronizando) return;
         Campo_Mudou(sender, e);
     }
@@ -148,21 +217,28 @@ public partial class LoginWindow : Window
 
     private void MostrarStatus(EstadoDoServidor estado)
     {
-        var (cor, texto) = estado switch
+        // Cada estado tem cor, palavra e tom de pílula. Os quatro andam
+        // juntos, e por isso saem da mesma decisão: em lugares separados,
+        // acrescentar um estado novo deixaria um deles para trás.
+        var (cor, texto, fundo, borda) = estado switch
         {
-            EstadoDoServidor.NoAr => (Recurso("Acento"), Idioma.T("servidor.noAr")),
-            EstadoDoServidor.Fora => (Recurso("Perigo"), Idioma.T("servidor.fora")),
-            _                     => (Recurso("TextoFraco"), Idioma.T("servidor.verificando"))
+            EstadoDoServidor.NoAr =>
+                (Recurso("Acento"), Idioma.T("servidor.noAr"),
+                 Recurso("PilulaOnlineFundo"), Recurso("PilulaOnlineBorda")),
+
+            EstadoDoServidor.Manutencao =>
+                (Recurso("Atencao"), Idioma.T("servidor.manutencao"),
+                 Recurso("PilulaAtencaoFundo"), Recurso("PilulaAtencaoBorda")),
+
+            EstadoDoServidor.Fora =>
+                (Recurso("Perigo"), Idioma.T("servidor.fora"),
+                 Recurso("PilulaOfflineFundo"), Recurso("PilulaOfflineBorda")),
+
+            _ =>
+                (Recurso("TextoFraco"), Idioma.T("servidor.verificando"),
+                 Recurso("PilulaNeutraFundo"), Recurso("PilulaNeutraBorda"))
         };
 
-        // A pílula veste a cor do estado. Os tons vivem no App.xaml e não
-        // aqui, para que trocar o acento do tema troque a pílula junto.
-        var (fundo, borda) = estado switch
-        {
-            EstadoDoServidor.NoAr => (Recurso("PilulaOnlineFundo"),  Recurso("PilulaOnlineBorda")),
-            EstadoDoServidor.Fora => (Recurso("PilulaOfflineFundo"), Recurso("PilulaOfflineBorda")),
-            _                     => (Recurso("PilulaNeutraFundo"),  Recurso("PilulaNeutraBorda"))
-        };
         PilulaStatus.Background = fundo;
         PilulaStatus.BorderBrush = borda;
         LuzStatus.Fill = cor;
@@ -252,6 +328,7 @@ public partial class LoginWindow : Window
 
     private void Campo_Mudou(object sender, RoutedEventArgs e)
     {
+        AtualizarDicasDosCampos();
         if (!_ocupado && CaixaRecado.Visibility == Visibility.Visible) EsconderRecado();
     }
 

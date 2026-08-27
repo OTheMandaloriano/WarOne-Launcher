@@ -40,9 +40,66 @@ public static class Idioma
         return tabela.TryGetValue(chave, out var texto) ? texto : chave;
     }
 
+    /// <summary>Um idioma que o launcher oferece.</summary>
+    public sealed record Disponivel(string Codigo, string Nome, string Sigla, string Bandeira);
+
+    /// <summary>
+    /// Os idiomas do seletor.
+    ///
+    /// <para>Vem de uma lista, e não de dois <c>if</c>, porque o seletor
+    /// desenha o que estiver aqui. Acrescentar um idioma é acrescentar uma
+    /// linha e um arquivo de bandeira, sem tocar em nenhuma tela.</para>
+    ///
+    /// <para>O nome de cada um está escrito <b>no próprio idioma</b>. Quem
+    /// procura inglês numa interface em português procura "English", e não
+    /// "Inglês": traduzir o nome do idioma esconde a opção justamente de
+    /// quem precisa dela.</para>
+    /// </summary>
+    public static IReadOnlyList<Disponivel> Idiomas { get; } = new[]
+    {
+        new Disponivel(Portugues, "Português", "PT", "br.png"),
+        new Disponivel(Ingles,    "English",   "EN", "us.png"),
+    };
+
+    public static Disponivel Descrever(string codigo) =>
+        Idiomas.FirstOrDefault(i => i.Codigo == codigo) ?? Idiomas[0];
+
     /// <summary>Nome do idioma para mostrar no seletor.</summary>
-    public static string NomeDoIdioma(string codigo) =>
-        codigo == Ingles ? "EN  English" : "PT  Português";
+    public static string NomeDoIdioma(string codigo)
+    {
+        var i = Descrever(codigo);
+        return $"{i.Sigla}  {i.Nome}";
+    }
+
+    /// <summary>
+    /// O idioma que o sistema operacional usa, quando o launcher o
+    /// oferece.
+    ///
+    /// <para>É o padrão de quem abre pela primeira vez. Uma pessoa que
+    /// configurou o Windows em português não devia precisar procurar onde
+    /// se troca o idioma para ler a primeira tela, e quem o configurou em
+    /// outra língua não devia receber português porque o servidor é
+    /// brasileiro.</para>
+    ///
+    /// <para>A escolha manual vence isto: assim que alguém escolhe, a
+    /// escolha é gravada e passa a valer em toda abertura, mesmo que não
+    /// bata com o sistema. Foi uma decisão, e decisão não se desfaz
+    /// sozinha.</para>
+    /// </summary>
+    public static string DoSistema()
+    {
+        try
+        {
+            var duas = System.Globalization.CultureInfo
+                .CurrentUICulture.TwoLetterISOLanguageName.ToLowerInvariant();
+
+            return Idiomas.Any(i => i.Codigo == duas) ? duas : Ingles;
+        }
+        catch
+        {
+            return Portugues;
+        }
+    }
 
     private static readonly Dictionary<string, string> _pt = new()
     {
@@ -65,6 +122,8 @@ public static class Idioma
         ["login.usuario"]          = "LOGIN",
         ["login.senha"]            = "SENHA",
         ["login.lembrar"]          = "Lembrar de mim",
+        ["login.dicaUsuario"]      = "Digite seu login",
+        ["login.dicaSenha"]        = "Digite sua senha",
         ["login.permanecer"]       = "Permanecer conectado",
         ["login.entrar"]           = "ENTRAR",
 
@@ -83,6 +142,8 @@ public static class Idioma
 
         // Estado do servidor
         ["servidor.noAr"]          = "Online",
+        ["servidor.manutencao"]    = "Em manutenção",
+        ["principal.emManutencao"] = "EM MANUTENÇÃO",
         ["servidor.fora"]          = "Offline",
         ["servidor.verificando"]   = "Verificando",
         ["servidor.ninguem"]       = "ninguém jogando",
@@ -142,6 +203,24 @@ public static class Idioma
         ["perfil.patenteNumero"]   = "Patente {0}",
         ["perfil.semPerfil"]       = "Personagem ainda não criado",
         ["perfil.conectado"]       = "conectado",
+        ["perfil.saldo"]           = "SALDO",
+        ["perfil.conta"]           = "CONTA",
+        ["perfil.login"]           = "Login",
+        ["perfil.experiencia"]     = "Experiência",
+        ["perfil.cla"]             = "Clã",
+        ["perfil.servidor"]        = "Servidor",
+        ["perfil.proximaPatente"]  = "PRÓXIMA PATENTE",
+        ["perfil.gp"]              = "GP",
+        ["perfil.cash"]            = "Warcash",
+        ["perfil.coroa"]           = "Coroas",
+        ["perfil.trocarConta"]     = "TROCAR CONTA",
+        ["perfil.fechar"]          = "FECHAR",
+        ["perfil.semPatente"]      = "sem patente ainda",
+        ["perfil.semCla"]          = "sem clã",
+        ["perfil.semApi"]          = "O servidor não está publicando os dados do perfil. O launcher funciona igual, só não consegue mostrá-los.",
+        ["perfil.aindaNaoJogou"]   = "Sua conta existe, mas o personagem ainda não. Ele nasce na primeira vez que você entra no jogo.",
+        ["perfil.faltamPara"]      = "Faltam {0:N0} de experiência para {1}.",
+        ["configuracoes.titulo"]   = "CONFIGURAÇÕES",
         ["perfil.administrador"]   = "Administrador do servidor",
         ["principal.linkFalhou"]   = "Não consegui abrir o endereço. Confira o link nas configurações do servidor.",
 
@@ -196,6 +275,8 @@ public static class Idioma
         ["login.usuario"]          = "LOGIN",
         ["login.senha"]            = "PASSWORD",
         ["login.lembrar"]          = "Remember me",
+        ["login.dicaUsuario"]      = "Enter your login",
+        ["login.dicaSenha"]        = "Enter your password",
         ["login.permanecer"]       = "Stay signed in",
         ["login.entrar"]           = "SIGN IN",
 
@@ -212,6 +293,8 @@ public static class Idioma
         ["login.ocultarSenha"]     = "Hide password",
 
         ["servidor.noAr"]          = "Online",
+        ["servidor.manutencao"]    = "Under maintenance",
+        ["principal.emManutencao"] = "UNDER MAINTENANCE",
         ["servidor.fora"]          = "Offline",
         ["servidor.verificando"]   = "Checking",
         ["servidor.ninguem"]       = "nobody playing",
@@ -266,6 +349,24 @@ public static class Idioma
         ["perfil.patenteNumero"]   = "Rank {0}",
         ["perfil.semPerfil"]       = "Character not created yet",
         ["perfil.conectado"]       = "signed in",
+        ["perfil.saldo"]           = "BALANCE",
+        ["perfil.conta"]           = "ACCOUNT",
+        ["perfil.login"]           = "Login",
+        ["perfil.experiencia"]     = "Experience",
+        ["perfil.cla"]             = "Clan",
+        ["perfil.servidor"]        = "Server",
+        ["perfil.proximaPatente"]  = "NEXT RANK",
+        ["perfil.gp"]              = "GP",
+        ["perfil.cash"]            = "Warcash",
+        ["perfil.coroa"]           = "Crowns",
+        ["perfil.trocarConta"]     = "SWITCH ACCOUNT",
+        ["perfil.fechar"]          = "CLOSE",
+        ["perfil.semPatente"]      = "no rank yet",
+        ["perfil.semCla"]          = "no clan",
+        ["perfil.semApi"]          = "The server is not publishing profile data. The launcher works the same, it just cannot show them.",
+        ["perfil.aindaNaoJogou"]   = "Your account exists, but the character does not yet. It is created the first time you enter the game.",
+        ["perfil.faltamPara"]      = "{0:N0} experience to go until {1}.",
+        ["configuracoes.titulo"]   = "SETTINGS",
         ["perfil.administrador"]   = "Server administrator",
         ["principal.linkFalhou"]   = "Could not open the address. Check the link in the server settings.",
 

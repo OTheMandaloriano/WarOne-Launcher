@@ -93,9 +93,17 @@ public sealed class Configuracao
     [JsonPropertyName("api")]
     public string Api { get; set; } = "";
 
-    /// <summary>Idioma da interface: "pt" ou "en".</summary>
+    /// <summary>
+    /// Idioma da interface: "pt", "en", ou vazio.
+    ///
+    /// <para><b>Vazio significa "ainda não escolheram"</b>, e aí vale o
+    /// idioma do sistema. Não é o mesmo que "português": gravar "pt" como
+    /// padrão faria toda instalação nova nascer em português, inclusive na
+    /// máquina de quem nunca leu português, e a pessoa teria que descobrir
+    /// onde se troca o idioma lendo uma tela que não entende.</para>
+    /// </summary>
     [JsonPropertyName("idioma")]
-    public string Idioma { get; set; } = "pt";
+    public string Idioma { get; set; } = "";
 
     
     /// <summary>

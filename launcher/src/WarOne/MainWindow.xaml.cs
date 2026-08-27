@@ -29,6 +29,23 @@ public partial class MainWindow : Window
     private IReadOnlyList<Divergencia> _divergencias = Array.Empty<Divergencia>();
     private CancellationTokenSource? _verificando;
 
+    /// <summary>
+    /// Se a verificação dos arquivos já terminou.
+    ///
+    /// <para>Existe porque duas coisas mexem no botão JOGAR: o estado do
+    /// servidor, que chega a cada vinte segundos, e a verificação, que
+    /// termina uma vez. Sem lembrar do resultado da segunda, a primeira
+    /// reabilitaria o botão no meio de uma atualização de arquivo.</para>
+    /// </summary>
+    private bool _clienteVerificado;
+
+    /// <summary>
+    /// O perfil como o servidor o devolveu, guardado para a janela de
+    /// perfil não ter que buscar de novo. Buscar lá faria a janela abrir
+    /// vazia e preencher meio segundo depois.
+    /// </summary>
+    private PerfilDoJogador? _doServidor;
+
     /// <summary>Verdadeiro quando a pessoa pediu para trocar de conta.</summary>
     public bool QuerTrocarConta { get; private set; }
 
@@ -147,20 +164,20 @@ public partial class MainWindow : Window
     /// </summary>
     private async Task CarregarPerfilDoServidorAsync()
     {
-        var doServidor = await PerfilDoServidor.BuscarAsync(
+        _doServidor = await PerfilDoServidor.BuscarAsync(
             _config, _sessao.Login, _sessao.Senha);
 
-        if (doServidor is null || !doServidor.TemPerfil) return;
+        if (_doServidor is null || !_doServidor.TemPerfil) return;
 
-        if (!string.IsNullOrWhiteSpace(doServidor.Nick))
-            NomeDoJogador.Text = doServidor.Nick;
+        if (!string.IsNullOrWhiteSpace(_doServidor.Nick))
+            NomeDoJogador.Text = _doServidor.Nick;
 
         // O cargo vem do servidor, e não de regra nossa: são as contas que
         // o emulador aceita em comando de administrador.
         CargoDoJogador.Text = Idioma.T("perfil.administrador");
-        CargoDoJogador.Visibility = doServidor.Admin ? Visibility.Visible : Visibility.Collapsed;
+        CargoDoJogador.Visibility = _doServidor.Admin ? Visibility.Visible : Visibility.Collapsed;
 
-        var patente = doServidor.Patente?.Numero ?? 0;
+        var patente = _doServidor.Patente?.Numero ?? 0;
         if (patente > 0)
         {
             var insignia = ImagensDoPerfil.Insignia(patente);
@@ -173,13 +190,11 @@ public partial class MainWindow : Window
 
             // Quanto falta para a próxima só interessa a quem for olhar,
             // então vai na dica e não ocupa espaço na barra.
-            var p = doServidor.Patente!;
+            var p = _doServidor.Patente!;
             BotaoPerfil.ToolTip = p.Proxima > 0
                 ? string.Format(Idioma.T("perfil.progresso"), p.Progresso, p.Proxima, p.Faltam)
                 : null;
         }
-
-        MostrarMoedas(doServidor.Moedas);
     }
 
     // =====================================================================
@@ -605,6 +620,7 @@ public partial class MainWindow : Window
     /// </summary>
     private void LiberarJogar(bool pode)
     {
+        _clienteVerificado = pode;
         BotaoJogar.IsEnabled = pode && !_ocupado;
         if (!_ocupado)
             BotaoJogar.Content = pode
@@ -624,37 +640,6 @@ public partial class MainWindow : Window
         await VerificarClienteAsync(completa: true);
     }
 
-    /// <summary>
-    /// Mostra o saldo na barra de status. Valores encurtados, porque três
-    /// números de sete dígitos lado a lado não cabem nem se leem; o exato
-    /// fica na dica.
-    /// </summary>
-    private void MostrarMoedas(MoedasDoJogador? moedas)
-    {
-        if (moedas is null) return;
-
-        void Pendurar(System.Windows.Controls.Image icone,
-                      System.Windows.Controls.TextBlock valor,
-                      string arquivo, long quanto)
-        {
-            var imagem = ImagensDoPerfil.Moeda(arquivo);
-            if (imagem is not null) icone.Source = imagem;
-            else icone.Visibility = Visibility.Collapsed;
-
-            valor.Text = PerfilDoServidor.Encurtar(quanto);
-            valor.ToolTip = quanto.ToString("N0");
-        }
-
-        Pendurar(IconeGp, ValorGp, "gp", moedas.Gp);
-        Pendurar(IconeCash, ValorCash, "cash", moedas.Cash);
-        Pendurar(IconeCoroa, ValorCoroa, "coroa", moedas.Coroa);
-
-        PainelMoedas.Visibility = Visibility.Visible;
-    }
-
-    // =====================================================================
-    //  Status
-    // =====================================================================
     private async Task AtualizarStatusAsync()
     {
         _consultaEmAndamento?.Cancel();
@@ -674,21 +659,28 @@ public partial class MainWindow : Window
 
     private void MostrarStatus(EstadoDoServidor estado, int? jogadores)
     {
-        var (cor, texto) = estado switch
+        // Cada estado tem cor, palavra e tom de pílula. Os quatro andam
+        // juntos, e por isso saem da mesma decisão: em lugares separados,
+        // acrescentar um estado novo deixaria um deles para trás.
+        var (cor, texto, fundo, borda) = estado switch
         {
-            EstadoDoServidor.NoAr => (Recurso("Acento"), Idioma.T("servidor.noAr")),
-            EstadoDoServidor.Fora => (Recurso("Perigo"), Idioma.T("servidor.fora")),
-            _                     => (Recurso("TextoFraco"), Idioma.T("servidor.verificando"))
+            EstadoDoServidor.NoAr =>
+                (Recurso("Acento"), Idioma.T("servidor.noAr"),
+                 Recurso("PilulaOnlineFundo"), Recurso("PilulaOnlineBorda")),
+
+            EstadoDoServidor.Manutencao =>
+                (Recurso("Atencao"), Idioma.T("servidor.manutencao"),
+                 Recurso("PilulaAtencaoFundo"), Recurso("PilulaAtencaoBorda")),
+
+            EstadoDoServidor.Fora =>
+                (Recurso("Perigo"), Idioma.T("servidor.fora"),
+                 Recurso("PilulaOfflineFundo"), Recurso("PilulaOfflineBorda")),
+
+            _ =>
+                (Recurso("TextoFraco"), Idioma.T("servidor.verificando"),
+                 Recurso("PilulaNeutraFundo"), Recurso("PilulaNeutraBorda"))
         };
 
-        // A pílula veste a cor do estado. Os tons vivem no App.xaml e não
-        // aqui, para que trocar o acento do tema troque a pílula junto.
-        var (fundo, borda) = estado switch
-        {
-            EstadoDoServidor.NoAr => (Recurso("PilulaOnlineFundo"),  Recurso("PilulaOnlineBorda")),
-            EstadoDoServidor.Fora => (Recurso("PilulaOfflineFundo"), Recurso("PilulaOfflineBorda")),
-            _                     => (Recurso("PilulaNeutraFundo"),  Recurso("PilulaNeutraBorda"))
-        };
         PilulaStatus.Background = fundo;
         PilulaStatus.BorderBrush = borda;
 
@@ -696,20 +688,38 @@ public partial class MainWindow : Window
         TextoStatus.Text = texto;
         TextoStatus.Foreground = estado == EstadoDoServidor.Verificando ? Recurso("TextoFraco") : cor;
 
-        ContagemJogadores.Text = jogadores switch
-        {
-            null => "",
-            0    => Idioma.T("servidor.ninguem"),
-            1    => Idioma.T("servidor.umJogando"),
-            _    => string.Format(Idioma.T("servidor.jogando"), jogadores)
-        };
+        // Em manutenção, quantos estão jogando não interessa e atrapalha:
+        // "Manutenção · 0 jogando" faz parecer que o número é a causa.
+        var mostrarContagem = jogadores is not null &&
+                              estado == EstadoDoServidor.NoAr;
+
+        ContagemJogadores.Text = mostrarContagem
+            ? jogadores switch
+              {
+                  0 => Idioma.T("servidor.ninguem"),
+                  1 => Idioma.T("servidor.umJogando"),
+                  _ => string.Format(Idioma.T("servidor.jogando"), jogadores)
+              }
+            : "";
+
+        SeparadorStatus.Visibility = mostrarContagem
+            ? Visibility.Visible
+            : Visibility.Collapsed;
 
         if (_ocupado) return;
 
-        BotaoJogar.IsEnabled = estado != EstadoDoServidor.Fora;
-        BotaoJogar.Content = estado == EstadoDoServidor.Fora
-            ? Idioma.T("login.servidorFora")
-            : Idioma.T("principal.jogar");
+        // Manutenção impede de jogar tanto quanto o servidor fora do ar.
+        // A porta responde, então o jogo abriria, e é exatamente por isso
+        // que a trava precisa estar aqui: sem ela alguém entraria no meio
+        // de uma migração de banco e perderia progresso.
+        var podeJogar = estado == EstadoDoServidor.NoAr;
+        BotaoJogar.IsEnabled = podeJogar && _clienteVerificado;
+        BotaoJogar.Content = estado switch
+        {
+            EstadoDoServidor.Fora       => Idioma.T("login.servidorFora"),
+            EstadoDoServidor.Manutencao => Idioma.T("principal.emManutencao"),
+            _                           => Idioma.T("principal.jogar")
+        };
     }
 
     private SolidColorBrush Recurso(string chave) => (SolidColorBrush)FindResource(chave);
@@ -770,7 +780,36 @@ public partial class MainWindow : Window
     // =====================================================================
     //  Conta e configurações
     // =====================================================================
-    private void Perfil_Click(object sender, RoutedEventArgs e) => AbrirConfiguracoes();
+    private void Perfil_Click(object sender, RoutedEventArgs e) => AbrirPerfil();
+
+    private void Engrenagem_Click(object sender, RoutedEventArgs e) => AbrirConfiguracoes();
+
+    /// <summary>
+    /// Abre o perfil de quem entrou.
+    ///
+    /// <para>Antes este clique levava às configurações, e era o único
+    /// caminho para ver o próprio saldo: para conferir quanto tinha, a
+    /// pessoa passava por opções de idioma e limpeza de cache. Agora são
+    /// duas portas: o nome leva ao perfil, a engrenagem às opções.</para>
+    /// </summary>
+    private void AbrirPerfil()
+    {
+        try
+        {
+            var janela = new PerfilWindow(_config, _sessao, _doServidor) { Owner = this };
+            janela.ShowDialog();
+
+            if (janela.QuerTrocarConta)
+            {
+                QuerTrocarConta = true;
+                Close();
+            }
+        }
+        catch (Exception ex)
+        {
+            Recado($"Não consegui abrir o perfil: {ex.Message}");
+        }
+    }
 
     /// <summary>
     /// F2 abre a conta e as configurações. Usa o evento de túnel para a

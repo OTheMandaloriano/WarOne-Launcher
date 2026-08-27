@@ -368,6 +368,41 @@ const servicos = criarCache(10, async function () {
 //     detectavel, e o que e impossivel nao depende da checagem estar
 //     certa.
 
+const arquivoManutencao = path.join(raiz, "_manutencao.json");
+
+// ---------------------------------------------------------------------
+//  Manutencao
+//
+//  Um arquivo, e nao uma flag no config.js, porque entrar e sair de
+//  manutencao precisa ser instantaneo e sem reiniciar nada: reiniciar o
+//  servico derruba todo mundo que esta online, que e exatamente o oposto
+//  do que se quer ao avisar que vai haver manutencao.
+//
+//  Criar o arquivo liga; apagar desliga. O conteudo e opcional:
+//    { "mensagem": "Volta as 22h", "previsao": "2026-08-27 22:00" }
+
+function lerManutencao() {
+    try {
+        if (!fs.existsSync(arquivoManutencao)) return null;
+        const j = lerJson(arquivoManutencao);
+        return {
+            emManutencao: true,
+            mensagem: typeof j.mensagem === "string" ? j.mensagem : "",
+            previsao: typeof j.previsao === "string" ? j.previsao : "",
+        };
+    } catch (e) {
+        // Arquivo existe mas esta torto. Continua valendo como aviso de
+        // manutencao: quem o criou queria dizer alguma coisa, e um JSON
+        // malformado nao e motivo para deixar gente entrar no meio de
+        // uma atualizacao do banco.
+        return { emManutencao: true, mensagem: "", previsao: "" };
+    }
+}
+
+// Cinco segundos. E o unico estado que precisa mudar rapido: quem acabou
+// de ligar a manutencao quer que os launchers saibam agora.
+const manutencao = criarCache(5, async function () { return lerManutencao(); });
+
 const arquivoManifesto = path.join(raiz, "_manifesto.json");
 
 // O Bloco de Ordem de Bytes que o PowerShell escreve no comeco de um
@@ -531,18 +566,33 @@ async function tratar(req, res, cifrada) {
         if (rota === "/perfil") { return await tratarPerfil(req, res, cifrada); }
         if (rota === "/" || rota === "/status") {
             const s = await servicos();
+            const m = await manutencao();
             return responder(res, 200, {
                 servidor: "WarOne",
                 versao: versao,
                 locale: locale,
                 noAr: s.login && s.banco,
+                manutencao: m ? true : false,
+                manutencaoMensagem: m ? m.mensagem : "",
+                manutencaoPrevisao: m ? m.previsao : "",
                 servicos: s,
                 online: await online(),
                 contas: await contas(),
                 perfis: await perfis(),
             });
         }
-        if (rota === "/online")   { return responder(res, 200, { online: await online() }); }
+        if (rota === "/online") {
+            // A manutencao viaja junto com a contagem porque e a rota que
+            // o launcher ja consulta de tempos em tempos. Numa rota so
+            // proria, ele demoraria um ciclo inteiro a mais para
+            // descobrir que o servidor entrou em manutencao.
+            const m = await manutencao();
+            return responder(res, 200, {
+                online: await online(),
+                manutencao: m ? true : false,
+                manutencaoMensagem: m ? m.mensagem : "",
+            });
+        }
         if (rota === "/contas")   { return responder(res, 200, { contas: await contas(), perfis: await perfis() }); }
         if (rota === "/noticias") { return responder(res, 200, { noticias: await noticias() }); }
         if (rota === "/ranking")  { return responder(res, 200, { jogadores: await ranking() }); }
