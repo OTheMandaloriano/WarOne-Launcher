@@ -322,7 +322,7 @@ function portaResponde(host, p) {
 function lerNoticias() {
     try {
         if (!fs.existsSync(arquivoNoticias)) return [];
-        const j = JSON.parse(fs.readFileSync(arquivoNoticias, "utf8"));
+        const j = lerJson(arquivoNoticias);
         return Array.isArray(j) ? j : [];
     } catch (e) { return []; }
 }
@@ -345,6 +345,126 @@ const servicos = criarCache(10, async function () {
 // ---------------------------------------------------------------------
 //  Servidor
 // ---------------------------------------------------------------------
+// ---------------------------------------------------------------------
+//  Manifesto e download dos arquivos
+//
+//  O manifesto e a lista do que o cliente deveria ter: caminho, tamanho e
+//  hash de cada arquivo. Quem o gera e o GERAR-MANIFESTO.ps1, que varre a
+//  pasta do jogo e escreve _manifesto.json aqui do lado.
+//
+//  Duas decisoes de seguranca que valem explicacao:
+//
+//  1. **A raiz nunca sai daqui.** O _manifesto.json guarda o caminho local
+//     da pasta do jogo, porque a API precisa dele para achar os arquivos.
+//     Esse campo e removido antes de responder: dizer a quem baixa que o
+//     servidor guarda o jogo em D:\alguma\coisa nao ajuda ninguem a jogar
+//     e ajuda alguem a atacar.
+//
+//  2. **So sai o que esta no manifesto.** A rota de download nao monta
+//     caminho a partir do que foi pedido: ela procura o pedido num indice
+//     construido do manifesto, e devolve 404 para qualquer coisa fora
+//     dele. E por isso que nao ha aqui nenhuma checagem de "..": um indice
+//     fechado torna a travessia de diretorio impossivel em vez de
+//     detectavel, e o que e impossivel nao depende da checagem estar
+//     certa.
+
+const arquivoManifesto = path.join(raiz, "_manifesto.json");
+
+// O Bloco de Ordem de Bytes que o PowerShell escreve no comeco de um
+// arquivo UTF-8 nao e JSON, e o JSON.parse recusa o arquivo inteiro por
+// causa dele. Quem editar o _noticias.json ou o _manifesto.json no Bloco
+// de Notas vai reintroduzi-lo, entao tirar aqui e mais confiavel do que
+// confiar em todo mundo gravar do jeito certo.
+function lerJson(caminho) {
+    const texto = fs.readFileSync(caminho, "utf8");
+    return JSON.parse(texto.charCodeAt(0) === 0xFEFF ? texto.slice(1) : texto);
+}
+
+function lerManifesto() {
+    try {
+        if (!fs.existsSync(arquivoManifesto)) return null;
+        const j = lerJson(arquivoManifesto);
+        if (!j || !Array.isArray(j.arquivos) || j.arquivos.length === 0) return null;
+        return j;
+    } catch (e) { return null; }
+}
+
+// Trinta segundos. O manifesto so muda quando alguem publica atualizacao,
+// e ate 900 arquivos em JSON custam para reler a cada consulta.
+const manifesto = criarCache(30, async function () { return lerManifesto(); });
+
+function indiceDeArquivos(m) {
+    const indice = new Map();
+    if (!m || typeof m.raiz !== "string" || m.raiz.length === 0) return indice;
+    for (const item of m.arquivos) {
+        if (!item || typeof item.caminho !== "string") continue;
+        indice.set(item.caminho.replace(/\\/g, "/").toLowerCase(),
+                   path.join(m.raiz, item.caminho));
+    }
+    return indice;
+}
+
+// O endereco de download e montado com o host que o cliente usou para
+// chegar aqui. Fixar um IP no manifesto quebraria o dia em que o servidor
+// mudar de endereco, e obrigaria a regerar o manifesto por causa disso.
+function manifestoParaOCliente(m, req) {
+    const host = (req.headers.host || "").replace(/[^A-Za-z0-9\.\-:\[\]]/g, "");
+    return {
+        versao: m.versao || versao,
+        geradoEm: m.geradoEm || "",
+        baseDeDownload: host ? "http://" + host + "/arquivos" : null,
+        arquivos: m.arquivos,
+    };
+}
+
+function tipoDoArquivo(nome) {
+    const ext = path.extname(nome).toLowerCase();
+    if (ext === ".txt" || ext === ".xml" || ext === ".cfg") return "text/plain; charset=utf-8";
+    if (ext === ".json") return "application/json; charset=utf-8";
+    return "application/octet-stream";
+}
+
+async function tratarDownload(req, res, rota) {
+    const m = await manifesto();
+    if (!m) return responder(res, 404, { erro: "sem manifesto publicado" });
+
+    let pedido;
+    try {
+        pedido = decodeURIComponent(rota.slice("/arquivos/".length));
+    } catch (e) {
+        return responder(res, 400, { erro: "caminho invalido" });
+    }
+
+    const caminho = indiceDeArquivos(m).get(pedido.replace(/\\/g, "/").toLowerCase());
+    if (!caminho) return responder(res, 404, { erro: "arquivo nao publicado" });
+
+    let informacao;
+    try {
+        informacao = fs.statSync(caminho);
+        if (!informacao.isFile()) throw new Error("nao e arquivo");
+    } catch (e) {
+        // Esta no manifesto mas sumiu do disco. Do lado de quem baixa isso
+        // e indistinguivel de um arquivo que nunca existiu, e do lado de
+        // quem administra e o sinal de que o manifesto precisa ser gerado
+        // de novo.
+        console.log("[API]:No manifesto mas ausente do disco: " + pedido);
+        return responder(res, 404, { erro: "arquivo indisponivel" });
+    }
+
+    res.writeHead(200, {
+        "Content-Type": tipoDoArquivo(caminho),
+        "Content-Length": informacao.size,
+        "Cache-Control": "no-store",
+    });
+
+    const fluxo = fs.createReadStream(caminho);
+    fluxo.on("error", function (e) {
+        console.log("[API]:Falha lendo " + pedido + ": " + e.message);
+        res.destroy();
+    });
+    fluxo.pipe(res);
+}
+
 function responder(res, codigo, corpo) {
     const texto = JSON.stringify(corpo);
     res.writeHead(codigo, {
@@ -427,6 +547,16 @@ async function tratar(req, res, cifrada) {
         if (rota === "/noticias") { return responder(res, 200, { noticias: await noticias() }); }
         if (rota === "/ranking")  { return responder(res, 200, { jogadores: await ranking() }); }
         if (rota === "/clas")     { return responder(res, 200, { clas: await clas() }); }
+
+        // A lista do que o cliente deveria ter, e de onde tirar o que
+        // faltar. Publica de proposito: e a mesma informacao que qualquer
+        // jogador obtem olhando a propria pasta do jogo.
+        if (rota === "/manifesto") {
+            const m = await manifesto();
+            if (!m) return responder(res, 404, { erro: "sem manifesto publicado" });
+            return responder(res, 200, manifestoParaOCliente(m, req));
+        }
+        if (rota.startsWith("/arquivos/")) { return await tratarDownload(req, res, rota); }
         return responder(res, 404, { erro: "rota desconhecida" });
     } catch (e) {
         // Um erro aqui nunca deve derrubar a API nem vazar caminho de
@@ -472,5 +602,5 @@ try {
     console.log("[API]:Sem certificado, a rota /perfil fica indisponivel: " + e.message);
 }
 
-console.log("[API]:Rotas /status /online /contas /noticias /perfil");
+console.log("[API]:Rotas /status /online /contas /noticias /ranking /clas /manifesto /arquivos /perfil");
 console.log("[API]:Online");

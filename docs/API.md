@@ -92,6 +92,55 @@ Para publicar um aviso, edite o arquivo. Não é preciso reiniciar nada: a
 API relê a cada 15 segundos. O modelo está em
 [`servidor/exemplos/noticias.json`](../servidor/exemplos/noticias.json).
 
+### `GET /manifesto`
+
+```json
+{
+  "versao": "1.11700.452.21500",
+  "geradoEm": "2026-08-27 00:21:14",
+  "baseDeDownload": "http://127.0.0.1:8095/arquivos",
+  "arquivos": [
+    { "caminho": "Bin32Release\\Game.exe", "tamanho": 12345678, "hash": "A1B2..." }
+  ]
+}
+```
+
+A lista do que o cliente deveria ter. Lê `IgEmulator/_manifesto.json`,
+gerado pelo `GERAR-MANIFESTO.ps1`. Sem esse arquivo, responde `404` e o
+launcher não verifica nada: não há com o que comparar.
+
+**O caminho local nunca sai daqui.** O `_manifesto.json` guarda o campo
+`raiz` com a pasta do jogo no servidor, porque a API precisa dele para
+achar os arquivos. Esse campo é removido antes de responder.
+
+**O `baseDeDownload` é montado com o host de quem pediu.** Fixar um
+endereço no manifesto quebraria o dia em que o servidor mudasse de IP, e
+obrigaria a regerar 400 hashes por causa disso.
+
+### `GET /arquivos/<caminho>`
+
+Serve um arquivo do jogo para download. Devolve o conteúdo bruto com o
+`Content-Length` correto.
+
+**Só serve o que está no manifesto.** A rota não monta caminho a partir
+do que foi pedido: procura o pedido num índice construído do manifesto e
+devolve `404` para qualquer coisa fora dele.
+
+É por isso que não há aqui nenhuma checagem de `..`. Um índice fechado
+torna a travessia de diretório impossível em vez de detectável, e o que é
+impossível não depende de a checagem estar certa. Testado com
+`../../IgEmulator/XmppServerTcp/config.js`, com a mesma coisa codificada
+em `%2F`, e com `....//....//`: as três dão `404`.
+
+| Situação | Resposta |
+|---|---|
+| Sem manifesto publicado | `404` `{"erro":"sem manifesto publicado"}` |
+| Caminho fora do manifesto | `404` `{"erro":"arquivo nao publicado"}` |
+| No manifesto mas ausente do disco | `404` `{"erro":"arquivo indisponivel"}` |
+
+O último caso registra no log do servidor, porque é sinal de que o
+manifesto precisa ser gerado de novo.
+
 ### Erros
 
 | Situação | Resposta |
@@ -117,6 +166,7 @@ mesmo número.
 | `noticias` | 15 s |
 | `servicos` | 10 s |
 | `contas`, `perfis` | 30 s |
+| `manifesto` | 30 s |
 
 Chamadas simultâneas ao mesmo dado esperam a mesma busca, em vez de
 abrirem uma cada.
