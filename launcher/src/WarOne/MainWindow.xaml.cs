@@ -997,8 +997,13 @@ public partial class MainWindow : Window
         _ = (fundo, borda);
 
         LuzStatus.Fill = cor;
+        HaloStatus.Fill = cor;
+
+        // O nome do estado vive na dica, junto do endereço. O ponto já diz
+        // o que precisa ser dito de relance; a dica é para quem quer
+        // confirmar em palavras.
         TextoStatus.Text = texto;
-        TextoStatus.Foreground = estado == EstadoDoServidor.Verificando ? Recurso("TextoFraco") : cor;
+        DicaDoEndereco.Content = $"{texto}  ·  {EnderecoServidor.Text}";
 
         // A contagem só aparece quando há alguém jogando.
         //

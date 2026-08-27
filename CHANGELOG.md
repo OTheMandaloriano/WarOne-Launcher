@@ -8,6 +8,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ### Adicionado
 
+**O status foi para o rodapé, abaixo da linha de build**, e ficou só com o rótulo e o ponto. É onde ele pertence: o rodapé já reúne o que se sabe sobre esta instalação (quantos arquivos, qual versão, se está em dia), e o estado do servidor é a última peça da mesma frase. Na barra de cima ele disputava atenção com a navegação.
+
+A palavra "Online" saiu porque repetia o que o ponto verde já dizia. Verde, âmbar e vermelho são lidos sem legenda em qualquer lugar; o nome do estado continua na dica do mouse, junto do endereço. O ponto ganhou um halo apagado na mesma cor, que é o que dá leitura de luz acesa em vez de círculo pintado.
+
+**O cursor da busca deixou de piscar no meio da dica.** A causa não era o valor do recuo, era haver dois: o campo abria 34 px de espaço para a lupa desenhada por cima, e a dica levava uma margem equivalente para tentar coincidir. Nunca coincidiam, porque os dois recuos são calculados por caminhos diferentes. Quem abre espaço para a lupa passou a ser uma coluna do Grid, do lado de fora: o texto e a dica ficam na mesma coluna e começam no mesmo pixel por construção, e não por dois números ajustados à mão.
+
 **O estado do servidor perdeu a caixa.** Era uma pílula com moldura e duas informações dentro. Estado de conexão é a coisa mais simples que a barra mostra, e emoldurar o mais simples faz o resto parecer menos importante do que é. Ficou o rótulo `STATUS`, um ponto na cor do estado e a palavra.
 
 **A contagem de jogadores só aparece quando há alguém.** "ninguém jogando" gastava espaço permanente para dizer que não há nada a dizer, e anunciava o servidor vazio a cada abertura. Zero é o normal num servidor pequeno e não é notícia; doze é.

@@ -1065,6 +1065,19 @@
             <Setter Property="Height" Value="36"/>
         </Style>
 
+        <!-- O campo em si, sem recuo nenhum.
+             
+             Antes ele carregava um Padding de 34 px para abrir espaco para
+             a lupa desenhada por cima, e a dica levava uma Margin
+             equivalente para tentar coincidir. Nunca coincidiam: o recuo
+             do texto e o recuo da dica sao calculados por caminhos
+             diferentes, e a diferenca aparecia como o cursor piscando no
+             meio da palavra da dica.
+             
+             Agora quem abre espaco para a lupa e uma coluna do Grid, do
+             lado de fora. O texto e a dica ficam na mesma coluna e comecam
+             no mesmo pixel por construcao, e nao por dois numeros
+             ajustados a mao para bater. -->
         <Style x:Key="CampoDeBusca" TargetType="TextBox">
             <Setter Property="FontFamily" Value="Segoe UI"/>
             <Setter Property="FontSize" Value="12.5"/>
@@ -1073,17 +1086,30 @@
             <Setter Property="SelectionBrush" Value="{DynamicResource AcentoEscuro}"/>
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Padding" Value="34,0,10,0"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TextBox">
                         <ScrollViewer x:Name="PART_ContentHost"
-                                      Margin="{TemplateBinding Padding}"
+                                      Margin="0" Padding="0"
+                                      HorizontalAlignment="Stretch"
                                       VerticalAlignment="Center"/>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+        </Style>
+
+        <!-- A dica mora na mesma coluna do campo, entao nao leva recuo
+             proprio: alinhar com o texto e consequencia do lugar onde ela
+             esta, e nao de um numero. -->
+        <Style x:Key="DicaDaBusca" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Foreground" Value="#FF636D73"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="IsHitTestVisible" Value="False"/>
         </Style>
 
         <!-- Filtro de categoria. Marcado por Tag, e não por estado próprio,
