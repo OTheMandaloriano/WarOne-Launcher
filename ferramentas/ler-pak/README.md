@@ -73,3 +73,24 @@ O Twofish aqui é Python puro, feito para ler alguns arquivos de texto.
 Decifrar o diretório de um `.pak` grande leva alguns minutos, e os
 arquivos de mídia levariam muito mais. Para extrair um `.pak` inteiro,
 compile a ferramenta original.
+
+
+## O que sai daqui não entra no repositório
+
+Os textos e tabelas extraídos dos `.pak` são da Crytek e da Level Up, do
+mesmo jeito que as imagens do jogo. O `.gitignore` os mantém de fora, e
+quem precisar deles roda o extrator, que está versionado.
+
+Foi por isso que o `launcher/exemplos/patentes.json` é um modelo em
+branco, com as 76 entradas e nenhum nome. Para preenchê-lo com os nomes
+reais:
+
+```
+python extrair_um.py "<jogo>\Game\Localized\BrazilianPortuguese.pak" ^
+                     "<chaves>sa_BR.txt" ^
+                     "Languages/text_ranks.xml" text_ranks.xml
+python ler_patentes.py text_ranks.xml patentes.json
+```
+
+Depois é só copiar o `patentes.json` para `Recursos/`, ao lado do
+executável. Sem ele o launcher mostra "Patente 20" e funciona igual.

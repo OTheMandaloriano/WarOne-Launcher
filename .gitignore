@@ -68,3 +68,15 @@ desktop.ini
 
 # Registro de falhas, gerado em execucao
 erro.log
+
+# ---------------------------------------------------------------------
+#  Conteudo extraido do jogo
+#
+#  Os textos e tabelas que saem dos .pak sao da Crytek e da Level Up, do
+#  mesmo jeito que as imagens. Quem precisar deles roda o extrator em
+#  ferramentas/ler-pak, que esta versionado; o resultado nao entra aqui.
+# ---------------------------------------------------------------------
+ferramentas/ler-pak/*.xml
+ferramentas/ler-pak/patentes.json
+__pycache__/
+*.pyc
