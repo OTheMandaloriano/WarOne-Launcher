@@ -181,3 +181,9 @@ O código lê uma configuração chamada `allowedIps`, que existiria para restri
 **MSBuild:** condições com `$(OutputPath)` são avaliadas cedo demais para decidir se um arquivo já existe na saída.
 
 **.NET moderno:** `System.Management` (para ler linha de comando de processos via WMI) não vem por padrão, é um pacote à parte.
+
+**Captura de tela mente:** `PrintWindow` devolve o último quadro desenhado quando a janela está em segundo plano, e não o estado atual. Três capturas seguidas mostraram o carrossel parado no mesmo banner enquanto um log em arquivo registrava cinco trocas nos mesmos segundos. A automação de captura é a última coisa em que confiar ao investigar comportamento de tela: instrumentar o código e ler o log custa menos e não mente.
+
+**PowerShell 5.1 grava BOM:** `Out-File -Encoding utf8` escreve três bytes de marca no começo do arquivo, e o `JSON.parse` do Node os trata como lixo antes do JSON. O sintoma é enganoso: o script diz "gravado", o arquivo está lá e é legível a olho nu, e quem lê responde como se ele não existisse. Para gravar sem BOM: `[System.IO.File]::WriteAllText($caminho, $texto, (New-Object System.Text.UTF8Encoding($false)))`.
+
+**Python do Windows não enxerga caminho do Git Bash:** `/d/Pasta/arquivo` funciona no `ls` e falha no `open()`, porque o Python é o do Windows e espera `D:/Pasta/arquivo`. Num mesmo comando, os dois convivem e a mensagem de erro não explica isso.
