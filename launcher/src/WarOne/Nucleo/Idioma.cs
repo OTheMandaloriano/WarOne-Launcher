@@ -104,6 +104,11 @@ public static class Idioma
     private static readonly Dictionary<string, string> _pt = new()
     {
         // Abertura
+        ["abertura.lendoConfig"]   = "lendo a configuração",
+        ["abertura.jogoEncontrado"] = "arquivos do jogo encontrados",
+        ["abertura.jogoNaoEncontrado"] = "jogo não encontrado nesta pasta",
+        ["abertura.sincronizando"] = "sincronizando com o servidor",
+        ["abertura.emManutencao"]  = "servidor em manutenção",
         ["abertura.rotuloErro"]    = "Erro {0}",
         ["abertura.recursos"]      = "preparando os recursos",
         ["abertura.recursosContando"] = "preparando os recursos {0}/{1}...",
@@ -122,6 +127,8 @@ public static class Idioma
         ["login.usuario"]          = "LOGIN",
         ["login.senha"]            = "SENHA",
         ["login.lembrar"]          = "Lembrar de mim",
+        ["login.processandoTitulo"] = "PROCESSANDO LOGIN",
+        ["login.processandoDetalhe"] = "Validando suas credenciais com o servidor...",
         ["login.dicaUsuario"]      = "Digite seu login",
         ["login.dicaSenha"]        = "Digite sua senha",
         ["login.permanecer"]       = "Permanecer conectado",
@@ -250,6 +257,9 @@ public static class Idioma
         ["cliente.procurandoManifesto"] = "Procurando atualizações",
         ["cliente.verificando"]    = "Verificando os arquivos",
         ["cliente.verificandoCompleta"] = "Verificação completa",
+        ["cliente.contando"]       = "Verificando o cliente {0}/{1}",
+        ["cliente.contandoCompleta"] = "Verificação completa {0}/{1}",
+        ["cliente.baixandoContando"] = "Baixando arquivos {0}/{1}",
         ["cliente.atualizado"]     = "Cliente atualizado",
         ["cliente.conferidos"]     = "{0} arquivos conferidos. Nenhuma atualização encontrada.",
         ["cliente.faltam"]         = "{0} arquivos para atualizar",
@@ -269,6 +279,11 @@ public static class Idioma
 
     private static readonly Dictionary<string, string> _en = new()
     {
+        ["abertura.lendoConfig"]   = "reading settings",
+        ["abertura.jogoEncontrado"] = "game files found",
+        ["abertura.jogoNaoEncontrado"] = "game not found in this folder",
+        ["abertura.sincronizando"] = "syncing with the server",
+        ["abertura.emManutencao"]  = "server under maintenance",
         ["abertura.rotuloErro"]    = "Error {0}",
         ["abertura.recursos"]      = "preparing resources",
         ["abertura.recursosContando"] = "preparing resources {0}/{1}...",
@@ -286,6 +301,8 @@ public static class Idioma
         ["login.usuario"]          = "LOGIN",
         ["login.senha"]            = "PASSWORD",
         ["login.lembrar"]          = "Remember me",
+        ["login.processandoTitulo"] = "SIGNING IN",
+        ["login.processandoDetalhe"] = "Validating your credentials with the server...",
         ["login.dicaUsuario"]      = "Enter your login",
         ["login.dicaSenha"]        = "Enter your password",
         ["login.permanecer"]       = "Stay signed in",
@@ -405,6 +422,9 @@ public static class Idioma
         ["cliente.procurandoManifesto"] = "Looking for updates",
         ["cliente.verificando"]    = "Checking files",
         ["cliente.verificandoCompleta"] = "Full check",
+        ["cliente.contando"]       = "Checking client {0}/{1}",
+        ["cliente.contandoCompleta"] = "Full check {0}/{1}",
+        ["cliente.baixandoContando"] = "Downloading files {0}/{1}",
         ["cliente.atualizado"]     = "Client up to date",
         ["cliente.conferidos"]     = "{0} files checked. No updates found.",
         ["cliente.faltam"]         = "{0} files to update",

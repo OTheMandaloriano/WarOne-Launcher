@@ -66,8 +66,9 @@ public partial class LoginWindow : Window
         RotuloLogin.Text = Idioma.T("login.usuario");
         RotuloSenha.Text = Idioma.T("login.senha");
         MarcadorLembrar.Content = Idioma.T("login.permanecer");
-        TituloConfirmado.Text = Idioma.T("confirmado.titulo");
-        DetalheConfirmado.Text = Idioma.T("confirmado.detalhe");
+        // O painel de confirmação não entra aqui: quem escreve nele é o
+        // momento do login. Sobrescrever na troca de idioma apagaria
+        // "processando" e poria "confirmado" numa conta ainda em análise.
         DicaLogin.Text = Idioma.T("login.dicaUsuario");
         DicaSenha.Text = Idioma.T("login.dicaSenha");
 
@@ -264,11 +265,18 @@ public partial class LoginWindow : Window
 
         Ocupar(Idioma.T("login.verificando"));
 
+        // A sobreposição entra antes da resposta, e não depois. Conferir a
+        // senha vai ao servidor, e sem ela a tela fica idêntica ao que era
+        // um instante antes: quem clicou não tem como saber se o clique
+        // pegou, e clica de novo.
+        MostrarProcessando();
+
         var resposta = await _autenticador.ConferirAsync(login, senha);
 
         switch (resposta.Resultado)
         {
             case ResultadoDoLogin.SenhaErrada:
+                EsconderProcessando();
                 Liberar();
                 Recado(resposta.Detalhe ?? Idioma.T("recado.senhaErrada"));
                 CampoSenhaOculta.Focus();
@@ -276,12 +284,14 @@ public partial class LoginWindow : Window
                 return;
 
             case ResultadoDoLogin.ServidorFora:
+                EsconderProcessando();
                 Liberar();
                 Recado(resposta.Detalhe ?? Idioma.T("recado.semResposta"));
                 _ = AtualizarStatusAsync();
                 return;
 
             case ResultadoDoLogin.Erro:
+                EsconderProcessando();
                 Liberar();
                 Recado(string.Format(Idioma.T("recado.naoConferi"), resposta.Detalhe));
                 return;
@@ -294,12 +304,47 @@ public partial class LoginWindow : Window
             Lembrar = MarcadorLembrar.IsChecked == true
         }.Salvar();
 
-        PainelConfirmado.Visibility = Visibility.Visible;
-        await Task.Delay(TimeSpan.FromSeconds(1.3));
+        MostrarConfirmado();
+        await Task.Delay(TimeSpan.FromSeconds(1.1));
 
         Sessao = new Sessao(login, senha);
         DialogResult = true;
     }
+
+    /// <summary>
+    /// A sobreposição de "estou verificando".
+    ///
+    /// <para>É a mesma tela do "confirmado", com outro texto e o anel no
+    /// lugar do visto. Duas sobreposições separadas teriam que ser
+    /// mantidas em sincronia a cada mudança de layout, e a segunda
+    /// apareceria por cima da primeira num piscar.</para>
+    /// </summary>
+    private void MostrarProcessando()
+    {
+        TituloConfirmado.Text = Idioma.T("login.processandoTitulo");
+        DetalheConfirmado.Text = Idioma.T("login.processandoDetalhe");
+
+        AnelDoLogin.Visibility = Visibility.Visible;
+        VistoDoLogin.Visibility = Visibility.Collapsed;
+
+        PainelConfirmado.Visibility = Visibility.Visible;
+    }
+
+    private void MostrarConfirmado()
+    {
+        TituloConfirmado.Text = Idioma.T("confirmado.titulo");
+        DetalheConfirmado.Text = Idioma.T("confirmado.detalhe");
+
+        // O anel sai e o visto entra. O anel diz "espere"; mantê-lo
+        // girando depois de a conta ser aceita diria que ainda há dúvida.
+        AnelDoLogin.Visibility = Visibility.Collapsed;
+        VistoDoLogin.Visibility = Visibility.Visible;
+
+        PainelConfirmado.Visibility = Visibility.Visible;
+    }
+
+    private void EsconderProcessando() =>
+        PainelConfirmado.Visibility = Visibility.Collapsed;
 
     private void Ocupar(string texto)
     {

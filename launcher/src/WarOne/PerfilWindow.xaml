@@ -1,7 +1,7 @@
 <Window x:Class="WarOne.PerfilWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Perfil" Width="420" Height="620"
+        Title="Perfil" Width="420" Height="718"
         WindowStyle="None" ResizeMode="NoResize"
         AllowsTransparency="True" Background="Transparent"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
@@ -76,6 +76,7 @@
 
             <!-- ========== corpo ========== -->
             <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                          Style="{StaticResource Rolagem}"
                           Padding="20,18,20,18">
                 <StackPanel>
 

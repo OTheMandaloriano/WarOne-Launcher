@@ -202,7 +202,8 @@
                      escolher. Fechado, o botão só precisa dizer qual está
                      em uso, e a bandeira faz isso sem ocupar espaço. -->
                 <Button x:Name="BotaoIdioma" Style="{StaticResource BotaoIdioma}"
-                        Click="Idioma_Click" ToolTip="Idioma">
+                        Click="Idioma_Click" ToolTip="Idioma"
+                        AutomationProperties.Name="Idioma">
                     <Image x:Name="Bandeira" Width="22" Height="16"
                            Stretch="Uniform" VerticalAlignment="Center"/>
                 </Button>
@@ -277,8 +278,21 @@
             <Grid x:Name="PainelConfirmado" Grid.ColumnSpan="2"
                   Background="#F00D1012" Visibility="Collapsed" Panel.ZIndex="10">
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                    <ContentControl Style="{StaticResource AnelCarregando}"
+                    <ContentControl x:Name="AnelDoLogin"
+                                    Style="{StaticResource AnelCarregando}"
                                     Width="52" Height="52" HorizontalAlignment="Center"/>
+
+                    <!-- Visto verde, no lugar do anel, quando a conta é
+                         aceita. O anel diz "espere"; deixá-lo girando
+                         depois de confirmado diria que ainda há dúvida. -->
+                    <Path x:Name="VistoDoLogin" Visibility="Collapsed"
+                          Data="M 2,8 L 7,13 L 16,3"
+                          Stroke="{DynamicResource Acento}" StrokeThickness="2.6"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                          StrokeLineJoin="Round"
+                          Stretch="Uniform" Width="40" Height="40"
+                          HorizontalAlignment="Center"/>
+
                     <TextBlock x:Name="TituloConfirmado" Text="LOGIN CONFIRMADO"
                                FontFamily="Segoe UI" FontSize="15" FontWeight="Bold"
                                Foreground="{DynamicResource Texto}"
@@ -286,7 +300,13 @@
                     <TextBlock x:Name="DetalheConfirmado" Text="Conta validada. Preparando o launcher..."
                                FontFamily="Segoe UI" FontSize="12"
                                Foreground="{DynamicResource TextoFraco}"
-                               HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                               HorizontalAlignment="Center" Margin="0,8,0,0"
+                               TextAlignment="Center" TextWrapping="Wrap"
+                               MaxWidth="330"/>
+
+                    <ProgressBar x:Name="BarraDoLogin" Style="{StaticResource Barra}"
+                                 Width="220" Margin="0,18,0,0"
+                                 IsIndeterminate="True"/>
                 </StackPanel>
             </Grid>
 

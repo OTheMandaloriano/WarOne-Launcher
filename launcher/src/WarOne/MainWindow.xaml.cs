@@ -776,6 +776,14 @@ public partial class MainWindow : Window
         {
             BarraDoCliente.Value = a.Fracao * 100;
             PercentualDoCliente.Text = $"{(int)Math.Round(a.Fracao * 100)}%";
+
+            // A contagem vai no título e o nome do arquivo embaixo. Só o
+            // nome não diz quanto falta, e só a contagem não diz que o
+            // launcher está mexendo em arquivo nenhum: quem espera quer as
+            // duas respostas.
+            EstadoDoCliente.Text = string.Format(
+                Idioma.T(completa ? "cliente.contandoCompleta" : "cliente.contando"),
+                a.Feitos, a.Total);
             TextoVersao.Text = a.Arquivo;
         });
 
@@ -838,6 +846,8 @@ public partial class MainWindow : Window
         {
             BarraDoCliente.Value = a.Fracao * 100;
             PercentualDoCliente.Text = $"{(int)Math.Round(a.Fracao * 100)}%";
+            EstadoDoCliente.Text = string.Format(
+                Idioma.T("cliente.baixandoContando"), a.Feitos, a.Total);
             TextoVersao.Text = a.Arquivo;
         });
 

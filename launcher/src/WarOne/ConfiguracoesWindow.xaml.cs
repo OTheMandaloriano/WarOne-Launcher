@@ -22,9 +22,6 @@ public partial class ConfiguracoesWindow : Window
         InitializeComponent();
         _config = config;
 
-        ValorLogin.Text = string.IsNullOrWhiteSpace(loginAtual) ? "—" : loginAtual;
-        ValorServidor.Text = $"{config.Endereco}:{config.Porta}";
-        ValorVersao.Text = config.VersaoDoJogo;
 
         AplicarTextos();
         MarcarIdioma();
@@ -32,12 +29,7 @@ public partial class ConfiguracoesWindow : Window
 
     private void AplicarTextos()
     {
-        Titulo.Text = Idioma.T("config.titulo");
-        RotuloPerfil.Text = Idioma.T("config.perfil");
-        RotuloLogin.Text = Idioma.T("config.login");
-        RotuloServidor.Text = Idioma.T("config.servidor");
-        RotuloVersao.Text = Idioma.T("config.versao");
-        AvisoPerfil.Text = Idioma.T("config.perfilDepois");
+        Titulo.Text = Idioma.T("configuracoes.titulo");
         RotuloOpcoes.Text = Idioma.T("config.opcoes");
         RotuloIdioma.Text = Idioma.T("config.idioma");
         TituloLimparLogin.Text = Idioma.T("config.limparLogin");
@@ -87,7 +79,6 @@ public partial class ConfiguracoesWindow : Window
     {
         Credenciais.Esquecer();
         LimpouLogin = true;
-        ValorLogin.Text = "—";
         Recado(Idioma.T("config.loginLimpo"));
     }
 

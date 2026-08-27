@@ -8,6 +8,16 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ### Adicionado
 
+**A abertura ganhou etapas nomeadas.** Eram três; agora são seis, e cada uma diz o que está acontecendo naquele instante em vez de um rótulo genérico que fica na tela o tempo todo. Quem espera quer saber se o launcher travou, e a única resposta convincente é o texto mudar.
+
+Manutenção não trava a abertura: o servidor respondeu e disse que está fechado, então a pessoa passa e a tela de login mostra o estado. Travar ali esconderia o recado de quem publicou a manutenção.
+
+**A tela de login diz que está trabalhando.** A sobreposição entra antes da resposta do servidor, e não depois: conferir a senha vai à rede, e sem ela a tela fica idêntica ao que era um instante antes, então quem clicou não sabe se o clique pegou e clica de novo. É a mesma sobreposição do "confirmado", com outro texto e o anel no lugar do visto; duas telas separadas divergiriam na primeira mudança de layout.
+
+**A verificação de arquivos conta em voz alta**: "Verificando o cliente 340/409" no título e o nome do arquivo embaixo. Só o nome não diz quanto falta, e só a contagem não diz que o launcher está mexendo em arquivo nenhum.
+
+**Nomes acessíveis** nos botões que só têm ícone (perfil, engrenagem, idioma). O WPF só deriva nome de conteúdo textual simples, então um botão com imagem dentro chega mudo a um leitor de tela.
+
 **A abertura virou uma tela de verdade.** Formato retrato de 440 por 620, no lugar da caixinha deitada de 420 por 300. A janela é uma moldura para uma arte só, do jeito que um pôster é; deitada, a mesma arte precisaria ser recortada no meio ou aparecer pequena entre duas faixas vazias.
 
 A barra agora conta trabalho real. As imagens que a interface usa em toda sessão (moedas, bandeiras, avatares, e a arte configurada) passaram a ser lidas do disco durante a abertura, contadas uma a uma: "preparando os recursos 15/58". Cada arquivo lido ali fica no cache do `Tema`, então as telas seguintes aparecem sem esperar por disco. Se fosse só para a barra ter o que mostrar, seria mais honesto não ter barra.

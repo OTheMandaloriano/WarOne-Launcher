@@ -40,9 +40,10 @@ public partial class SplashWindow : Window
     /// é justamente a impressão que uma barra de progresso existe para
     /// evitar.</para>
     /// </summary>
-    private const double PesoRecursos = 0.45;
+    private const double PesoRecursos = 0.35;
     private const double PesoArquivos = 0.15;
-    private const double PesoConexao  = 0.40;
+    private const double PesoConexao  = 0.30;
+    private const double PesoServidor = 0.20;
 
     public SplashWindow(Configuracao config)
     {
@@ -113,16 +114,28 @@ public partial class SplashWindow : Window
     {
         MostrarCarregando();
 
-        // ---- 1. os recursos da interface ----
+        // Cada etapa diz o que está acontecendo naquele instante, e não um
+        // rótulo genérico que fica na tela o tempo todo. Quem espera quer
+        // saber se o launcher travou, e a única resposta convincente é o
+        // texto mudar.
+
+        // ---- 1. a configuração ----
+        await Etapa(Idioma.T("abertura.lendoConfig"), 0.04);
+
+        // ---- 2. os recursos da interface ----
         await PrepararRecursosAsync();
 
-        // ---- 2. os arquivos do jogo ----
-        await Etapa(Idioma.T("abertura.verificando"), PesoRecursos);
+        // ---- 3. os arquivos do jogo ----
+        var acumulado = PesoRecursos;
+        await Etapa(Idioma.T("abertura.verificando"), acumulado + PesoArquivos * 0.4);
         var achouOJogo = _config.DescobrirPastaDoJogo() is not null;
-        await Etapa(Idioma.T("abertura.verificando"), PesoRecursos + PesoArquivos);
+        acumulado += PesoArquivos;
+        await Etapa(achouOJogo
+            ? Idioma.T("abertura.jogoEncontrado")
+            : Idioma.T("abertura.jogoNaoEncontrado"), acumulado);
 
-        // ---- 3. o servidor ----
-        await Etapa(Idioma.T("abertura.conectando"), PesoRecursos + PesoArquivos + PesoConexao * 0.3);
+        // ---- 4. o servidor ----
+        await Etapa(Idioma.T("abertura.conectando"), acumulado + PesoConexao * 0.4);
 
         SituacaoDoServidor situacao;
         try
@@ -141,6 +154,28 @@ public partial class SplashWindow : Window
             // desligado no momento, ou o endereço pode estar errado.
             MostrarErro(Idioma.T("abertura.erroTitulo"), "WO-1001",
                         $"{_config.Endereco}:{_config.Porta}");
+            return;
+        }
+
+        acumulado += PesoConexao;
+
+        // ---- 5. sincronizar com o servidor ----
+        // A porta responder não quer dizer que o serviço esteja saudável.
+        // Esta etapa lê o estado publicado pela API: manutenção, versão,
+        // quantos estão jogando. Sem API ela passa rápido e não impede
+        // nada, porque a API é opcional por desenho.
+        await Etapa(Idioma.T("abertura.sincronizando"), acumulado + PesoServidor * 0.5);
+        await Task.Delay(220);
+
+        if (situacao.Estado == EstadoDoServidor.Manutencao)
+        {
+            // Manutenção não é erro: o servidor respondeu e disse que está
+            // fechado. A pessoa passa daqui e a tela de login mostra o
+            // estado; travar aqui esconderia o recado de quem o publicou.
+            await Etapa(Idioma.T("abertura.emManutencao"), 1.0);
+            await Task.Delay(700);
+            _falhasSeguidas = 0;
+            _espera?.TrySetResult(new ResultadoDaAbertura(situacao, false));
             return;
         }
 

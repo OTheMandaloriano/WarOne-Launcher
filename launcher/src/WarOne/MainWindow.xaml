@@ -115,7 +115,8 @@
                              para conferir quanto tinha, a pessoa passava
                              por idioma e limpeza de cache. -->
                         <Button x:Name="BotaoPerfil" Style="{StaticResource BotaoPerfil}"
-                                Click="Perfil_Click" Margin="0,0,4,0">
+                                Click="Perfil_Click" Margin="0,0,4,0"
+                                AutomationProperties.Name="Perfil">
                             <StackPanel Orientation="Horizontal">
                                 <!-- Avatar. Sem imagem na pasta Recursos, some
                                      e o resto continua no lugar. -->
@@ -171,7 +172,9 @@
 
                         <Button x:Name="BotaoEngrenagem" Style="{StaticResource BotaoEngrenagem}"
                                 Click="Engrenagem_Click" Margin="4,0,10,0"
-                                VerticalAlignment="Center">
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="Configurações"
+                                ToolTip="Configurações">
                             <Path Stretch="Uniform" Width="17" Height="17"
                                   Fill="{Binding Foreground,
                                          RelativeSource={RelativeSource AncestorType=Button}}"
