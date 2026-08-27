@@ -86,8 +86,8 @@ branco, com as 76 entradas e nenhum nome. Para preenchê-lo com os nomes
 reais:
 
 ```
-python extrair_um.py "<jogo>\Game\Localized\BrazilianPortuguese.pak" ^
-                     "<chaves>sa_BR.txt" ^
+python extrair_um.py "<jogo>/Game/Localized/BrazilianPortuguese.pak" ^
+                     "<chaves>/rsa_BR.txt" ^
                      "Languages/text_ranks.xml" text_ranks.xml
 python ler_patentes.py text_ranks.xml patentes.json
 ```
