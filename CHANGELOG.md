@@ -8,6 +8,16 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ### Adicionado
 
+**A abertura virou uma tela de verdade.** Formato retrato de 440 por 620, no lugar da caixinha deitada de 420 por 300. A janela é uma moldura para uma arte só, do jeito que um pôster é; deitada, a mesma arte precisaria ser recortada no meio ou aparecer pequena entre duas faixas vazias.
+
+A barra agora conta trabalho real. As imagens que a interface usa em toda sessão (moedas, bandeiras, avatares, e a arte configurada) passaram a ser lidas do disco durante a abertura, contadas uma a uma: "preparando os recursos 15/58". Cada arquivo lido ali fica no cache do `Tema`, então as telas seguintes aparecem sem esperar por disco. Se fosse só para a barra ter o que mostrar, seria mais honesto não ter barra.
+
+As três etapas não valem um terço cada. Preparar recursos é disco, verificar o jogo é quase instantâneo, e conectar é rede, que é a que pode demorar de verdade. Dividir em partes iguais faria a barra correr até 66% em meio segundo e depois parecer travada, que é justamente a impressão que uma barra existe para evitar.
+
+A tela de erro ganhou o mesmo formato: mensagem, código, TENTAR NOVAMENTE e a saída para continuar sem servidor. O anel some quando o erro aparece, porque ele diz "espere" e não há mais o que esperar: a próxima coisa depende de alguém clicar.
+
+**Cache de imagens.** O `Tema.CarregarImagem` relia o arquivo a cada chamada, então cada tela criava a sua cópia. Sem esse cache, preparar as imagens na abertura não adiantaria nada.
+
 **Manifesto, verificação e atualização automática dos arquivos.** O botão REPARAR deixou de ser um aviso do que falta e passou a fazer o trabalho.
 
 O `GERAR-MANIFESTO.ps1` varre a pasta do jogo e escreve caminho, tamanho e SHA-256 de cada arquivo. Na instalação daqui deu 409 arquivos e 5,41 GB, com os hashes calculados em 24 segundos. A API publica essa lista em `/manifesto` e serve os arquivos em `/arquivos/<caminho>`.
@@ -25,6 +35,8 @@ Os avisos e os banners são a mesma lista. Manter duas significaria publicar a n
 **Links do servidor** (site, Discord, suporte) na configuração, cada um virando um ícone na tela inicial. O que estiver vazio não vira ícone: um botão que abre página em branco é pior que botão nenhum.
 
 ### Alterado
+
+**"no ar" virou "online".** E "fora do ar" virou "offline". As duas palavras já são o que qualquer jogador lê em qualquer launcher; traduzir não esclarece nada e ainda soa como rádio.
 
 **A tela de login mudou de formato.** Era uma caixa de 400 px com a arte espremida atrás do formulário e escurecida quase até sumir. Agora tem 780 por 480, a imagem ocupa a janela inteira e o formulário fica numa coluna à direita, sobre um degradê que escurece só o lado dele. O contraste passou a vir do degradê, e não de apagar a imagem, então a arte aparece de verdade.
 

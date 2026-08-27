@@ -85,7 +85,41 @@ public static class Tema
     /// Carrega uma imagem do disco sem manter o arquivo preso, para a
     /// pessoa poder trocar a imagem com o launcher aberto.
     /// </summary>
+    /// <summary>
+    /// Guarda o que já foi lido do disco.
+    ///
+    /// <para>Sem ele, a abertura preparar as imagens não adiantaria nada:
+    /// cada tela criaria a sua cópia e leria o arquivo de novo. Com ele, a
+    /// leitura acontece uma vez e as telas seguintes pegam o que já está
+    /// em memória.</para>
+    ///
+    /// <para>Cabe um <c>lock</c> porque a abertura carrega em segundo
+    /// plano enquanto a tela desenha, e as duas coisas chegam aqui ao
+    /// mesmo tempo.</para>
+    /// </summary>
+    private static readonly Dictionary<string, BitmapImage?> _lidas = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly object _tranca = new();
+
     public static BitmapImage? CarregarImagem(string caminho)
+    {
+        lock (_tranca)
+        {
+            if (_lidas.TryGetValue(caminho, out var guardada)) return guardada;
+        }
+
+        var imagem = LerDoDisco(caminho);
+
+        lock (_tranca)
+        {
+            // O null também entra: um arquivo que não existe continua não
+            // existindo, e tentar de novo a cada tela custa um acesso a
+            // disco para chegar à mesma resposta.
+            _lidas[caminho] = imagem;
+        }
+        return imagem;
+    }
+
+    private static BitmapImage? LerDoDisco(string caminho)
     {
         try
         {
@@ -97,6 +131,11 @@ public static class Tema
             imagem.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
             imagem.UriSource = new Uri(caminho, UriKind.Absolute);
             imagem.EndInit();
+
+            // Congelar é o que permite carregar fora da thread da tela.
+            // Sem isso, uma imagem criada em segundo plano não pode ser
+            // usada pela janela, e a preparação da abertura não teria como
+            // acontecer sem travar o desenho.
             imagem.Freeze();
             return imagem;
         }

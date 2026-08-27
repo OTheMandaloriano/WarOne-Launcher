@@ -47,9 +47,13 @@ public static class Idioma
     private static readonly Dictionary<string, string> _pt = new()
     {
         // Abertura
+        ["abertura.rotuloErro"]    = "Erro {0}",
+        ["abertura.recursos"]      = "preparando os recursos",
+        ["abertura.recursosContando"] = "preparando os recursos {0}/{1}...",
+        ["abertura.rotuloProgresso"]  = "LAUNCHER {0}%",
         ["abertura.verificando"]   = "verificando os arquivos",
         ["abertura.conectando"]    = "conectando ao servidor",
-        ["abertura.pronto"]        = "servidor no ar",
+        ["abertura.pronto"]        = "servidor online",
         ["abertura.semResposta"]   = "servidor não respondeu",
         ["abertura.erroTitulo"]    = "Conexão indisponível",
         ["abertura.tentarDeNovo"]  = "TENTAR NOVAMENTE",
@@ -78,8 +82,8 @@ public static class Idioma
         ["login.ocultarSenha"]     = "Ocultar a senha",
 
         // Estado do servidor
-        ["servidor.noAr"]          = "no ar",
-        ["servidor.fora"]          = "fora do ar",
+        ["servidor.noAr"]          = "online",
+        ["servidor.fora"]          = "offline",
         ["servidor.verificando"]   = "verificando",
         ["servidor.ninguem"]       = "ninguém jogando",
         ["servidor.umJogando"]     = "1 jogando",
@@ -175,6 +179,10 @@ public static class Idioma
 
     private static readonly Dictionary<string, string> _en = new()
     {
+        ["abertura.rotuloErro"]    = "Error {0}",
+        ["abertura.recursos"]      = "preparing resources",
+        ["abertura.recursosContando"] = "preparing resources {0}/{1}...",
+        ["abertura.rotuloProgresso"]  = "LAUNCHER {0}%",
         ["abertura.verificando"]   = "checking files",
         ["abertura.conectando"]    = "connecting to server",
         ["abertura.pronto"]        = "server is up",

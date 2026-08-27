@@ -36,7 +36,16 @@ public sealed class Perfil
 /// </summary>
 public static class ImagensDoPerfil
 {
-    private static string Pasta(string qual) =>
+    /// <summary>
+    /// Onde mora cada família de imagem: <c>Recursos/avatares</c>,
+    /// <c>Recursos/patentes</c>, e assim por diante.
+    ///
+    /// <para>É público porque a abertura também precisa da convenção, para
+    /// ler essas imagens antes das telas pedirem. Duas cópias do mesmo
+    /// <c>Path.Combine</c> em arquivos diferentes é o tipo de coisa que
+    /// diverge no dia em que a pasta mudar de nome.</para>
+    /// </summary>
+    public static string Pasta(string qual) =>
         Path.Combine(AppContext.BaseDirectory, "Recursos", qual);
 
     /// <summary>
