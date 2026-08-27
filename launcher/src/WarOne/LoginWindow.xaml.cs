@@ -142,17 +142,28 @@ public partial class LoginWindow : Window
     /// campo de senha visível tem o mesmo problema pelo outro lado (é ele
     /// que vale quando o olho está aberto), os dois passam por aqui.</para>
     /// </summary>
+    /// <summary>
+    /// A dica some ao clicar no campo, e não só ao digitar a primeira
+    /// letra. Com ela na tela, o cursor pisca por cima do texto e parece
+    /// um traço solto no meio da palavra.
+    /// </summary>
+    private void Campo_Focou(object sender, RoutedEventArgs e) => AtualizarDicasDosCampos();
+
+    private void Campo_Desfocou(object sender, RoutedEventArgs e) => AtualizarDicasDosCampos();
+
     private void AtualizarDicasDosCampos()
     {
-        DicaLogin.Visibility = CampoLogin.Text.Length == 0
+        DicaLogin.Visibility = CampoLogin.Text.Length == 0 && !CampoLogin.IsKeyboardFocused
             ? Visibility.Visible
             : Visibility.Collapsed;
 
-        var senha = CampoSenhaVisivel.Visibility == Visibility.Visible
-            ? CampoSenhaVisivel.Text
-            : CampoSenhaOculta.Password;
+        var visivel = CampoSenhaVisivel.Visibility == Visibility.Visible;
+        var senha = visivel ? CampoSenhaVisivel.Text : CampoSenhaOculta.Password;
+        var focado = visivel
+            ? CampoSenhaVisivel.IsKeyboardFocused
+            : CampoSenhaOculta.IsKeyboardFocused;
 
-        DicaSenha.Visibility = senha.Length == 0
+        DicaSenha.Visibility = senha.Length == 0 && !focado
             ? Visibility.Visible
             : Visibility.Collapsed;
     }

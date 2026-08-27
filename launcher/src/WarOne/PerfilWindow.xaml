@@ -31,10 +31,12 @@
                     Padding="20,16" MouseLeftButtonDown="Arrastar">
                 <Grid>
                     <StackPanel Orientation="Horizontal">
-                        <Border Width="46" Height="46" CornerRadius="6"
+                        <Border Width="52" Height="52" CornerRadius="26"
                                 Background="{DynamicResource SuperficieAlta}"
-                                BorderBrush="{DynamicResource Linha}" BorderThickness="1"
-                                ClipToBounds="True">
+                                BorderBrush="{DynamicResource Linha}" BorderThickness="1">
+                            <Border.Clip>
+                                <EllipseGeometry Center="26,26" RadiusX="26" RadiusY="26"/>
+                            </Border.Clip>
                             <Image x:Name="Avatar" Stretch="UniformToFill"/>
                         </Border>
 
@@ -94,8 +96,48 @@
                                            Foreground="{DynamicResource Acento}"
                                            HorizontalAlignment="Right"/>
                             </Grid>
+                            <!-- De onde para onde. O percentual sozinho
+                                 nao diz nada: 80% do caminho entre duas
+                                 patentes que a pessoa nao ve nomeadas e um
+                                 numero sem referencia. -->
+                            <Grid Margin="0,11,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                    <Image x:Name="InsigniaAtual" Height="16" MaxWidth="22"
+                                           Stretch="Uniform" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="NomePatenteAtual" Text="&#8212;"
+                                               FontFamily="Segoe UI" FontSize="11"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource Texto}"
+                                               VerticalAlignment="Center" Margin="7,0,0,0"
+                                               TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+
+                                <TextBlock Grid.Column="1" Text="&#8594;"
+                                           FontFamily="Segoe UI" FontSize="12"
+                                           Foreground="{DynamicResource TextoFraco}"
+                                           VerticalAlignment="Center" Margin="10,0"/>
+
+                                <StackPanel Grid.Column="2" Orientation="Horizontal"
+                                            HorizontalAlignment="Right">
+                                    <TextBlock x:Name="NomeProximaPatente" Text="&#8212;"
+                                               FontFamily="Segoe UI" FontSize="11"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource Acento}"
+                                               VerticalAlignment="Center" Margin="0,0,7,0"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <Image x:Name="InsigniaProxima" Height="16" MaxWidth="22"
+                                           Stretch="Uniform" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+
                             <ProgressBar x:Name="BarraPatente" Style="{StaticResource Barra}"
-                                         Margin="0,9,0,0" Minimum="0" Maximum="100"/>
+                                         Margin="0,10,0,0" Minimum="0" Maximum="100"/>
                             <TextBlock x:Name="FaltamXp" Text=""
                                        FontFamily="Segoe UI" FontSize="10.5"
                                        Foreground="{DynamicResource TextoFraco}"

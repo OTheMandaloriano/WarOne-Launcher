@@ -8,6 +8,20 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ### Adicionado
 
+**O estado do servidor perdeu a caixa.** Era uma pílula com moldura e duas informações dentro. Estado de conexão é a coisa mais simples que a barra mostra, e emoldurar o mais simples faz o resto parecer menos importante do que é. Ficou o rótulo `STATUS`, um ponto na cor do estado e a palavra.
+
+**A contagem de jogadores só aparece quando há alguém.** "ninguém jogando" gastava espaço permanente para dizer que não há nada a dizer, e anunciava o servidor vazio a cada abertura. Zero é o normal num servidor pequeno e não é notícia; doze é.
+
+**O avatar ficou redondo.** Retrato de pessoa em moldura quadrada lê como ícone de aplicativo. O recorte é uma elipse, e não só um canto arredondado: sem ele a imagem continuaria quadrada por dentro.
+
+**A dica dos campos some ao clicar**, e não só ao digitar a primeira letra. Com ela na tela, o cursor piscava por cima do texto e parecia um traço solto no meio da palavra. Vale para o login, a senha e as três buscas.
+
+**As configurações foram refeitas.** Os dois botões PT e EN viraram o mesmo seletor do login, com bandeira e nome escrito no próprio idioma: dois botões funcionam com dois idiomas e não escalam, e sigla não é nome. Cada linha ganhou ícone, porque numa lista de sete linhas de texto igual achar "capturas de tela" exige ler as sete.
+
+**Tela cheia sem borda virou opção**, com interruptor. Grava na hora e não ao fechar: uma configuração que só vale depois de um botão "salvar" faz a pessoa mexer no controle, fechar no X e descobrir depois que nada mudou.
+
+**O perfil mostra de onde para onde.** A barra de progresso agora tem a patente atual, a seguinte e as duas insígnias. O percentual sozinho não diz nada: 80% do caminho entre duas patentes que a pessoa não vê nomeadas é um número sem referência.
+
 **A abertura ganhou etapas nomeadas.** Eram três; agora são seis, e cada uma diz o que está acontecendo naquele instante em vez de um rótulo genérico que fica na tela o tempo todo. Quem espera quer saber se o launcher travou, e a única resposta convincente é o texto mudar.
 
 Manutenção não trava a abertura: o servidor respondeu e disse que está fechado, então a pessoa passa e a tela de login mostra o estado. Travar ali esconderia o recado de quem publicou a manutenção.

@@ -128,6 +128,7 @@ public partial class MainWindow : Window
         // estiver no ar, e sobrescrever na troca de idioma apagaria a
         // notícia por cima do texto de exemplo.
         EstadoDoCliente.Text = Idioma.T("principal.clientePronto");
+        RotuloStatus.Text = Idioma.T("servidor.rotulo");
 
         TituloRankJogadores.Text = Idioma.T("ranking.jogadores");
         TituloRankClas.Text = Idioma.T("ranking.clas");
@@ -555,11 +556,39 @@ public partial class MainWindow : Window
         AplicarFiltroDeNoticias();
     }
 
+    /// <summary>
+    /// A dica some ao clicar no campo, e não só ao digitar a primeira
+    /// letra.
+    ///
+    /// <para>Com ela na tela, o cursor piscava por cima do texto da dica e
+    /// parecia um traço solto no meio da palavra. Some ao focar, volta ao
+    /// sair se ninguém escreveu nada: é o que todo campo de busca faz, e é
+    /// assim porque quem clicou já sabe o que o campo pede.</para>
+    /// </summary>
+    private void Busca_Focou(object sender, RoutedEventArgs e) =>
+        DicaDaBusca(sender)?.SetValue(UIElement.VisibilityProperty, Visibility.Collapsed);
+
+    private void Busca_Desfocou(object sender, RoutedEventArgs e)
+    {
+        if (sender is not TextBox campo) return;
+        DicaDaBusca(sender)?.SetValue(UIElement.VisibilityProperty,
+            campo.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed);
+    }
+
+    private TextBlock? DicaDaBusca(object sender) => sender switch
+    {
+        _ when ReferenceEquals(sender, BuscaNoticias)  => DicaBuscaNoticias,
+        _ when ReferenceEquals(sender, BuscaJogadores) => DicaBuscaJogadores,
+        _ when ReferenceEquals(sender, BuscaClas)      => DicaBuscaClas,
+        _ => null,
+    };
+
     private void BuscaNoticias_Mudou(object sender, TextChangedEventArgs e)
     {
-        DicaBuscaNoticias.Visibility = BuscaNoticias.Text.Length == 0
-            ? Visibility.Visible
-            : Visibility.Collapsed;
+        if (!BuscaNoticias.IsKeyboardFocused)
+            DicaBuscaNoticias.Visibility = BuscaNoticias.Text.Length == 0
+                ? Visibility.Visible
+                : Visibility.Collapsed;
         AplicarFiltroDeNoticias();
     }
 
@@ -631,15 +660,17 @@ public partial class MainWindow : Window
         // na página três mostraria uma lista vazia com "3 / 1" embaixo.
         if (ReferenceEquals(sender, BuscaJogadores))
         {
-            DicaBuscaJogadores.Visibility = BuscaJogadores.Text.Length == 0
-                ? Visibility.Visible : Visibility.Collapsed;
+            if (!BuscaJogadores.IsKeyboardFocused)
+                DicaBuscaJogadores.Visibility = BuscaJogadores.Text.Length == 0
+                    ? Visibility.Visible : Visibility.Collapsed;
             _paginaJogadores = 0;
             MostrarJogadores();
         }
         else
         {
-            DicaBuscaClas.Visibility = BuscaClas.Text.Length == 0
-                ? Visibility.Visible : Visibility.Collapsed;
+            if (!BuscaClas.IsKeyboardFocused)
+                DicaBuscaClas.Visibility = BuscaClas.Text.Length == 0
+                    ? Visibility.Visible : Visibility.Collapsed;
             _paginaClas = 0;
             MostrarClas();
         }
@@ -960,30 +991,35 @@ public partial class MainWindow : Window
                  Recurso("PilulaNeutraFundo"), Recurso("PilulaNeutraBorda"))
         };
 
-        PilulaStatus.Background = fundo;
-        PilulaStatus.BorderBrush = borda;
+        // Sem caixa nem borda para pintar: o estado agora é o ponto e a
+        // palavra. Os tons de pílula continuam definidos no tema porque a
+        // janela de login ainda os usa.
+        _ = (fundo, borda);
 
         LuzStatus.Fill = cor;
         TextoStatus.Text = texto;
         TextoStatus.Foreground = estado == EstadoDoServidor.Verificando ? Recurso("TextoFraco") : cor;
 
-        // Em manutenção, quantos estão jogando não interessa e atrapalha:
-        // "Manutenção · 0 jogando" faz parecer que o número é a causa.
-        var mostrarContagem = jogadores is not null &&
-                              estado == EstadoDoServidor.NoAr;
+        // A contagem só aparece quando há alguém jogando.
+        //
+        // Zero é o normal num servidor pequeno, e não é notícia: mostrar
+        // "ninguém jogando" gastava espaço permanente para dizer que não
+        // há nada a dizer, e ainda anunciava o servidor vazio a cada vez
+        // que alguém abria o launcher. Doze jogadores é notícia, e é
+        // quando o número aparece.
+        //
+        // Em manutenção some também: "Manutenção · 3 jogando" faz parecer
+        // que o número é a causa do fechamento.
+        var mostrarContagem = jogadores is > 0 && estado == EstadoDoServidor.NoAr;
 
-        ContagemJogadores.Text = mostrarContagem
-            ? jogadores switch
-              {
-                  0 => Idioma.T("servidor.ninguem"),
-                  1 => Idioma.T("servidor.umJogando"),
-                  _ => string.Format(Idioma.T("servidor.jogando"), jogadores)
-              }
-            : "";
-
-        SeparadorStatus.Visibility = mostrarContagem
+        PainelJogadores.Visibility = mostrarContagem
             ? Visibility.Visible
             : Visibility.Collapsed;
+
+        if (mostrarContagem)
+            ContagemJogadores.Text = jogadores == 1
+                ? Idioma.T("servidor.umJogando")
+                : string.Format(Idioma.T("servidor.jogando"), jogadores);
 
         if (_ocupado) return;
 

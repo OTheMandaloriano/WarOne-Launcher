@@ -99,10 +99,14 @@ public partial class PerfilWindow : Window
                 CaixaProgresso.Visibility = Visibility.Visible;
                 BarraPatente.Value = Math.Clamp(patente.Progresso, 0, 100);
                 PercentualPatente.Text = $"{patente.Progresso}%";
-                FaltamXp.Text = string.Format(
-                    Idioma.T("perfil.faltamPara"),
-                    patente.Faltam,
-                    NomesDePatente.Descrever(patente.Proxima));
+
+                NomePatenteAtual.Text = NomesDePatente.Descrever(patente.Numero);
+                InsigniaAtual.Source = ImagensDoPerfil.Insignia(patente.Numero);
+
+                NomeProximaPatente.Text = NomesDePatente.Descrever(patente.Proxima);
+                InsigniaProxima.Source = ImagensDoPerfil.Insignia(patente.Proxima);
+
+                FaltamXp.Text = string.Format(Idioma.T("perfil.faltam"), patente.Faltam);
             }
         }
 

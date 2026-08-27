@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -23,6 +24,7 @@ public partial class ConfiguracoesWindow : Window
         _config = config;
 
 
+        MarcaTelaCheia.IsChecked = config.AbrirEmTelaCheia;
         AplicarTextos();
         MarcarIdioma();
     }
@@ -30,8 +32,14 @@ public partial class ConfiguracoesWindow : Window
     private void AplicarTextos()
     {
         Titulo.Text = Idioma.T("configuracoes.titulo");
-        RotuloOpcoes.Text = Idioma.T("config.opcoes");
-        RotuloIdioma.Text = Idioma.T("config.idioma");
+        RotuloLauncher.Text = Idioma.T("config.opcoes");
+        RotuloJogo.Text = Idioma.T("config.jogo");
+        RotuloConta.Text = Idioma.T("config.conta");
+        TituloIdioma.Text = Idioma.T("config.idioma");
+        SubIdioma.Text = Idioma.T("config.idiomaSub");
+        TituloTelaCheia.Text = Idioma.T("config.telaCheia");
+        SubTelaCheia.Text = Idioma.T("config.telaCheiaSub");
+        DicaEsc.Text = Idioma.T("config.dicaEsc");
         TituloLimparLogin.Text = Idioma.T("config.limparLogin");
         SubLimparLogin.Text = Idioma.T("config.limparLoginSub");
         TituloCapturas.Text = Idioma.T("config.capturas");
@@ -47,20 +55,46 @@ public partial class ConfiguracoesWindow : Window
         BotaoFechar.Content = Idioma.T("config.fechar");
     }
 
+    /// <summary>
+    /// Mostra qual idioma está em uso, com bandeira e nome.
+    ///
+    /// <para>Eram dois botões PT e EN, um deles aceso. Funcionava com dois
+    /// e não escala: com quatro idiomas a linha vira uma fileira de siglas
+    /// que ninguém decifra sem clicar. E sigla não é nome: quem procura
+    /// inglês procura "English".</para>
+    /// </summary>
     private void MarcarIdioma()
     {
-        var ativo = (Style)FindResource("BotaoOpcaoAtivo");
-        var normal = (Style)FindResource("BotaoOpcao");
-        BotaoPt.Style = Idioma.Atual == Idioma.Portugues ? ativo : normal;
-        BotaoEn.Style = Idioma.Atual == Idioma.Ingles ? ativo : normal;
+        var atual = Idioma.Descrever(Idioma.Atual);
+        NomeDoIdiomaAtual.Text = atual.Nome;
+        BandeiraAtual.Source = ImagensDoPerfil.Bandeira(atual.Codigo);
     }
 
     // =====================================================================
     //  Idioma
     // =====================================================================
-    private void Idioma_Click(object sender, RoutedEventArgs e)
+    private void AbrirIdiomas_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not Button b || b.Tag is not string codigo) return;
+        ItensDeIdioma.ItemsSource = Idioma.Idiomas
+            .Select(i => new
+            {
+                i.Codigo,
+                i.Nome,
+                Arte = ImagensDoPerfil.Bandeira(i.Codigo),
+                VisibilidadeDoVisto = i.Codigo == Idioma.Atual
+                    ? Visibility.Visible
+                    : Visibility.Collapsed,
+            })
+            .ToList();
+
+        ListaDeIdiomas.IsOpen = !ListaDeIdiomas.IsOpen;
+    }
+
+    private void EscolherIdioma_Click(object sender, RoutedEventArgs e)
+    {
+        ListaDeIdiomas.IsOpen = false;
+
+        if ((sender as FrameworkElement)?.Tag is not string codigo) return;
         if (codigo == Idioma.Atual) return;
 
         Idioma.Definir(codigo);
@@ -70,6 +104,26 @@ public partial class ConfiguracoesWindow : Window
         IdiomaMudou = true;
         AplicarTextos();
         MarcarIdioma();
+    }
+
+    /// <summary>
+    /// Liga e desliga a tela cheia sem borda.
+    ///
+    /// <para>Grava na hora, e não ao fechar a janela. Uma configuração que
+    /// só vale depois de um botão "salvar" faz a pessoa mexer no
+    /// interruptor, fechar no X e descobrir depois que nada mudou.</para>
+    ///
+    /// <para>Vale a partir da próxima vez que o jogo abrir: o modo de vídeo
+    /// é decidido quando ele inicia, e não há como trocá-lo com o jogo já
+    /// rodando de fora dele.</para>
+    /// </summary>
+    private void TelaCheia_Click(object sender, RoutedEventArgs e)
+    {
+        _config.AbrirEmTelaCheia = MarcaTelaCheia.IsChecked == true;
+        _config.Salvar();
+        Recado(Idioma.T(_config.AbrirEmTelaCheia
+            ? "config.telaCheiaLigada"
+            : "config.telaCheiaDesligada"));
     }
 
     // =====================================================================

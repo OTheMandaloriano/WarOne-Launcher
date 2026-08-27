@@ -67,39 +67,69 @@
                         <Button x:Name="AbaRanking" Style="{StaticResource BotaoAba}"
                                 Content="RANKING" Tag="ranking" Click="Aba_Click"/>
 
-                        <!-- Estado do servidor, ao lado das abas. Subiu de
-                             uma faixa própria, que gastava uma linha
-                             inteira da janela para carregar só isto.
+                        <!-- Estado do servidor.
+
+                             Era uma pílula com caixa, borda e duas
+                             informações dentro. Estado de conexão é a
+                             coisa mais simples que a barra mostra, e
+                             emoldurar o mais simples é o que faz o resto
+                             parecer menos importante do que ele é.
+
+                             Ficou o que basta: um ponto na cor do estado e
+                             a palavra. É o desenho que praticamente todo
+                             serviço usa para dizer a mesma coisa, e é
+                             assim porque funciona sem legenda.
 
                              O endereço não aparece: não ajuda quem vai
                              jogar e vaza em toda captura publicada pedindo
                              ajuda. Fica na dica do mouse. -->
-                        <Border x:Name="PilulaStatus" Style="{StaticResource Pilula}"
-                                Margin="26,0,0,0">
-                            <Border.ToolTip>
+                        <StackPanel x:Name="PilulaStatus" Orientation="Horizontal"
+                                    VerticalAlignment="Center" Margin="30,0,0,0"
+                                    Background="Transparent">
+                            <StackPanel.ToolTip>
                                 <ToolTip x:Name="DicaDoEndereco" Content="&#8212;"/>
-                            </Border.ToolTip>
-                            <StackPanel Orientation="Horizontal">
-                                <Ellipse x:Name="LuzStatus" Width="7" Height="7"
-                                         Fill="{DynamicResource TextoFraco}"
-                                         VerticalAlignment="Center"/>
-                                <TextBlock x:Name="TextoStatus" Text="Verificando"
-                                           FontFamily="Segoe UI" FontSize="11.5"
-                                           FontWeight="SemiBold"
-                                           Foreground="{DynamicResource TextoFraco}"
-                                           VerticalAlignment="Center" Margin="8,0,0,0"/>
-                                <TextBlock x:Name="SeparadorStatus" Text="&#183;"
-                                           FontFamily="Segoe UI" FontSize="11.5"
-                                           Foreground="{DynamicResource TextoFraco}"
-                                           VerticalAlignment="Center" Margin="7,0"
-                                           Visibility="Collapsed"/>
-                                <TextBlock x:Name="ContagemJogadores" Text=""
-                                           FontFamily="Segoe UI" FontSize="11.5"
-                                           Foreground="{DynamicResource TextoFraco}"
-                                           VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </Border>
+                            </StackPanel.ToolTip>
 
+                            <TextBlock x:Name="RotuloStatus" Text="STATUS"
+                                       FontFamily="Segoe UI" FontSize="9"
+                                       FontWeight="Bold"
+                                       Foreground="#FF5C666B"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,10,0"/>
+
+                            <Ellipse x:Name="LuzStatus" Width="7" Height="7"
+                                     Fill="{DynamicResource TextoFraco}"
+                                     VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TextoStatus" Text="Verificando"
+                                       FontFamily="Segoe UI" FontSize="11.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextoFraco}"
+                                       VerticalAlignment="Center" Margin="7,0,0,0"/>
+                        </StackPanel>
+
+                        <!-- Quantos estão jogando.
+
+                             Separado do estado, e **só aparece quando há
+                             alguém**. "ninguém jogando" ocupava espaço
+                             permanente para dizer que não há nada a dizer,
+                             e ainda anunciava o servidor vazio a cada
+                             abertura. Zero jogadores é o normal num
+                             servidor pequeno e não é notícia; doze
+                             jogadores é. -->
+                        <StackPanel x:Name="PainelJogadores" Orientation="Horizontal"
+                                    VerticalAlignment="Center" Margin="18,0,0,0"
+                                    Visibility="Collapsed">
+                            <Path Data="M 6,1 A 2.6,2.6 0 1 1 6,6.2 A 2.6,2.6 0 1 1 6,1 Z M 1,12 C 1,9.2 3.2,7.8 6,7.8 C 8.8,7.8 11,9.2 11,12 Z M 11.6,2.2 A 2.1,2.1 0 1 1 11.6,6.4 M 12.4,7.9 C 14.4,8.2 15.6,9.4 15.6,12 L 12.6,12 C 12.6,10.3 12.2,9 12.4,7.9 Z"
+                                  Fill="{DynamicResource Acento}" Stretch="Uniform"
+                                  Width="14" Height="14" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="ContagemJogadores" Text=""
+                                       FontFamily="Segoe UI" FontSize="11.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource Texto}"
+                                       VerticalAlignment="Center" Margin="7,0,0,0"/>
+                        </StackPanel>
+
+                        <TextBlock x:Name="SeparadorStatus" Visibility="Collapsed"/>
                         <TextBlock x:Name="EnderecoServidor" Text="&#8212;"
                                    Visibility="Collapsed"/>
 
@@ -120,11 +150,24 @@
                             <StackPanel Orientation="Horizontal">
                                 <!-- Avatar. Sem imagem na pasta Recursos, some
                                      e o resto continua no lugar. -->
+                                <!-- Redondo, e nao quadrado. Retrato de
+                                     pessoa em moldura quadrada le como
+                                     icone de aplicativo; redondo le como
+                                     gente, que e o que todo servico com
+                                     conta usa.
+
+                                     O recorte e uma elipse de raio igual a
+                                     metade do lado. So arredondar o canto
+                                     nao basta: a imagem por dentro
+                                     continuaria quadrada nos cantos. -->
                                 <Border x:Name="MolduraAvatar" Width="34" Height="34"
                                         Background="{DynamicResource SuperficieAlta}"
                                         BorderBrush="{DynamicResource Linha}" BorderThickness="1"
-                                        CornerRadius="2" Margin="0,0,10,0"
-                                        VerticalAlignment="Center" ClipToBounds="True">
+                                        CornerRadius="17" Margin="0,0,10,0"
+                                        VerticalAlignment="Center">
+                                    <Border.Clip>
+                                        <EllipseGeometry Center="17,17" RadiusX="17" RadiusY="17"/>
+                                    </Border.Clip>
                                     <Image x:Name="Avatar" Stretch="UniformToFill"/>
                                 </Border>
 
@@ -400,10 +443,11 @@
                                       HorizontalAlignment="Left" VerticalAlignment="Center"
                                       Margin="11,0,0,0"/>
                                 <TextBox x:Name="BuscaNoticias" Style="{StaticResource CampoDeBusca}"
-                                         TextChanged="BuscaNoticias_Mudou"/>
+                                         TextChanged="BuscaNoticias_Mudou"
+                                         GotFocus="Busca_Focou" LostFocus="Busca_Desfocou"/>
                                 <TextBlock x:Name="DicaBuscaNoticias"
                                            Style="{StaticResource DicaDoCampo}"
-                                           Margin="35,0,0,0" FontSize="12.5"
+                                           Margin="34,0,10,0" FontSize="12.5"
                                            Text="Buscar nos avisos"/>
                             </Grid>
                         </Border>
@@ -536,10 +580,11 @@
                                           HorizontalAlignment="Left" VerticalAlignment="Center"
                                           Margin="10,0,0,0"/>
                                     <TextBox x:Name="BuscaJogadores" Style="{StaticResource CampoDeBusca}"
-                                             TextChanged="BuscaRanking_Mudou"/>
+                                             TextChanged="BuscaRanking_Mudou"
+                                             GotFocus="Busca_Focou" LostFocus="Busca_Desfocou"/>
                                     <TextBlock x:Name="DicaBuscaJogadores"
                                                Style="{StaticResource DicaDoCampo}"
-                                               Margin="33,0,0,0" FontSize="12"
+                                               Margin="34,0,10,0" FontSize="12"
                                                Text="Buscar jogador"/>
                                 </Grid>
                             </Border>
@@ -599,10 +644,11 @@
                                           HorizontalAlignment="Left" VerticalAlignment="Center"
                                           Margin="10,0,0,0"/>
                                     <TextBox x:Name="BuscaClas" Style="{StaticResource CampoDeBusca}"
-                                             TextChanged="BuscaRanking_Mudou"/>
+                                             TextChanged="BuscaRanking_Mudou"
+                                             GotFocus="Busca_Focou" LostFocus="Busca_Desfocou"/>
                                     <TextBlock x:Name="DicaBuscaClas"
                                                Style="{StaticResource DicaDoCampo}"
-                                               Margin="33,0,0,0" FontSize="12"
+                                               Margin="34,0,10,0" FontSize="12"
                                                Text="Buscar clã"/>
                                 </Grid>
                             </Border>

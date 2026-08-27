@@ -1327,5 +1327,199 @@
             <Setter Property="TextAlignment" Value="Center"/>
         </Style>
 
+
+        <!-- ==================================================================
+             Interruptor
+
+             Para as opções que só ligam e desligam. Dois botões PT/EN
+             funcionam para escolher entre alternativas; ligar e desligar
+             uma coisa só pede um interruptor, que diz o estado sem precisar
+             ler qual dos dois botões está aceso.
+
+             O pino desliza de uma ponta à outra, e é o deslize que faz a
+             mudança ser sentida como uma ação e não como um redesenho.
+             ================================================================== -->
+        <Style x:Key="Interruptor" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Focusable" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Grid Background="Transparent">
+                            <Border x:Name="trilho" Width="44" Height="24"
+                                    CornerRadius="12"
+                                    Background="{DynamicResource SuperficieAlta}"
+                                    BorderBrush="{DynamicResource LinhaForte}"
+                                    BorderThickness="1"/>
+                            <Border x:Name="pino" Width="18" Height="18" CornerRadius="9"
+                                    Background="#FF7E888E"
+                                    HorizontalAlignment="Left" Margin="3,0,0,0">
+                                <Border.RenderTransform>
+                                    <TranslateTransform x:Name="desliza" X="0"/>
+                                </Border.RenderTransform>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="trilho" Property="Background"
+                                        Value="{DynamicResource AcentoEscuro}"/>
+                                <Setter TargetName="trilho" Property="BorderBrush"
+                                        Value="{DynamicResource Acento}"/>
+                                <Setter TargetName="pino" Property="Background"
+                                        Value="{DynamicResource Texto}"/>
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="desliza"
+                                                             Storyboard.TargetProperty="X"
+                                                             To="20" Duration="0:0:0.14">
+                                                <DoubleAnimation.EasingFunction>
+                                                    <CubicEase EasingMode="EaseOut"/>
+                                                </DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="desliza"
+                                                             Storyboard.TargetProperty="X"
+                                                             To="0" Duration="0:0:0.14">
+                                                <DoubleAnimation.EasingFunction>
+                                                    <CubicEase EasingMode="EaseOut"/>
+                                                </DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="trilho" Property="BorderBrush"
+                                        Value="{DynamicResource Texto}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ==================================================================
+             Linha de opção com ícone
+
+             O ícone à esquerda dá o assunto antes da leitura. Numa lista de
+             sete linhas de texto igual, achar "capturas de tela" exige ler
+             as sete; com ícone, o olho pula direto.
+
+             O ícone entra pelo Tag como dados de caminho, e não como um
+             controle solto no conteúdo: assim a linha inteira continua um
+             botão só, e o clique no ícone vale como clique na linha.
+             ================================================================== -->
+        <Style x:Key="LinhaDeOpcao" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextoFraco}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="caixa" CornerRadius="5" Padding="14,12"
+                                Background="{DynamicResource SuperficieAlta}"
+                                BorderBrush="{DynamicResource Linha}" BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Binding, e nao TemplateBinding. O Tag
+                                     e texto e o Data espera uma geometria;
+                                     o TemplateBinding passa o valor cru,
+                                     sem conversao, e o icone simplesmente
+                                     nao aparece. O Binding aplica o
+                                     conversor de tipo e desenha. -->
+                                <Path Grid.Column="0" x:Name="icone"
+                                      Data="{Binding Tag,
+                                             RelativeSource={RelativeSource TemplatedParent}}"
+                                      Fill="{TemplateBinding Foreground}"
+                                      Stretch="Uniform" Width="18" Height="18"
+                                      VerticalAlignment="Center" Margin="0,0,13,0"/>
+
+                                <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
+
+                                <Path Grid.Column="2" Data="M 0,0 L 5,5 L 0,10"
+                                      Stroke="{TemplateBinding Foreground}" StrokeThickness="1.6"
+                                      Stretch="Uniform" Width="6" Height="11"
+                                      VerticalAlignment="Center" Margin="12,0,2,0"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="caixa" Property="BorderBrush"
+                                        Value="{DynamicResource Acento}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Acento}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="caixa" Property="BorderBrush"
+                                        Value="{DynamicResource Texto}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="LinhaDeOpcaoPerigo" TargetType="Button" BasedOn="{StaticResource LinhaDeOpcao}">
+            <Setter Property="Foreground" Value="{DynamicResource Perigo}"/>
+        </Style>
+
+        <!-- Uma linha que não é botão: carrega um interruptor ou um
+             seletor à direita, e o clique pertence a esse controle. -->
+        <Style x:Key="LinhaComControle" TargetType="Border">
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="Padding" Value="14,12"/>
+            <Setter Property="Background" Value="{DynamicResource SuperficieAlta}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Linha}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="TituloDaOpcao" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+
+        <Style x:Key="SubDaOpcao" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="10.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextoFraco}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,3,0,0"/>
+        </Style>
+
+        <!-- Seletor de idioma nas configurações: mesmo desenho do login. -->
+        <Style x:Key="SeletorFechado" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="caixa" CornerRadius="5" Padding="10,7"
+                                Background="{DynamicResource Superficie}"
+                                BorderBrush="{DynamicResource LinhaForte}" BorderThickness="1">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="caixa" Property="BorderBrush"
+                                        Value="{DynamicResource Acento}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
     </Application.Resources>
 </Application>

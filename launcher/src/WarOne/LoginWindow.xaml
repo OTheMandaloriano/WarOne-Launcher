@@ -137,7 +137,8 @@
                                Style="{StaticResource Rotulo}" Margin="0,24,0,6"/>
                     <Grid>
                         <TextBox x:Name="CampoLogin" Style="{StaticResource Campo}"
-                                 MaxLength="12" KeyDown="Campo_Enter" TextChanged="Campo_Mudou"/>
+                                 MaxLength="12" KeyDown="Campo_Enter" TextChanged="Campo_Mudou"
+                                 GotFocus="Campo_Focou" LostFocus="Campo_Desfocou"/>
                         <TextBlock x:Name="DicaLogin" Style="{StaticResource DicaDoCampo}"
                                    Text="Digite seu login"/>
                     </Grid>
@@ -152,11 +153,13 @@
                     <Grid>
                         <PasswordBox x:Name="CampoSenhaOculta" Style="{StaticResource CampoSenha}"
                                      Padding="12,9,42,9" MaxLength="64"
-                                     KeyDown="Campo_Enter" PasswordChanged="Senha_Mudou"/>
+                                     KeyDown="Campo_Enter" PasswordChanged="Senha_Mudou"
+                                     GotFocus="Campo_Focou" LostFocus="Campo_Desfocou"/>
                         <TextBox x:Name="CampoSenhaVisivel" Style="{StaticResource Campo}"
                                  Padding="12,9,42,9" MaxLength="64"
                                  KeyDown="Campo_Enter" TextChanged="Senha_Mudou"
-                                 Visibility="Collapsed"/>
+                                 Visibility="Collapsed"
+                                 GotFocus="Campo_Focou" LostFocus="Campo_Desfocou"/>
                         <TextBlock x:Name="DicaSenha" Style="{StaticResource DicaDoCampo}"
                                    Text="Digite sua senha"/>
                         <Button x:Name="BotaoOlho" Style="{StaticResource BotaoOlho}"
