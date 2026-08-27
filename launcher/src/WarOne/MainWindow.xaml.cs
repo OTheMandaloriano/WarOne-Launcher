@@ -51,6 +51,7 @@ public partial class MainWindow : Window
 
         TituloServidor.Text = config.NomeDoServidor;
         EnderecoServidor.Text = $"{config.Endereco}:{config.Porta}";
+        DicaDoEndereco.Content = EnderecoServidor.Text;
 
         AplicarTextos();
         AplicarImagemDeFundo();
@@ -679,6 +680,17 @@ public partial class MainWindow : Window
             EstadoDoServidor.Fora => (Recurso("Perigo"), Idioma.T("servidor.fora")),
             _                     => (Recurso("TextoFraco"), Idioma.T("servidor.verificando"))
         };
+
+        // A pílula veste a cor do estado. Os tons vivem no App.xaml e não
+        // aqui, para que trocar o acento do tema troque a pílula junto.
+        var (fundo, borda) = estado switch
+        {
+            EstadoDoServidor.NoAr => (Recurso("PilulaOnlineFundo"),  Recurso("PilulaOnlineBorda")),
+            EstadoDoServidor.Fora => (Recurso("PilulaOfflineFundo"), Recurso("PilulaOfflineBorda")),
+            _                     => (Recurso("PilulaNeutraFundo"),  Recurso("PilulaNeutraBorda"))
+        };
+        PilulaStatus.Background = fundo;
+        PilulaStatus.BorderBrush = borda;
 
         LuzStatus.Fill = cor;
         TextoStatus.Text = texto;

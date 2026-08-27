@@ -36,7 +36,13 @@ Os avisos e os banners são a mesma lista. Manter duas significaria publicar a n
 
 ### Alterado
 
-**"no ar" virou "online".** E "fora do ar" virou "offline". As duas palavras já são o que qualquer jogador lê em qualquer launcher; traduzir não esclarece nada e ainda soa como rádio.
+**O estado do servidor virou uma pílula.** Era uma bolinha e uma palavra soltas no canto, do tamanho da letra miúda ao lado. Estado de conexão não é nota de rodapé: é a primeira coisa que alguém procura quando o launcher não faz o que devia. Agora tem fundo e borda na cor do próprio estado, com alfa baixo, o que dá presença sem gritar e faz verde e vermelho se distinguirem de relance mesmo para quem não lê a palavra.
+
+"no ar" virou "Online", e "fora do ar" virou "Offline". As duas palavras já são o que qualquer jogador lê em qualquer launcher; traduzir não esclarece nada e ainda soa como rádio. Capitalizadas porque numa pílula a palavra é rótulo de estado, e não meio de frase.
+
+**O endereço do servidor saiu da tela.** Ele não ajuda quem vai jogar, e aparecia em toda captura que alguém publica pedindo ajuda, inclusive na tela de erro, que é justamente a mais fotografada. Continua na dica do mouse, onde quem está diagnosticando alcança e a foto não.
+
+**A tela de erro tem um botão só.** TENTAR NOVAMENTE, e mais nada. A saída para entrar sem servidor aparece só a partir da segunda falha seguida: na primeira, o caso comum é o servidor ter demorado a responder e tentar de novo resolver; da segunda em diante a insistência claramente não está resolvendo, e sem essa saída ficaria só o X e ninguém chegaria às configurações para corrigir o endereço.
 
 **A tela de login mudou de formato.** Era uma caixa de 400 px com a arte espremida atrás do formulário e escurecida quase até sumir. Agora tem 780 por 480, a imagem ocupa a janela inteira e o formulário fica numa coluna à direita, sobre um degradê que escurece só o lado dele. O contraste passou a vir do degradê, e não de apagar a imagem, então a arte aparece de verdade.
 

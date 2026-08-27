@@ -76,22 +76,31 @@
                     </StackPanel>
                 </StackPanel>
 
-                <!-- estado do servidor, no pé da arte -->
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom"
-                            HorizontalAlignment="Left" Margin="36,0,0,26">
-                    <Ellipse x:Name="LuzStatus" Width="8" Height="8"
-                             Fill="{DynamicResource TextoFraco}" VerticalAlignment="Center"/>
-                    <TextBlock x:Name="TextoStatus" Text="verificando"
-                               FontFamily="Segoe UI" FontSize="11.5"
-                               Foreground="{DynamicResource Texto}"
-                               VerticalAlignment="Center" Margin="8,0,0,0"/>
-                    <Ellipse Width="3" Height="3" Fill="{DynamicResource TextoFraco}"
-                             VerticalAlignment="Center" Margin="10,0"/>
-                    <TextBlock x:Name="EnderecoServidor" Text="&#8212;"
-                               FontFamily="Consolas" FontSize="10.5"
-                               Foreground="{DynamicResource TextoFraco}"
-                               VerticalAlignment="Center"/>
-                </StackPanel>
+                <!-- estado do servidor, no pé da arte
+
+                     O endereço não aparece mais. Ele não ajuda quem vai
+                     jogar, e aparece em toda captura de tela que alguém
+                     publica pedindo ajuda. Continua na dica do mouse, para
+                     quem precisa dele saber conferir sem ter que abrir o
+                     arquivo de configuração. -->
+                <Border x:Name="PilulaStatus" Style="{StaticResource Pilula}"
+                        VerticalAlignment="Bottom" Margin="36,0,0,26">
+                    <Border.ToolTip>
+                        <ToolTip x:Name="DicaDoEndereco" Content="&#8212;"/>
+                    </Border.ToolTip>
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse x:Name="LuzStatus" Width="7" Height="7"
+                                 Fill="{DynamicResource TextoFraco}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TextoStatus" Text="Verificando"
+                                   FontFamily="Segoe UI" FontSize="11.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Texto}"
+                                   VerticalAlignment="Center" Margin="8,0,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Preenchido pelo código e nunca desenhado: o endereço
+                     vive na dica acima. -->
+                <TextBlock x:Name="EnderecoServidor" Text="&#8212;" Visibility="Collapsed"/>
             </Grid>
 
             <!-- ========== coluna do formulário ========== -->

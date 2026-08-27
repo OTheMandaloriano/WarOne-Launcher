@@ -82,9 +82,9 @@ public static class Idioma
         ["login.ocultarSenha"]     = "Ocultar a senha",
 
         // Estado do servidor
-        ["servidor.noAr"]          = "online",
-        ["servidor.fora"]          = "offline",
-        ["servidor.verificando"]   = "verificando",
+        ["servidor.noAr"]          = "Online",
+        ["servidor.fora"]          = "Offline",
+        ["servidor.verificando"]   = "Verificando",
         ["servidor.ninguem"]       = "ninguém jogando",
         ["servidor.umJogando"]     = "1 jogando",
         ["servidor.jogando"]       = "{0} jogando",
@@ -211,9 +211,9 @@ public static class Idioma
         ["login.mostrarSenha"]     = "Show password",
         ["login.ocultarSenha"]     = "Hide password",
 
-        ["servidor.noAr"]          = "online",
-        ["servidor.fora"]          = "offline",
-        ["servidor.verificando"]   = "checking",
+        ["servidor.noAr"]          = "Online",
+        ["servidor.fora"]          = "Offline",
+        ["servidor.verificando"]   = "Checking",
         ["servidor.ninguem"]       = "nobody playing",
         ["servidor.umJogando"]     = "1 playing",
         ["servidor.jogando"]       = "{0} playing",

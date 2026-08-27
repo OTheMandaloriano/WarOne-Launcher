@@ -18,6 +18,18 @@ public partial class SplashWindow : Window
     private TaskCompletionSource<ResultadoDaAbertura>? _espera;
 
     /// <summary>
+    /// Quantas vezes seguidas falhou.
+    ///
+    /// <para>Existe para decidir o que a tela de erro oferece. Na primeira
+    /// falha, só TENTAR NOVAMENTE: o caso comum é o servidor ter demorado
+    /// a responder, e tentar de novo resolve. Da segunda em diante, a
+    /// insistência claramente não está resolvendo, e aí aparece também a
+    /// saída para entrar sem servidor, sem a qual ficaria só o X e ninguém
+    /// conseguiria chegar às configurações para corrigir o endereço.</para>
+    /// </summary>
+    private int _falhasSeguidas;
+
+    /// <summary>
     /// Quanto do total cada etapa vale, em fração.
     ///
     /// <para>Os pesos não são iguais porque as etapas não custam igual.
@@ -132,6 +144,7 @@ public partial class SplashWindow : Window
             return;
         }
 
+        _falhasSeguidas = 0;
         await Etapa(Idioma.T("abertura.pronto"), 1.0);
         await Task.Delay(450);
 
@@ -263,6 +276,19 @@ public partial class SplashWindow : Window
         Anel.Visibility = Visibility.Visible;
     }
 
+    /// <summary>
+    /// Mostra a falha.
+    ///
+    /// <para><b>O detalhe não vai para a tela.</b> Ele é o endereço do
+    /// servidor, e esta é justamente a tela que a pessoa fotografa para
+    /// pedir ajuda: o que aparece aqui acaba publicado num grupo. O
+    /// endereço fica na dica do mouse, onde quem está diagnosticando
+    /// alcança e a foto não.</para>
+    ///
+    /// <para>O código curto continua visível. Ele não diz nada a quem está
+    /// olhando, e diz tudo para quem recebe o print: WO-1001 é servidor
+    /// que não respondeu, WO-1002 é falha ao tentar falar com ele.</para>
+    /// </summary>
     private void MostrarErro(string mensagem, string codigo, string? detalhe)
     {
         PainelCarregando.Visibility = Visibility.Collapsed;
@@ -274,10 +300,13 @@ public partial class SplashWindow : Window
         Anel.Visibility = Visibility.Collapsed;
 
         TextoErro.Text = mensagem;
-        var rotulado = string.Format(Idioma.T("abertura.rotuloErro"), codigo);
-        CodigoDoErro.Text = string.IsNullOrWhiteSpace(detalhe)
-            ? rotulado
-            : $"{rotulado}  ·  {detalhe}";
+        CodigoDoErro.Text = string.Format(Idioma.T("abertura.rotuloErro"), codigo);
+        DicaDoErro.Content = string.IsNullOrWhiteSpace(detalhe) ? codigo : detalhe;
+
+        _falhasSeguidas++;
+        BotaoSeguir.Visibility = _falhasSeguidas >= 2
+            ? Visibility.Visible
+            : Visibility.Collapsed;
 
         BotaoTentar.Focus();
     }

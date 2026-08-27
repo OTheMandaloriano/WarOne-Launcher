@@ -116,22 +116,34 @@
 
                         <!-- O código não ajuda quem está olhando, e ajuda
                              muito quando essa pessoa manda um print
-                             pedindo socorro: diz exatamente onde parou. -->
+                             pedindo socorro: diz exatamente onde parou.
+
+                             O endereço do servidor fica só na dica, e não
+                             no texto. Esta é a tela que se fotografa para
+                             pedir ajuda, e o que está nela acaba publicado
+                             num grupo. -->
                         <TextBlock x:Name="CodigoDoErro" Text=""
                                    FontFamily="Segoe UI" FontSize="11"
                                    Foreground="{DynamicResource TextoFraco}"
                                    HorizontalAlignment="Center"
                                    TextAlignment="Center" TextWrapping="Wrap"
-                                   Margin="0,8,0,0"/>
+                                   Margin="0,8,0,0">
+                            <TextBlock.ToolTip>
+                                <ToolTip x:Name="DicaDoErro" Content="&#8212;"/>
+                            </TextBlock.ToolTip>
+                        </TextBlock>
 
                         <Button x:Name="BotaoTentar" Content="TENTAR NOVAMENTE"
                                 Style="{StaticResource BotaoContorno}"
-                                Height="42" Margin="0,20,0,0"
+                                Height="42" Margin="0,22,0,0"
                                 Click="Tentar_Click"/>
 
+                        <!-- Aparece só a partir da segunda falha seguida.
+                             Ver o comentário do contador no code-behind. -->
                         <Button x:Name="BotaoSeguir" Content="CONTINUAR ASSIM MESMO"
                                 Style="{StaticResource BotaoTexto}"
-                                Margin="0,8,0,0" Click="Seguir_Click"/>
+                                Visibility="Collapsed"
+                                Margin="0,10,0,0" Click="Seguir_Click"/>
                     </StackPanel>
                 </StackPanel>
             </Grid>
