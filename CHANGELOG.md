@@ -8,6 +8,43 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ### Adicionado
 
+**Manifesto, verificação e atualização automática dos arquivos.** O botão REPARAR deixou de ser um aviso do que falta e passou a fazer o trabalho.
+
+O `GERAR-MANIFESTO.ps1` varre a pasta do jogo e escreve caminho, tamanho e SHA-256 de cada arquivo. Na instalação daqui deu 409 arquivos e 5,41 GB, com os hashes calculados em 24 segundos. A API publica essa lista em `/manifesto` e serve os arquivos em `/arquivos/<caminho>`.
+
+São dois níveis de verificação, e a diferença entre eles é o motivo de existirem dois. A rápida, que roda sozinha na abertura, olha existência e tamanho: termina em segundos num jogo de vários gigabytes porque não lê o conteúdo de nada. A completa, do botão REPARAR, calcula o hash de cada arquivo, pega corrupção que o tamanho não pega, e é lenta o bastante para nunca rodar sozinha.
+
+O que diverge é baixado, gravado num arquivo temporário e só então posto no lugar. Uma queda de rede no meio deixa pela metade o temporário, e não o arquivo que o jogo precisa.
+
+**Duas decisões de segurança na rota de download.** O caminho local da pasta do jogo fica no `_manifesto.json` porque a API precisa dele, e é removido antes de responder. E a rota só serve o que está no manifesto: ela procura o pedido num índice fechado em vez de montar caminho a partir do que foi pedido. Não há checagem de `..` porque não é preciso haver uma. Testado com três formas de travessia, incluindo a codificada em `%2F`: as três dão 404.
+
+**Banners que giram na tela inicial.** O destaque troca a cada oito segundos, e os cartões embaixo dele marcam qual está no ar. Os cartões fazem dois trabalhos: dizem o que existe e servem de indicador, o que um pontinho cinza de carrossel não faz. Clicar num deles para a rotação de vez, porque quem escolheu o que ler não deve ter a leitura trocada embaixo do dedo.
+
+Os avisos e os banners são a mesma lista. Manter duas significaria publicar a novidade duas vezes, e é questão de tempo até uma ficar para trás e o launcher anunciar um evento ao lado do aviso de que ele acabou.
+
+**Links do servidor** (site, Discord, suporte) na configuração, cada um virando um ícone na tela inicial. O que estiver vazio não vira ícone: um botão que abre página em branco é pior que botão nenhum.
+
+### Alterado
+
+**A tela de login mudou de formato.** Era uma caixa de 400 px com a arte espremida atrás do formulário e escurecida quase até sumir. Agora tem 780 por 480, a imagem ocupa a janela inteira e o formulário fica numa coluna à direita, sobre um degradê que escurece só o lado dele. O contraste passou a vir do degradê, e não de apagar a imagem, então a arte aparece de verdade.
+
+O véu configurado entra com metade da força pedida, porque aquele valor foi escolhido para a tela antiga.
+
+**O anel de carregamento gira.** Era uma elipse parada, nas três telas. Um círculo que não gira não comunica "espere", comunica "travou", que é a leitura errada justamente quando o launcher está trabalhando. A animação começa e para junto com a visibilidade, para não consumir quadro de vídeo atrás de um painel escondido.
+
+**A barra da abertura anda animada** em vez de saltar de 25 para 55. Um salto não deixa ver que houve movimento, e uma barra que muda sem transição parece uma barra travada que foi redesenhada.
+
+**Fundo com textura quando não há arte configurada.** Uma trama diagonal em 4% de branco, no limite do perceptível, mais uma vinheta nas bordas. Quem instala começa sem imagem nenhuma, e o que aparecia era um retângulo escuro chapado; liso em tela grande lê como "não carregou".
+
+### Corrigido
+
+**O manifesto gravado com BOM não era lido pela API.** O `Out-File -Encoding utf8` do PowerShell 5.1 escreve três bytes de marca no começo do arquivo, e o `JSON.parse` do Node os trata como lixo antes do JSON. O sintoma era cruel: o script dizia "gravado", o arquivo estava lá e legível a olho nu, e a API respondia 404 como se não existisse. O script passou a gravar sem BOM, e a API a tolerá-lo em qualquer JSON que leia, porque quem editar o arquivo no Bloco de Notas vai reintroduzi-lo.
+
+**O `ddraw.dll` e o `imgui.ini` entravam no manifesto.** São sobra de ferramenta de terceiros instalada nesta máquina, e não arquivos do jogo. Entrando no manifesto, o launcher passaria a instalá-los em toda máquina que rodasse a verificação, e um deles é o hook de overlay que já foi medido como causa de travamento.
+
+### Adicionado (anterior)
+
+
 **API do launcher**, em `IgEmulator/_api.js`, na porta 8095. Quatro rotas: `/status`, `/online`, `/contas` e `/noticias`. Sobe junto com o servidor e aparece no diagnóstico.
 
 Ela existe por segurança, não por conforto. As informações já estavam no emulador, atrás da porta 8081, que não tem autenticação nenhuma: quem a alcança entra como qualquer jogador, derruba quem está online e lê senhas. A API lê pelo loopback e serve para fora apenas números e texto que qualquer jogador já veria no jogo. Por isso a 8095 é liberada no firewall e a 8081 continua bloqueada.

@@ -254,15 +254,33 @@ public partial class LoginWindow : Window
     private void AplicarImagemDeFundo()
     {
         var caminho = Configuracao.ResolverArquivo(_config.Aparencia.ImagemDeFundo);
-        if (caminho is null) return;
-        var imagem = Tema.CarregarImagem(caminho);
-        if (imagem is null) return;
+        if (caminho is not null && Tema.CarregarImagem(caminho) is { } imagem)
+        {
+            ImagemDeFundo.Source = imagem;
+            ImagemDeFundo.Visibility = Visibility.Visible;
 
-        ImagemDeFundo.Source = imagem;
-        ImagemDeFundo.Visibility = Visibility.Visible;
+            // O véu agora entra com metade da força pedida. A configuração
+            // foi escrita para a tela antiga, onde a arte ficava atrás do
+            // formulário inteiro e precisava sumir para o texto aparecer.
+            // Aqui o contraste vem do degradê da coluna direita, e o mesmo
+            // valor de antes apagaria a imagem sem necessidade.
+            var quanto = Math.Clamp(_config.Aparencia.EscurecerFundo, 0, 1) * 0.5;
+            if (quanto > 0) { Veu.Opacity = quanto; Veu.Visibility = Visibility.Visible; }
+        }
 
-        var quanto = Math.Clamp(_config.Aparencia.EscurecerFundo, 0, 1);
-        if (quanto > 0) { Veu.Opacity = quanto; Veu.Visibility = Visibility.Visible; }
+        // O logo fica sobre a arte, no alto à esquerda. Sem arquivo de
+        // logo, o nome do servidor ocupa o lugar dele em texto.
+        var logo = Configuracao.ResolverArquivo(_config.Aparencia.Logo);
+        if (logo is not null && Tema.CarregarImagem(logo) is { } bmpLogo)
+        {
+            Logo.Source = bmpLogo;
+            Logo.Visibility = Visibility.Visible;
+            NomeEmTexto.Visibility = Visibility.Collapsed;
+        }
+        else
+        {
+            NomeGrande.Text = _config.NomeDoServidor.ToUpperInvariant();
+        }
     }
 
     private void BarraDeTitulo_Arrastar(object sender, MouseButtonEventArgs e)

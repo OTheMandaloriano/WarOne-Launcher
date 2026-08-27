@@ -80,20 +80,25 @@ domínio. Ele cifra o caminho, que é o que impede alguém na rede de ler a
 senha, mas **não prova a identidade do servidor**. Um certificado próprio
 resolve os dois, e é barato de gerar.
 
-### 3. Manifesto, verificar e reparar
+### 3. Granularidade do manifesto
 
-O servidor publica uma lista de arquivos com tamanho e hash, e o launcher
-baixa só o que estiver diferente. Resolve arquivo corrompido, que hoje
-faz o jogo fechar sozinho sem explicação.
+**O manifesto, a verificação e o reparo estão feitos e testados**
+(`GERAR-MANIFESTO.ps1`, rotas `/manifesto` e `/arquivos`, botão REPARAR).
+Fica pendente o problema que o plano já apontava e que a implementação
+atual não resolve.
 
-Conferir tudo por hash leva cerca de 20 segundos, e não minutos: SHA-256
-roda a 279 MB/s aqui. O que decide o desenho é outra coisa: dezessete
-arquivos carregam 78,7% do peso, e o maior tem 811 MB. Mudar uma textura
-dentro dele faria cada jogador baixar 811 MB.
+**Dezessete arquivos carregam 78,7% do peso, e o maior tem 811 MB.** Como
+a unidade de comparação é o arquivo inteiro, mudar uma textura dentro do
+`Objects_Other.pak` faz cada jogador baixar 811 MB. Para uma correção de
+poucos kilobytes, isso é inaceitável em conexão doméstica.
 
-A infraestrutura HTTP já está de pé, então o manifesto é mais uma rota.
-O plano completo, com os números medidos, está em
-[PLANO-ATUALIZACAO-E-VPS](PLANO-ATUALIZACAO-E-VPS.md).
+A saída é comparar por pedaço em vez de por arquivo: dividir os grandes em
+blocos de alguns megabytes, guardar o hash de cada bloco no manifesto, e
+baixar só os blocos que mudaram. O custo é um manifesto maior e suporte a
+requisição parcial na API, que é `Range` em HTTP e o Node já sabe fazer.
+
+Enquanto os `.pak` não mudarem, o que existe hoje resolve. Os números
+medidos estão em [PLANO-ATUALIZACAO-E-VPS](PLANO-ATUALIZACAO-E-VPS.md).
 
 ### 4. Atualizar o próprio launcher
 

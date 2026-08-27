@@ -568,5 +568,219 @@
             </Setter>
         </Style>
 
+
+        <!-- ==================================================================
+             Anel de carregamento
+
+             Era uma elipse parada. Um círculo que não gira não comunica
+             "espere", comunica "travou", e essa é exatamente a leitura
+             errada num momento em que o launcher está trabalhando.
+
+             O arco é feito com traço tracejado: 12 unidades de risco para
+             36 de intervalo, e como a unidade é a espessura do traço, isso
+             desenha um quarto de volta. Gira em 1,1 s, rápido o bastante
+             para parecer vivo sem virar distração.
+
+             A animação começa e para junto com a visibilidade. Sem isso ela
+             continuaria girando atrás de um painel escondido, gastando
+             quadro de vídeo para ninguém ver.
+             ================================================================== -->
+        <Style x:Key="AnelCarregando" TargetType="ContentControl">
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="IsTabStop" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContentControl">
+                        <Grid>
+                            <Ellipse Margin="2" StrokeThickness="3"
+                                     Stroke="{DynamicResource Linha}"/>
+                            <Ellipse Margin="2" StrokeThickness="3"
+                                     Stroke="{DynamicResource Acento}"
+                                     StrokeDashArray="12 36" StrokeDashCap="Round"
+                                     RenderTransformOrigin="0.5,0.5">
+                                <Ellipse.RenderTransform>
+                                    <RotateTransform x:Name="giro" Angle="0"/>
+                                </Ellipse.RenderTransform>
+                            </Ellipse>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsVisible" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard x:Name="rodando">
+                                        <Storyboard RepeatBehavior="Forever">
+                                            <DoubleAnimation Storyboard.TargetName="giro"
+                                                             Storyboard.TargetProperty="Angle"
+                                                             From="0" To="360" Duration="0:0:1.1"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <StopStoryboard BeginStoryboardName="rodando"/>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ==================================================================
+             Barra de progresso
+
+             Usada na abertura e na verificação dos arquivos.
+
+             O modo indeterminado existe porque nem todo trabalho sabe o
+             próprio tamanho. Enquanto o servidor não disse quantos arquivos
+             são, mostrar 0% seria mentira e mostrar a barra cheia seria
+             pior. O pulso que atravessa diz "estou trabalhando" sem
+             afirmar quanto falta.
+             ================================================================== -->
+        <Style x:Key="Barra" TargetType="ProgressBar">
+            <Setter Property="Height" Value="4"/>
+            <Setter Property="Foreground" Value="{DynamicResource Acento}"/>
+            <Setter Property="Background" Value="{DynamicResource SuperficieAlta}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Grid ClipToBounds="True" Background="{TemplateBinding Background}">
+                            <Decorator x:Name="PART_Track">
+                                <Rectangle x:Name="PART_Indicator"
+                                           Fill="{TemplateBinding Foreground}"
+                                           HorizontalAlignment="Left"/>
+                            </Decorator>
+                            <Rectangle x:Name="pulso" Visibility="Collapsed" Width="90"
+                                       Fill="{TemplateBinding Foreground}"
+                                       HorizontalAlignment="Left">
+                                <Rectangle.RenderTransform>
+                                    <TranslateTransform x:Name="desloca" X="-90"/>
+                                </Rectangle.RenderTransform>
+                            </Rectangle>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsIndeterminate" Value="True">
+                                <Setter TargetName="PART_Track" Property="Visibility" Value="Collapsed"/>
+                                <Setter TargetName="pulso" Property="Visibility" Value="Visible"/>
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard x:Name="pulsando">
+                                        <Storyboard RepeatBehavior="Forever">
+                                            <DoubleAnimation Storyboard.TargetName="desloca"
+                                                             Storyboard.TargetProperty="X"
+                                                             From="-90" To="900" Duration="0:0:1.4"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <StopStoryboard BeginStoryboardName="pulsando"/>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ==================================================================
+             Cartão de banner
+
+             Os cartões embaixo do destaque são a mesma coisa que os
+             pontinhos de um carrossel, só que dizendo para onde levam. Um
+             ponto cinza não informa nada; um cartão com miniatura e título
+             informa, e ocupa um espaço que de outro jeito ficaria vazio.
+
+             O cartão do banner que está no ar leva uma faixa de acento na
+             base. É a única diferença visual, e basta.
+             ================================================================== -->
+        <Style x:Key="CartaoBanner" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="{DynamicResource Superficie}"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="caixa" CornerRadius="2" ClipToBounds="True"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{DynamicResource Linha}" BorderThickness="1">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="caixa" Property="BorderBrush"
+                                        Value="{DynamicResource LinhaForte}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Links do servidor, na lateral do destaque -->
+        <Style x:Key="BotaoLink" TargetType="Button">
+            <Setter Property="Width" Value="34"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextoFraco}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="caixa" Background="Transparent"
+                                CornerRadius="17" BorderThickness="1"
+                                BorderBrush="Transparent">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="caixa" Property="Background"
+                                        Value="{DynamicResource SuperficieAlta}"/>
+                                <Setter TargetName="caixa" Property="BorderBrush"
+                                        Value="{DynamicResource Linha}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Acento}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+        <!-- ==================================================================
+             Fundo sem arte
+
+             Quem instala o launcher começa sem imagem de fundo nenhuma, e
+             o que aparecia ali era um retângulo escuro chapado do tamanho
+             da janela. Um degradê sozinho não resolve: continua liso, e
+             liso em tela grande lê como "não carregou".
+
+             Estes dois recursos dão textura sem depender de arquivo
+             nenhum. A trama diagonal está em 4% de branco, no limite do
+             perceptível: de perto se vê a trama, de longe se vê só uma
+             superfície que não é lisa. A vinheta escurece as bordas, que é
+             o que faz o olho ir para o meio.
+
+             Quando há imagem configurada, os dois ficam por baixo dela e
+             não aparecem. Isto é o piso, não o acabamento.
+             ================================================================== -->
+        <DrawingBrush x:Key="TramaDeFundo" TileMode="Tile"
+                      Viewport="0,0,7,7" ViewportUnits="Absolute">
+            <DrawingBrush.Drawing>
+                <GeometryDrawing Geometry="M 0,7 L 7,0">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#0AFFFFFF" Thickness="1"/>
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+            </DrawingBrush.Drawing>
+        </DrawingBrush>
+
+        <RadialGradientBrush x:Key="Vinheta"
+                             GradientOrigin="0.5,0.42" Center="0.5,0.42"
+                             RadiusX="0.8" RadiusY="0.9">
+            <GradientStop Color="#00000000" Offset="0.3"/>
+            <GradientStop Color="#59000000" Offset="1"/>
+        </RadialGradientBrush>
+
     </Application.Resources>
 </Application>

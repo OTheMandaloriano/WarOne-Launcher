@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Media.Animation;
 using WarOne.Nucleo;
 
 namespace WarOne;
@@ -114,11 +115,26 @@ public partial class SplashWindow : Window
         _espera?.TrySetResult(new ResultadoDaAbertura(situacao, false));
     }
 
+    /// <summary>
+    /// Avança uma etapa.
+    ///
+    /// <para>A barra anda animada em vez de saltar. Não é enfeite: um salto
+    /// de 25 para 55 não deixa ver que houve movimento, e uma barra que
+    /// muda sem transição parece uma barra travada que foi redesenhada.</para>
+    /// </summary>
     private async Task Etapa(string texto, double fracao)
     {
         TextoEtapa.Text = texto;
         TextoPercentual.Text = $"{(int)Math.Round(fracao * 100)}%";
-        Progresso.Width = Math.Max(0, TrilhaFundo.ActualWidth * fracao);
+
+        var animacao = new DoubleAnimation
+        {
+            To = fracao * 100,
+            Duration = TimeSpan.FromMilliseconds(320),
+            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+        };
+        Progresso.BeginAnimation(System.Windows.Controls.ProgressBar.ValueProperty, animacao);
+
         await Task.Delay(180);
     }
 
@@ -126,7 +142,7 @@ public partial class SplashWindow : Window
     {
         PainelCarregando.Visibility = Visibility.Visible;
         PainelErro.Visibility = Visibility.Collapsed;
-        TrilhaFundo.Visibility = Visibility.Visible;
+        Progresso.Visibility = Visibility.Visible;
     }
 
     /// <summary>
@@ -138,7 +154,7 @@ public partial class SplashWindow : Window
     {
         PainelCarregando.Visibility = Visibility.Collapsed;
         PainelErro.Visibility = Visibility.Visible;
-        TrilhaFundo.Visibility = Visibility.Collapsed;
+        Progresso.Visibility = Visibility.Collapsed;
 
         TextoErro.Text = mensagem;
         CodigoDoErro.Text = string.IsNullOrWhiteSpace(detalhe)
