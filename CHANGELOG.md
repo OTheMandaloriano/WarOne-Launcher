@@ -57,6 +57,24 @@ Os saldos aparecem encurtados, e **truncados em vez de arredondados**: 9.978.000
 
 Nada disso segura a tela nem impede de jogar: chega depois que a janela ja esta montada, e sem API configurada o launcher continua como era.
 
+**A tela principal foi reorganizada em abas: Início, Notícias e Ranking.** Uma coluna só nao comporta o que o launcher precisa mostrar, e era isso que deixava tudo apertado. A janela passou de 560 para 880 de largura.
+
+**Ranking de jogadores e de clas**, nas rotas `/ranking` e `/clas` da API. Sao publicos de proposito: nick e patente qualquer um ja ve no lobby do jogo. Saldo continua exigindo senha.
+
+**Os nomes reais das 76 patentes**, extraidos do proprio jogo. A patente 20 deixou de ser "Patente 20" e passou a ser "Sargento de 2a Classe".
+
+**Botao Reparar**, visivel e desligado, dizendo o que falta. Esconder a funcao faria o launcher parecer menos capaz do que vai ser; deixa-la clicavel sem fazer nada seria pior. Ela depende do manifesto de arquivos, que ainda nao existe.
+
+### Corrigido
+
+**O saldo passava por cima do endereco do servidor.** Os dois estavam soltos no mesmo Grid, e o painel da direita cobria o da esquerda quando os valores ficavam longos: o ultimo numero saia cortado na borda. Agora sao colunas de verdade.
+
+**"Ninguem jogando" dividia canto com o saldo**, pelo mesmo motivo, e os dois se atropelavam. Foi para junto do estado do servidor, que e a informacao da mesma natureza.
+
+**Os icones de moeda estavam pequenos demais** para serem reconhecidos: 13 pixels. Passaram para 18.
+
+**Nomes de patente longos empurravam a barra inteira.** "Soldado Raso de 1a Classe" espremia o resto do topo. O bloco do perfil ganhou largura maxima, e o que passa disso corta com reticencias em vez de mover o layout.
+
 **Encontrada a causa do travamento do jogo: um `ddraw.dll` de terceiros** na pasta `Bin32Release`, que e um hook de overlay Dear ImGui enfiado no meio das chamadas de video. Com ele, 5 de 7 aberturas em modo janela travavam; sem ele, 14 de 14 funcionaram nos dois modos.
 
 Duas correcoes que eu tinha feito caem junto, porque as medidas estavam contaminadas por esse hook: forcar tela cheia deixou de ser padrao (fica como contorno opcional em `abrirEmTelaCheia`), e os textos sobre limpar os ajustes salvos deixaram de prometer que aquilo resolve travamento.

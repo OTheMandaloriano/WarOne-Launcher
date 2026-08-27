@@ -1,8 +1,7 @@
 <Window x:Class="WarOne.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="WarOne" Width="560"
-        MinHeight="440" SizeToContent="Height"
+        Title="WarOne" Width="880" Height="560"
         WindowStyle="None" ResizeMode="NoResize"
         AllowsTransparency="True" Background="Transparent"
         WindowStartupLocation="CenterScreen"
@@ -32,17 +31,39 @@
             <Border Grid.Row="0" Background="{DynamicResource Superficie}"
                     BorderBrush="{DynamicResource Linha}" BorderThickness="0,0,0,1"
                     MouseLeftButtonDown="BarraDeTitulo_Arrastar">
+                <!-- Colunas, e não dois painéis sobrepostos: com nick e
+                     patente longos, o perfil crescia por cima do nome do
+                     servidor. Assim o título cede espaço e nada se
+                     atropela. -->
                 <Grid>
-                    <StackPanel Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal"
+                                Margin="16,0,8,0" VerticalAlignment="Center">
                         <Rectangle Width="3" Height="15" Fill="{DynamicResource Acento}"
                                    VerticalAlignment="Center"/>
                         <TextBlock x:Name="TituloServidor" Text="WarOne"
                                    FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold"
                                    Foreground="{DynamicResource Texto}"
-                                   VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                   VerticalAlignment="Center" Margin="10,0,0,0"
+                                   TextTrimming="CharacterEllipsis"/>
+
+                        <!-- Abas. Elas existem porque uma tela só não comporta
+                             notícias, ranking e o que ainda vem: empilhar tudo
+                             numa coluna é o que deixa um launcher confuso. -->
+                        <Button x:Name="AbaInicio" Style="{StaticResource BotaoAba}"
+                                Content="INÍCIO" Tag="inicio" Click="Aba_Click"
+                                Margin="28,0,0,0"/>
+                        <Button x:Name="AbaNoticias" Style="{StaticResource BotaoAba}"
+                                Content="NOTÍCIAS" Tag="noticias" Click="Aba_Click"/>
+                        <Button x:Name="AbaRanking" Style="{StaticResource BotaoAba}"
+                                Content="RANKING" Tag="ranking" Click="Aba_Click"/>
                     </StackPanel>
 
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
                         <!-- O perfil abre a conta e as configurações, como
                              na tela do concorrente. Só faz sentido aqui,
                              depois de autenticado. -->
@@ -59,11 +80,18 @@
                                     <Image x:Name="Avatar" Stretch="UniformToFill"/>
                                 </Border>
 
-                                <StackPanel VerticalAlignment="Center" Margin="0,0,9,0">
+                                <!-- Largura com teto: nomes de patente como
+                                     "Soldado Raso de 1ª Classe" empurravam a
+                                     barra inteira e espremiam o resto. Com
+                                     limite, o texto longo corta com
+                                     reticências e o layout não se mexe. -->
+                                <StackPanel VerticalAlignment="Center" Margin="0,0,9,0"
+                                            MaxWidth="190">
                                     <TextBlock x:Name="NomeDoJogador" Text="—"
                                                FontFamily="Segoe UI" FontSize="12" FontWeight="SemiBold"
                                                Foreground="{DynamicResource Texto}"
-                                               HorizontalAlignment="Right"/>
+                                               HorizontalAlignment="Right"
+                                               TextTrimming="CharacterEllipsis"/>
 
                                     <!-- Cargo. Só aparece para quem tem um, e o
                                          servidor é quem diz: são as contas que o
@@ -72,17 +100,19 @@
                                                FontFamily="Segoe UI" FontSize="9.5"
                                                Foreground="{DynamicResource Acento}"
                                                HorizontalAlignment="Right" Visibility="Collapsed"
-                                               Margin="0,1,0,0"/>
+                                               Margin="0,2,0,0"
+                                               TextTrimming="CharacterEllipsis"/>
 
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
-                                                Margin="0,1,0,0">
-                                        <Image x:Name="Insignia" Height="15" MaxWidth="22"
+                                                Margin="0,2,0,0">
+                                        <Image x:Name="Insignia" Height="14" MaxWidth="20"
                                                Stretch="Uniform" Visibility="Collapsed"
                                                Margin="0,0,5,0" VerticalAlignment="Center"/>
                                         <TextBlock x:Name="PatenteDoJogador" Text="conectado"
                                                    FontFamily="Segoe UI" FontSize="10"
-                                                   Foreground="{DynamicResource Acento}"
-                                                   VerticalAlignment="Center"/>
+                                                   Foreground="{DynamicResource TextoFraco}"
+                                                   VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis"/>
                                     </StackPanel>
                                 </StackPanel>
 
@@ -104,8 +134,18 @@
             <Border Grid.Row="1" Background="{DynamicResource Superficie}"
                     BorderBrush="{DynamicResource Linha}" BorderThickness="0,0,0,1"
                     Padding="20,14">
+                <!-- Duas colunas de verdade, e não dois painéis soltos num
+                     Grid. Sobrepostos, o saldo passava por cima do endereço
+                     do servidor quando os valores ficavam longos, e o
+                     último número saía cortado na borda. Com colunas, o
+                     endereço encolhe e o saldo fica inteiro. -->
                 <Grid>
-                    <StackPanel Orientation="Horizontal">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
                         <Ellipse x:Name="LuzStatus" Width="8" Height="8"
                                  Fill="{DynamicResource TextoFraco}" VerticalAlignment="Center"/>
                         <TextBlock x:Name="TextoStatus" Text="verificando"
@@ -115,75 +155,244 @@
                         <TextBlock x:Name="EnderecoServidor" Text="&#8212;"
                                    FontFamily="Consolas" FontSize="11"
                                    Foreground="{DynamicResource TextoFraco}"
-                                   VerticalAlignment="Center" Margin="14,0,0,0"/>
+                                   VerticalAlignment="Center" Margin="14,0,10,0"
+                                   TextTrimming="CharacterEllipsis"/>
                     </StackPanel>
 
-                    <!-- Saldo. Fica na barra de status, à direita, porque é
-                         informação do servidor como o resto dela. Só aparece
-                         quando a API responde; sem ela, a barra fica como
-                         sempre foi. Os valores vêm encurtados, e o exato
-                         aparece ao passar o mouse. -->
-                    <StackPanel x:Name="PainelMoedas" Orientation="Horizontal"
+                    <!-- Quantos estão jogando. Fica junto do estado do
+                         servidor, que é a informação da mesma natureza.
+                         Antes dividia canto com o saldo e os dois se
+                         atropelavam. -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal"
                                 HorizontalAlignment="Right" VerticalAlignment="Center"
-                                Visibility="Collapsed">
-                        <Image x:Name="IconeGp" Height="14" Width="14" Stretch="Uniform"
-                               Margin="0,0,5,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="ValorGp" Text="&#8212;"
-                                   FontFamily="Segoe UI" FontSize="11.5" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource Texto}"
-                                   VerticalAlignment="Center" Margin="0,0,16,0"/>
-
-                        <Image x:Name="IconeCash" Height="14" Width="14" Stretch="Uniform"
-                               Margin="0,0,5,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="ValorCash" Text="&#8212;"
-                                   FontFamily="Segoe UI" FontSize="11.5" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource Texto}"
-                                   VerticalAlignment="Center" Margin="0,0,16,0"/>
-
-                        <Image x:Name="IconeCoroa" Height="14" Width="14" Stretch="Uniform"
-                               Margin="0,0,5,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="ValorCoroa" Text="&#8212;"
-                                   FontFamily="Segoe UI" FontSize="11.5" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource Texto}"
+                                Margin="0,0,24,0">
+                        <Ellipse Width="4" Height="4" Fill="{DynamicResource TextoFraco}"
+                                 VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock x:Name="ContagemJogadores" Text=""
+                                   FontFamily="Segoe UI" FontSize="12"
+                                   Foreground="{DynamicResource TextoFraco}"
                                    VerticalAlignment="Center"/>
                     </StackPanel>
 
-                    <TextBlock x:Name="ContagemJogadores" Text=""
-                               HorizontalAlignment="Right" VerticalAlignment="Center"
-                               FontFamily="Segoe UI" FontSize="12"
-                               Foreground="{DynamicResource TextoFraco}"/>
+                    <!-- Saldo, à direita e com ícone legível. Só aparece
+                         quando a API responde; sem ela a barra fica como
+                         sempre foi. Os valores vêm encurtados, e o exato
+                         aparece ao passar o mouse. -->
+                    <StackPanel x:Name="PainelMoedas" Grid.Column="1"
+                                Orientation="Horizontal" VerticalAlignment="Center"
+                                Visibility="Collapsed">
+                        <Image x:Name="IconeGp" Height="18" Width="18" Stretch="Uniform"
+                               Margin="0,0,7,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="ValorGp" Text="&#8212;"
+                                   FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Texto}"
+                                   VerticalAlignment="Center" Margin="0,0,20,0"/>
+
+                        <Image x:Name="IconeCash" Height="18" Width="18" Stretch="Uniform"
+                               Margin="0,0,7,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="ValorCash" Text="&#8212;"
+                                   FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Texto}"
+                                   VerticalAlignment="Center" Margin="0,0,20,0"/>
+
+                        <Image x:Name="IconeCoroa" Height="18" Width="18" Stretch="Uniform"
+                               Margin="0,0,7,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="ValorCoroa" Text="&#8212;"
+                                   FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Texto}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
                 </Grid>
             </Border>
 
-            <!-- ========== novidades ========== -->
-            <StackPanel Grid.Row="2" Margin="20,20,20,20">
-                <TextBlock x:Name="RotuloNovidades" Text="NOVIDADES" Style="{StaticResource Rotulo}"/>
+            <!-- ========== conteúdo, uma aba por vez ========== -->
+            <Grid Grid.Row="2" Margin="24,20,24,16">
 
-                <Border Background="{DynamicResource SuperficieAlta}"
-                        BorderBrush="{DynamicResource Linha}" BorderThickness="1"
-                        CornerRadius="2" Padding="16,20" MinHeight="110">
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock x:Name="TituloNovidade" Text="Servidor no ar"
-                                   FontFamily="Segoe UI" FontSize="14" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource Texto}"
-                                   TextWrapping="Wrap"/>
-                        <TextBlock x:Name="TextoNovidade"
-                                   Text="Avisos e notas de atualização aparecem aqui quando o servidor passar a publicá-los."
-                                   FontFamily="Segoe UI" FontSize="12"
-                                   Foreground="{DynamicResource TextoFraco}"
-                                   TextWrapping="Wrap" Margin="0,8,0,0"/>
+                <!-- INÍCIO -->
+                <Grid x:Name="PainelInicio">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="{DynamicResource SuperficieAlta}"
+                            BorderBrush="{DynamicResource Linha}" BorderThickness="1"
+                            CornerRadius="3" Padding="26,22">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="RotuloNovidades" Text="NOVIDADES"
+                                       Style="{StaticResource Rotulo}" Margin="0,0,0,12"/>
+                            <TextBlock x:Name="TituloNovidade" Text="Servidor no ar"
+                                       FontFamily="Segoe UI" FontSize="20" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource Texto}" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="TextoNovidade"
+                                       Text="Avisos e notas de atualização aparecem aqui quando o servidor passar a publicá-los."
+                                       FontFamily="Segoe UI" FontSize="12.5"
+                                       Foreground="{DynamicResource TextoFraco}"
+                                       TextWrapping="Wrap" Margin="0,10,0,0" MaxWidth="560"
+                                       HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Três atalhos, como o launcher do concorrente faz.
+                         Cada um leva para onde a informação realmente está,
+                         em vez de repetir conteúdo aqui. -->
+                    <UniformGrid Grid.Row="1" Columns="3" Margin="0,16,0,0">
+                        <Button Style="{StaticResource CartaoAtalho}" Tag="noticias" Click="Aba_Click"
+                                Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="AVISOS" Style="{StaticResource RotuloCartao}"/>
+                                <TextBlock x:Name="CartaoNoticiasTitulo" Text="Notícias do servidor"
+                                           Style="{StaticResource TituloCartao}"/>
+                                <TextBlock x:Name="CartaoNoticiasSub" Text="Nenhum aviso publicado"
+                                           Style="{StaticResource SubCartao}"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource CartaoAtalho}" Tag="ranking" Click="Aba_Click"
+                                Margin="4,0,4,0">
+                            <StackPanel>
+                                <TextBlock Text="COMPETIÇÃO" Style="{StaticResource RotuloCartao}"/>
+                                <TextBlock x:Name="CartaoRankingTitulo" Text="Ranking de jogadores"
+                                           Style="{StaticResource TituloCartao}"/>
+                                <TextBlock x:Name="CartaoRankingSub" Text="Quem está na frente"
+                                           Style="{StaticResource SubCartao}"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource CartaoAtalho}" Click="Perfil_Click"
+                                Margin="8,0,0,0">
+                            <StackPanel>
+                                <TextBlock Text="CONTA" Style="{StaticResource RotuloCartao}"/>
+                                <TextBlock x:Name="CartaoContaTitulo" Text="Sua conta"
+                                           Style="{StaticResource TituloCartao}"/>
+                                <TextBlock x:Name="CartaoContaSub" Text="Perfil e configurações"
+                                           Style="{StaticResource SubCartao}"/>
+                            </StackPanel>
+                        </Button>
+                    </UniformGrid>
+                </Grid>
+
+                <!-- NOTÍCIAS -->
+                <Grid x:Name="PainelNoticias" Visibility="Collapsed">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ItemsControl x:Name="ListaNoticias">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{DynamicResource SuperficieAlta}"
+                                            BorderBrush="{DynamicResource Linha}" BorderThickness="1"
+                                            CornerRadius="3" Padding="18,15" Margin="0,0,0,10">
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Data}"
+                                                           FontFamily="Consolas" FontSize="11"
+                                                           Foreground="{DynamicResource TextoFraco}"
+                                                           VerticalAlignment="Center"/>
+                                                <Border Background="{DynamicResource Acento}"
+                                                        CornerRadius="2" Padding="6,1" Margin="10,0,0,0"
+                                                        Visibility="{Binding VisibilidadeDestaque}">
+                                                    <TextBlock Text="DESTAQUE" FontFamily="Segoe UI"
+                                                               FontSize="9" FontWeight="Bold"
+                                                               Foreground="{DynamicResource Fundo}"/>
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding Titulo}"
+                                                       FontFamily="Segoe UI" FontSize="14.5" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource Texto}"
+                                                       TextWrapping="Wrap" Margin="0,7,0,0"/>
+                                            <TextBlock Text="{Binding Texto}"
+                                                       FontFamily="Segoe UI" FontSize="12.5"
+                                                       Foreground="{DynamicResource TextoFraco}"
+                                                       TextWrapping="Wrap" Margin="0,5,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <TextBlock x:Name="AvisoSemNoticias"
+                               Text="Nenhum aviso publicado ainda."
+                               FontFamily="Segoe UI" FontSize="13"
+                               Foreground="{DynamicResource TextoFraco}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Visibility="Collapsed"/>
+                </Grid>
+
+                <!-- RANKING -->
+                <Grid x:Name="PainelRanking" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+                        <Button x:Name="AbaRankJogadores" Style="{StaticResource BotaoOpcaoAtivo}"
+                                Content="JOGADORES" Tag="jogadores" Click="Ranking_Click"
+                                Margin="0,0,8,0"/>
+                        <Button x:Name="AbaRankClas" Style="{StaticResource BotaoOpcao}"
+                                Content="CLÃS" Tag="clas" Click="Ranking_Click"/>
                     </StackPanel>
-                </Border>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl x:Name="ListaRanking">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{DynamicResource SuperficieAlta}"
+                                            BorderBrush="{DynamicResource Linha}" BorderThickness="1"
+                                            CornerRadius="2" Padding="14,10" Margin="0,0,0,6">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="42"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBlock Grid.Column="0" Text="{Binding Posicao}"
+                                                       FontFamily="Segoe UI" FontSize="15" FontWeight="Bold"
+                                                       Foreground="{DynamicResource Acento}"
+                                                       VerticalAlignment="Center"/>
+
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Nome}"
+                                                           FontFamily="Segoe UI" FontSize="13" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource Texto}"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Detalhe}"
+                                                           FontFamily="Segoe UI" FontSize="11"
+                                                           Foreground="{DynamicResource TextoFraco}"
+                                                           Margin="0,2,0,0"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+
+                                            <TextBlock Grid.Column="2" Text="{Binding Valor}"
+                                                       FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource TextoFraco}"
+                                                       VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <TextBlock x:Name="AvisoSemRanking" Grid.Row="1"
+                               Text="Ainda não há dados para mostrar."
+                               FontFamily="Segoe UI" FontSize="13"
+                               Foreground="{DynamicResource TextoFraco}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Visibility="Collapsed"/>
+                </Grid>
 
                 <Border x:Name="CaixaRecado" Visibility="Collapsed"
                         Background="{DynamicResource SuperficieAlta}"
                         BorderThickness="2,0,0,0" BorderBrush="{DynamicResource Perigo}"
-                        Padding="11,9" Margin="0,14,0,0" CornerRadius="2">
+                        Padding="12,10" CornerRadius="2"
+                        VerticalAlignment="Bottom" HorizontalAlignment="Stretch">
                     <TextBlock x:Name="TextoRecado" Text=""
                                FontFamily="Segoe UI" FontSize="12"
                                Foreground="{DynamicResource Texto}" TextWrapping="Wrap"/>
                 </Border>
-            </StackPanel>
+            </Grid>
 
             <!-- ========== ação ========== -->
             <Border Grid.Row="3" Background="{DynamicResource Superficie}"
@@ -197,16 +406,27 @@
 
                     <StackPanel Grid.Column="0" VerticalAlignment="Center">
                         <TextBlock x:Name="EstadoDoCliente" Text="Cliente pronto"
-                                   FontFamily="Segoe UI" FontSize="12" FontWeight="SemiBold"
+                                   FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold"
                                    Foreground="{DynamicResource Texto}"/>
                         <TextBlock x:Name="TextoVersao" Text="build 452"
                                    FontFamily="Segoe UI" FontSize="10.5"
                                    Foreground="{DynamicResource TextoFraco}" Margin="0,3,0,0"/>
                     </StackPanel>
 
-                    <Button x:Name="BotaoJogar" Grid.Column="1" Content="JOGAR"
-                            Style="{StaticResource BotaoJogar}" Width="190"
-                            Click="Jogar_Click" IsDefault="True"/>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <!-- Reparar. Está aqui e desligado de propósito: o
+                             botão só faz sentido com o manifesto de arquivos,
+                             que ainda não existe. Deixá-lo visível e
+                             explicando o que falta é mais honesto que
+                             esconder a função ou fingir que ela funciona. -->
+                        <Button x:Name="BotaoReparar" Content="REPARAR"
+                                Style="{StaticResource BotaoContorno}" Width="130" Height="46"
+                                Click="Reparar_Click" Margin="0,0,12,0"/>
+
+                        <Button x:Name="BotaoJogar" Content="JOGAR"
+                                Style="{StaticResource BotaoJogar}" Width="200"
+                                Click="Jogar_Click" IsDefault="True"/>
+                    </StackPanel>
                 </Grid>
             </Border>
 

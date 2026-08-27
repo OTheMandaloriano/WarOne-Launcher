@@ -52,6 +52,61 @@ public sealed class PerfilDoJogador
     [JsonPropertyName("aviso")]       public string? Aviso { get; set; }
 }
 
+/// <summary>Um aviso publicado pelo servidor.</summary>
+public sealed class Noticia
+{
+    [JsonPropertyName("data")]     public string Data { get; set; } = "";
+    [JsonPropertyName("titulo")]   public string Titulo { get; set; } = "";
+    [JsonPropertyName("texto")]    public string Texto { get; set; } = "";
+    [JsonPropertyName("destaque")] public bool Destaque { get; set; }
+
+    /// <summary>A tela usa isto direto, para não precisar de conversor.</summary>
+    [JsonIgnore]
+    public System.Windows.Visibility VisibilidadeDestaque =>
+        Destaque ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+}
+
+/// <summary>Uma posição do ranking, de jogador ou de clã.</summary>
+public sealed class LinhaDeRanking
+{
+    public int Posicao { get; set; }
+    public string Nome { get; set; } = "";
+    public string Detalhe { get; set; } = "";
+    public string Valor { get; set; } = "";
+}
+
+internal sealed class RespostaNoticias
+{
+    [JsonPropertyName("noticias")] public List<Noticia>? Noticias { get; set; }
+}
+
+internal sealed class JogadorDoRanking
+{
+    [JsonPropertyName("posicao")]     public int Posicao { get; set; }
+    [JsonPropertyName("nick")]        public string Nick { get; set; } = "";
+    [JsonPropertyName("experiencia")] public long Experiencia { get; set; }
+    [JsonPropertyName("patente")]     public int Patente { get; set; }
+    [JsonPropertyName("cla")]         public string Cla { get; set; } = "";
+}
+
+internal sealed class ClaDoRanking
+{
+    [JsonPropertyName("posicao")] public int Posicao { get; set; }
+    [JsonPropertyName("nome")]    public string Nome { get; set; } = "";
+    [JsonPropertyName("pontos")]  public long Pontos { get; set; }
+    [JsonPropertyName("membros")] public int Membros { get; set; }
+}
+
+internal sealed class RespostaRanking
+{
+    [JsonPropertyName("jogadores")] public List<JogadorDoRanking>? Jogadores { get; set; }
+}
+
+internal sealed class RespostaClas
+{
+    [JsonPropertyName("clas")] public List<ClaDoRanking>? Clas { get; set; }
+}
+
 /// <summary>
 /// Busca o perfil na API do servidor.
 ///
@@ -136,6 +191,86 @@ public static class PerfilDoServidor
             // perfil. Nada aqui pode impedir alguém de jogar.
             return null;
         }
+    }
+
+    /// <summary>
+    /// Monta o endereço em claro. Notícias e ranking não pedem senha,
+    /// então não precisam da porta cifrada: são os mesmos dados que
+    /// qualquer jogador já vê no lobby.
+    /// </summary>
+    private static string? EnderecoPublico(Configuracao config, string rota)
+    {
+        var bruto = (config.Api ?? "").Trim();
+        if (bruto.Length == 0) return null;
+
+        try
+        {
+            if (!bruto.Contains("://")) bruto = "http://" + bruto;
+            var uri = new Uri(bruto);
+            return $"{uri.Scheme}://{uri.Host}:{uri.Port}{rota}";
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private static async Task<T?> BuscarAsync<T>(Configuracao config, string rota,
+                                                 CancellationToken ct) where T : class
+    {
+        var endereco = EnderecoPublico(config, rota);
+        if (endereco is null) return null;
+
+        try
+        {
+            return await Cliente.GetFromJsonAsync<T>(endereco, ct).ConfigureAwait(false);
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    /// <summary>Os avisos publicados. Lista vazia quando não há nenhum.</summary>
+    public static async Task<List<Noticia>> NoticiasAsync(
+        Configuracao config, CancellationToken ct = default)
+    {
+        var r = await BuscarAsync<RespostaNoticias>(config, "/noticias", ct);
+        return r?.Noticias ?? new List<Noticia>();
+    }
+
+    /// <summary>O ranking de jogadores, já pronto para a tela.</summary>
+    public static async Task<List<LinhaDeRanking>> RankingDeJogadoresAsync(
+        Configuracao config, CancellationToken ct = default)
+    {
+        var r = await BuscarAsync<RespostaRanking>(config, "/ranking", ct);
+        if (r?.Jogadores is null) return new List<LinhaDeRanking>();
+
+        return r.Jogadores.Select(j => new LinhaDeRanking
+        {
+            Posicao = j.Posicao,
+            Nome = string.IsNullOrWhiteSpace(j.Nick) ? "—" : j.Nick,
+            Detalhe = string.IsNullOrWhiteSpace(j.Cla)
+                ? NomesDePatente.Descrever(j.Patente)
+                : $"{NomesDePatente.Descrever(j.Patente)}  ·  {j.Cla}",
+            Valor = $"{j.Experiencia:N0} XP",
+        }).ToList();
+    }
+
+    /// <summary>O ranking de clãs, já pronto para a tela.</summary>
+    public static async Task<List<LinhaDeRanking>> RankingDeClasAsync(
+        Configuracao config, CancellationToken ct = default)
+    {
+        var r = await BuscarAsync<RespostaClas>(config, "/clas", ct);
+        if (r?.Clas is null) return new List<LinhaDeRanking>();
+
+        return r.Clas.Select(c => new LinhaDeRanking
+        {
+            Posicao = c.Posicao,
+            Nome = string.IsNullOrWhiteSpace(c.Nome) ? "—" : c.Nome,
+            Detalhe = c.Membros == 1 ? "1 membro" : $"{c.Membros} membros",
+            Valor = $"{c.Pontos:N0} pts",
+        }).ToList();
     }
 
     /// <summary>

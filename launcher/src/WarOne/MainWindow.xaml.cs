@@ -16,6 +16,11 @@ public partial class MainWindow : Window
     private CancellationTokenSource? _consultaEmAndamento;
     private bool _ocupado;
 
+    private string _abaAtual = "inicio";
+    private bool _noticiasCarregadas;
+    private bool _rankingCarregado;
+    private bool _rankingDeClas;
+
     /// <summary>Verdadeiro quando a pessoa pediu para trocar de conta.</summary>
     public bool QuerTrocarConta { get; private set; }
 
@@ -50,10 +55,16 @@ public partial class MainWindow : Window
 
         AvisarSeJogoNaoEncontrado();
 
+        MostrarAba("inicio");
+
         // O que só o servidor sabe (nick, patente de verdade, saldo e
         // cargo) chega depois, sem segurar a tela. Sem API configurada
         // ou com ela fora do ar, nada disso aparece e o resto funciona.
         _ = CarregarPerfilDoServidorAsync();
+
+        // As notícias chegam já na abertura, porque o cartão da tela
+        // inicial mostra a mais recente: sem isso ele nasceria vazio.
+        _ = CarregarNoticiasAsync();
 
         _relogio = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(20) };
         _relogio.Tick += (_, _) => { if (!_ocupado) _ = AtualizarStatusAsync(); };
@@ -153,6 +164,96 @@ public partial class MainWindow : Window
 
         MostrarMoedas(doServidor.Moedas);
     }
+
+    // =====================================================================
+    //  Abas
+    // =====================================================================
+
+    /// <summary>
+    /// Troca de aba. Os cartões da tela inicial usam o mesmo caminho, com
+    /// a mesma marca no Tag, para não haver duas formas de navegar.
+    /// </summary>
+    private void Aba_Click(object sender, RoutedEventArgs e)
+    {
+        var alvo = (sender as FrameworkElement)?.Tag as string ?? "inicio";
+        MostrarAba(alvo);
+    }
+
+    private void MostrarAba(string aba)
+    {
+        _abaAtual = aba;
+
+        PainelInicio.Visibility   = aba == "inicio"   ? Visibility.Visible : Visibility.Collapsed;
+        PainelNoticias.Visibility = aba == "noticias" ? Visibility.Visible : Visibility.Collapsed;
+        PainelRanking.Visibility  = aba == "ranking"  ? Visibility.Visible : Visibility.Collapsed;
+
+        // O traço embaixo da aba aberta vem do Tag, lido pelo estilo.
+        AbaInicio.Tag   = aba == "inicio"   ? "ativa" : "inicio";
+        AbaNoticias.Tag = aba == "noticias" ? "ativa" : "noticias";
+        AbaRanking.Tag  = aba == "ranking"  ? "ativa" : "ranking";
+
+        // Carrega só quando a aba é aberta pela primeira vez: abrir o
+        // launcher não precisa buscar o que ninguém vai olhar.
+        if (aba == "noticias" && !_noticiasCarregadas) _ = CarregarNoticiasAsync();
+        if (aba == "ranking"  && !_rankingCarregado)   _ = CarregarRankingAsync(_rankingDeClas);
+    }
+
+    private void Ranking_Click(object sender, RoutedEventArgs e)
+    {
+        var alvo = (sender as FrameworkElement)?.Tag as string ?? "jogadores";
+        _rankingDeClas = alvo == "clas";
+
+        AbaRankJogadores.Style = (Style)FindResource(_rankingDeClas ? "BotaoOpcao" : "BotaoOpcaoAtivo");
+        AbaRankClas.Style      = (Style)FindResource(_rankingDeClas ? "BotaoOpcaoAtivo" : "BotaoOpcao");
+
+        _ = CarregarRankingAsync(_rankingDeClas);
+    }
+
+    private async Task CarregarNoticiasAsync()
+    {
+        var lista = await PerfilDoServidor.NoticiasAsync(_config);
+        _noticiasCarregadas = true;
+
+        ListaNoticias.ItemsSource = lista;
+        AvisoSemNoticias.Visibility = lista.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+
+        // O cartão da tela inicial mostra o aviso mais recente, para quem
+        // não for até a aba saber que existe algo novo.
+        var primeira = lista.FirstOrDefault();
+        if (primeira is not null)
+        {
+            CartaoNoticiasTitulo.Text = primeira.Titulo;
+            CartaoNoticiasSub.Text = lista.Count == 1
+                ? Idioma.T("painel.umAviso")
+                : string.Format(Idioma.T("painel.avisos"), lista.Count);
+            TituloNovidade.Text = primeira.Titulo;
+            TextoNovidade.Text = primeira.Texto;
+        }
+    }
+
+    private async Task CarregarRankingAsync(bool clas)
+    {
+        var lista = clas
+            ? await PerfilDoServidor.RankingDeClasAsync(_config)
+            : await PerfilDoServidor.RankingDeJogadoresAsync(_config);
+        _rankingCarregado = true;
+
+        ListaRanking.ItemsSource = lista;
+        AvisoSemRanking.Visibility = lista.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+
+        if (!clas && lista.Count > 0)
+            CartaoRankingSub.Text = string.Format(Idioma.T("painel.noRanking"), lista.Count);
+    }
+
+    /// <summary>
+    /// Reparar arquivos. Ainda não existe, e o botão diz isso.
+    ///
+    /// Esconder a função enquanto ela não existe faz o launcher parecer
+    /// menos capaz do que vai ser; deixá-la clicável sem fazer nada é pior
+    /// ainda. Mostrar e explicar o que falta é o meio-termo honesto.
+    /// </summary>
+    private void Reparar_Click(object sender, RoutedEventArgs e) =>
+        Recado(Idioma.T("principal.repararFalta"));
 
     /// <summary>
     /// Mostra o saldo na barra de status. Valores encurtados, porque três

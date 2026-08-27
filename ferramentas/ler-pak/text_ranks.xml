@@ -1,0 +1,855 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <Author>Alexander Vitsenko</Author>
+  <LastAuthor>Andrian</LastAuthor>
+  <Created>2015-04-14T14:19:37Z</Created>
+  <LastSaved>2015-08-20T15:27:30Z</LastSaved>
+  <Company>Crytek</Company>
+  <Version>12.00</Version>
+ </DocumentProperties>
+ <OfficeDocumentSettings xmlns="urn:schemas-microsoft-com:office:office">
+  <AllowPNG/>
+ </OfficeDocumentSettings>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>10680</WindowHeight>
+  <WindowWidth>16935</WindowWidth>
+  <WindowTopX>630</WindowTopX>
+  <WindowTopY>630</WindowTopY>
+  <RefModeR1C1/>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Calibri" x:CharSet="204" x:Family="Swiss" ss:Size="11"
+    ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s62" ss:Name="Normal 2">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Calibri" x:CharSet="204" x:Family="Swiss" ss:Size="11"
+    ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s63">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:CharSet="204" x:Family="Swiss" ss:Size="11"
+    ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s64">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:Family="Swiss" ss:Color="#FFFFFF" ss:Bold="1"/>
+   <Interior ss:Color="#666699" ss:Pattern="Solid"/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s65">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:Family="Swiss" ss:Color="#FFFFFF" ss:Bold="1"/>
+   <Interior ss:Color="#666699" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s66">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:Family="Swiss" ss:Color="#FFFFFF" ss:Bold="1"/>
+   <Interior ss:Color="#666699" ss:Pattern="Solid"/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s67">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders/>
+   <Font ss:FontName="Calibri" x:CharSet="204" x:Family="Swiss" ss:Size="11"
+    ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s68">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:Family="Swiss" ss:Color="#FFFFFF" ss:Bold="1"/>
+   <Interior ss:Color="#666699" ss:Pattern="Solid"/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s69">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:Family="Swiss" ss:Color="#FFFFFF" ss:Bold="1"/>
+   <Interior ss:Color="#666699" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s70">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:Family="Swiss" ss:Color="#FFFFFF" ss:Bold="1"/>
+   <Interior ss:Color="#666699" ss:Pattern="Solid"/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s71">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:CharSet="204" x:Family="Swiss" ss:Size="11"
+    ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s72">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#FFCC00" ss:Pattern="Solid"/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s73">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:CharSet="204" x:Family="Swiss" ss:Size="11"
+    ss:Color="#000000"/>
+   <Interior ss:Color="#FFCC00" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s74">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:CharSet="204" x:Family="Swiss" ss:Size="11"
+    ss:Color="#000000"/>
+   <Interior ss:Color="#FFCC00" ss:Pattern="Solid"/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s75">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s76">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"
+     ss:Color="#000000"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#FF0000"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s77">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior ss:Color="#3366FF" ss:Pattern="Solid"/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s78">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders/>
+   <Font ss:FontName="Calibri" x:CharSet="204" x:Family="Swiss" ss:Size="11"
+    ss:Color="#000000"/>
+   <Interior ss:Color="#3366FF" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="@"/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s79">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders/>
+   <Font ss:FontName="Calibri" x:CharSet="204" x:Family="Swiss" ss:Size="11"
+    ss:Color="#000000"/>
+   <Interior ss:Color="#3366FF" ss:Pattern="Solid"/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s80">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders/>
+   <Font ss:FontName="Calibri" x:CharSet="204" x:Family="Swiss" ss:Size="11"
+    ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s81">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders/>
+   <Font ss:FontName="Calibri" x:CharSet="204" x:Family="Swiss" ss:Size="11"
+    ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat ss:Format="@"/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s82">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial Black" x:CharSet="204" x:Family="Swiss" ss:Italic="1"/>
+   <Interior ss:Color="#00B0F0" ss:Pattern="Solid"/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s83">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s84">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s85">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s86">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:Family="Swiss"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s87">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:CharSet="204" x:Family="Swiss" ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat ss:Format="@"/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s89" ss:Parent="s62">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:Family="Swiss"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s90" ss:Parent="s62">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders/>
+   <Font ss:FontName="Calibri" x:CharSet="204" x:Family="Swiss" ss:Size="11"
+    ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat ss:Format="@"/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s91">
+   <Interior ss:Color="#E6B8B7" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s92">
+   <Interior ss:Color="#D8E4BC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s93" ss:Parent="s62">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders/>
+   <Font ss:FontName="Arial" x:Family="Swiss"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s94" ss:Parent="s62">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders/>
+   <Font ss:FontName="Calibri" x:CharSet="204" x:Family="Swiss" ss:Size="11"
+    ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="Sheet1">
+  <Table ss:ExpandedColumnCount="5" ss:ExpandedRowCount="82" x:FullColumns="1"
+   x:FullRows="1" ss:DefaultRowHeight="15">
+   <Column ss:Index="2" ss:AutoFitWidth="0" ss:Width="115.5"/>
+   <Column ss:AutoFitWidth="0" ss:Width="149.25"/>
+   <Column ss:AutoFitWidth="0" ss:Width="184.5"/>
+   <Column ss:AutoFitWidth="0" ss:Width="141"/>
+   <Row ss:AutoFitHeight="0" ss:Height="38.25">
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s64"><Data ss:Type="String">AUDIO_FILENAME</Data></Cell>
+    <Cell ss:StyleID="s65"><Data ss:Type="String">ENGLISH DIALOGUE</Data></Cell>
+    <Cell ss:StyleID="s66"><Data ss:Type="String">Your Translation</Data></Cell>
+    <Cell ss:StyleID="s67"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s63"/>
+    <Cell ss:StyleID="s68"/>
+    <Cell ss:StyleID="s69"/>
+    <Cell ss:StyleID="s70"/>
+    <Cell ss:StyleID="s67"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s71"/>
+    <Cell ss:StyleID="s72"/>
+    <Cell ss:StyleID="s73"/>
+    <Cell ss:StyleID="s74"/>
+    <Cell ss:StyleID="s75"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s77"/>
+    <Cell ss:StyleID="s78"/>
+    <Cell ss:StyleID="s79"/>
+    <Cell ss:StyleID="s80"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s80"/>
+    <Cell ss:StyleID="s81"/>
+    <Cell ss:StyleID="s81"/>
+    <Cell ss:StyleID="s80"/>
+    <Cell ss:StyleID="s80"/>
+   </Row>
+   <Row ss:AutoFitHeight="0" ss:Height="15.75">
+    <Cell ss:Index="2" ss:StyleID="s82"><Data ss:Type="String">Ranks</Data></Cell>
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s80"/>
+    <Cell ss:StyleID="s80"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_1</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Recruit</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Trainee</Data></Cell>
+    <Cell ss:StyleID="s80"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_2</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Cadet Junior</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Cadete Júnior</Data></Cell>
+    <Cell ss:StyleID="s80"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_3</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Cadet</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Cadete</Data></Cell>
+    <Cell ss:StyleID="s80"/>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_4</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Cadet Senior</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Cadete Sênior</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_5</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Cadet 1st Class</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Cadete de 1ª Classe</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_6</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Soldier</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Recruta</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_7</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Private Basic</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Soldado</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_8</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Private 2nd class</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Soldado Raso de 2º Classe</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_9</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Private</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Soldado Raso</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_10</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Private 1st Class</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Soldado Raso de 1ª Classe</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_11</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Specialist</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Especialista</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_12</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Gunnery Specialist</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Especialista de Artilharia</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_13</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Technical Specialist</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Especialista Técnico</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_14</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Specialist 1st Class</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Especialista de 1ª Classe</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_15</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Ranger</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Patrulheiro</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_16</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Lance Corporal</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Soldado EP</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_17</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Corporal</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Cabo</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_18</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Fireteam Leader</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Líder de Tiro</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_19</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Sergant 3rd Class</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Sargento de 3ª Classe</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_20</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Sergant 2nd Class</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Sargento de 2ª Classe</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_21</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Sergant</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Sargento</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_22</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Sergant 1st class</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Sargento de 1ª Classe</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_23</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Stuff Sergant</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Sargento de Apoio</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_24</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Gunnery Sergant</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Sargento de Artilharia</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_25</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Master Sergant</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Sargento Mestre</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_26</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">First Sergant</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Primeiro Sargento</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_27</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Command Sergant</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Sargento Comandante</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_28</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Master Gunnery Sergant</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Sargento de Artilharia Mestre</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_29</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Sergant Mayor</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Sargento Maior</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_30</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Company Sergant</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Sargento de Companhia</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_31</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Warrant Officer Candidate</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Candidato a Sargento-Oficial</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_32</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Warrant Officer</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Sargento-Oficial</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_33</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Chief Warrant Officer</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Sargento-Oficial Chefe</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_34</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Chief Warrant Officer 1st Class</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Sargento-Oficial Chefe de 1ª Classe</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_35</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Master Warrant Officer</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Sargento-Oficial Mestre</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_36</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Quartermaster</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Intendente</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_37</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Officer Cadet Junior</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Cadete-Oficial Júnior</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_38</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Officer Cadet Senior</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Cadete-Oficial Sênior</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_39</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Ensign</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Aspirante</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_40</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Second Lieutenant</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Segundo Tenente</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_41</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">First Lieutenant</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Primeiro Tenente</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_42</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Sub-lieutenant</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Subtenente</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_43</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Lieutenant</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Tenente</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_44</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Lieutenant Colonel</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Tenente-Coronel</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_45</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Captain Lieutenant</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Tenente-Capitão</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_46</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Captain</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Capitão</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_47</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Captain 1</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Capitão 1</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_48</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Captain 2</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Capitão 2</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_49</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Captain 3</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Capitão 3</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_50</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Colonel</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Coronel</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_51</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Brigadier</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Brigadeiro</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_52</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Field Marshal</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Marechal de Campo</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_53</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Commander</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Comandante</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_54</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">High Commander</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Alto-Comandante</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_55</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Suprime Commander</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Supremo Comandante</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_56</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Major General</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Major-General</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_57</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">Lieutenant General</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Tenente-General</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_58</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">General-Field Marshal</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">General-Marechal de Campo</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_59</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">SF Second Lieutenant</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Segundo Tenente SF</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s84"><Data ss:Type="String">ui_rank_60</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">SF First Lieutenant</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Primeiro Tenente SF</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s86"><Data ss:Type="String">ui_rank_61</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">SF Sub-lieutenant</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Subtenente SF</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s86"><Data ss:Type="String">ui_rank_62</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">SF Lieutenant</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Tenente SF</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s86"><Data ss:Type="String">ui_rank_63</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">SF Lieutenant Colonel</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Tenente-Coronel SF</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s86"><Data ss:Type="String">ui_rank_64</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">SF Captain Lieutenant</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Tenente-Capitão SF</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s86"><Data ss:Type="String">ui_rank_65</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">SF Captain</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Capitão SF</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s86"><Data ss:Type="String">ui_rank_66</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">SF Captain 1</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Capitão 1 SF</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s86"><Data ss:Type="String">ui_rank_67</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">SF Captain 2</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Capitão 2 SF</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s86"><Data ss:Type="String">ui_rank_68</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">SF Captain 3</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Capitão 3 SF</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s86"><Data ss:Type="String">ui_rank_69</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">SF Colonel</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Coronel SF</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s86"><Data ss:Type="String">ui_rank_70</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">Warface</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Warface</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s86"><Data ss:Type="String">ui_rank_71</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">Morrigan</Data></Cell>
+    <Cell ss:StyleID="s83"><Data ss:Type="String">Morrigan</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s86"><Data ss:Type="String">ui_rank_72</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">Odin</Data></Cell>
+    <Cell ss:StyleID="s87"><Data ss:Type="String">Odin</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s89"><Data ss:Type="String">ui_rank_73</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">Mars</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">Mars</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s91"><Data ss:Type="String">MOD</Data></Cell>
+    <Cell ss:StyleID="s89"><Data ss:Type="String">ui_rank_74</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">Aphine</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="String">Athena</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:StyleID="s92"><Data ss:Type="String">NEW</Data></Cell>
+    <Cell ss:StyleID="s93"><Data ss:Type="String">ui_rank_75</Data></Cell>
+    <Cell ss:StyleID="s94"><Data ss:Type="String">Ashur</Data></Cell>
+    <Cell ss:StyleID="s94"><Data ss:Type="String">Ashur</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="0">
+    <Cell ss:Index="2" ss:StyleID="s93"><Data ss:Type="String">ui_rank_76</Data></Cell>
+    <Cell ss:StyleID="s94"><Data ss:Type="String">Indra</Data></Cell>
+    <Cell ss:StyleID="s94"><Data ss:Type="String">Indra</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Header x:Margin="0.3"/>
+    <Footer x:Margin="0.3"/>
+    <PageMargins x:Bottom="0.75" x:Left="0.7" x:Right="0.7" x:Top="0.75"/>
+   </PageSetup>
+   <Unsynced/>
+   <Selected/>
+   <TopRowVisible>66</TopRowVisible>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+     <ActiveRow>81</ActiveRow>
+     <ActiveCol>3</ActiveCol>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+ <Worksheet ss:Name="Sheet2">
+  <Table ss:ExpandedColumnCount="1" ss:ExpandedRowCount="1" x:FullColumns="1"
+   x:FullRows="1" ss:DefaultRowHeight="15">
+   <Row ss:AutoFitHeight="0"/>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Header x:Margin="0.3"/>
+    <Footer x:Margin="0.3"/>
+    <PageMargins x:Bottom="0.75" x:Left="0.7" x:Right="0.7" x:Top="0.75"/>
+   </PageSetup>
+   <Unsynced/>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+ <Worksheet ss:Name="Sheet3">
+  <Table ss:ExpandedColumnCount="1" ss:ExpandedRowCount="1" x:FullColumns="1"
+   x:FullRows="1" ss:DefaultRowHeight="15">
+   <Row ss:AutoFitHeight="0"/>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Header x:Margin="0.3"/>
+    <Footer x:Margin="0.3"/>
+    <PageMargins x:Bottom="0.75" x:Left="0.7" x:Right="0.7" x:Top="0.75"/>
+   </PageSetup>
+   <Unsynced/>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

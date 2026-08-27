@@ -232,6 +232,66 @@ async function perfilDe(login) {
     }
 }
 
+// ---------------------------------------------------------------------
+//  Rankings
+//
+//  Sao publicos de proposito: o proprio jogo mostra nick e patente de
+//  qualquer um no lobby. Saldo nao entra aqui, e por isso estas rotas
+//  nao exigem senha.
+// ---------------------------------------------------------------------
+async function rankingDeJogadores(quantos) {
+    let cliente = null;
+    try {
+        cliente = await MongoClient.connect(MONGO, { serverSelectionTimeoutMS: 3000 });
+        const perfis = await cliente.db("warface").collection("profiles")
+            .find({}, { projection: { nick: 1, experience: 1, clan_name: 1 } })
+            .sort({ experience: -1 })
+            .limit(quantos)
+            .toArray();
+
+        return perfis.map(function (p, i) {
+            const exp = Number(p.experience) || 0;
+            const patente = patentePorExperiencia(exp);
+            return {
+                posicao: i + 1,
+                nick: p.nick || "",
+                experiencia: exp,
+                patente: patente ? patente.numero : 0,
+                cla: p.clan_name || "",
+            };
+        });
+    } catch (e) {
+        return null;
+    } finally {
+        if (cliente) { try { await cliente.close(); } catch (e) {} }
+    }
+}
+
+async function rankingDeClas(quantos) {
+    let cliente = null;
+    try {
+        cliente = await MongoClient.connect(MONGO, { serverSelectionTimeoutMS: 3000 });
+        const clas = await cliente.db("warface").collection("clans")
+            .find({}, { projection: { name: 1, clanPoints: 1, members: 1 } })
+            .sort({ clanPoints: -1 })
+            .limit(quantos)
+            .toArray();
+
+        return clas.map(function (c, i) {
+            return {
+                posicao: i + 1,
+                nome: c.name || "",
+                pontos: Number(c.clanPoints) || 0,
+                membros: Array.isArray(c.members) ? c.members.length : 0,
+            };
+        });
+    } catch (e) {
+        return null;
+    } finally {
+        if (cliente) { try { await cliente.close(); } catch (e) {} }
+    }
+}
+
 // Perfis criados: quantas contas chegaram a criar personagem. Nem toda
 // conta tem perfil, porque o perfil nasce dentro do jogo e nao no
 // cadastro.
@@ -271,6 +331,10 @@ const online   = criarCache(5, lerOnline);
 const contas   = criarCache(30, async function () { return contarContas(); });
 const perfis   = criarCache(30, contarPerfis);
 const noticias = criarCache(15, async function () { return lerNoticias(); });
+// O ranking muda devagar e e consultado por todo launcher aberto, entao
+// meio minuto de cache poupa muita consulta sem ninguem notar atraso.
+const ranking  = criarCache(30, async function () { return rankingDeJogadores(20); });
+const clas     = criarCache(60, async function () { return rankingDeClas(20); });
 const servicos = criarCache(10, async function () {
     return {
         login: await portaResponde("127.0.0.1", 5222),
@@ -361,6 +425,8 @@ async function tratar(req, res, cifrada) {
         if (rota === "/online")   { return responder(res, 200, { online: await online() }); }
         if (rota === "/contas")   { return responder(res, 200, { contas: await contas(), perfis: await perfis() }); }
         if (rota === "/noticias") { return responder(res, 200, { noticias: await noticias() }); }
+        if (rota === "/ranking")  { return responder(res, 200, { jogadores: await ranking() }); }
+        if (rota === "/clas")     { return responder(res, 200, { clas: await clas() }); }
         return responder(res, 404, { erro: "rota desconhecida" });
     } catch (e) {
         // Um erro aqui nunca deve derrubar a API nem vazar caminho de

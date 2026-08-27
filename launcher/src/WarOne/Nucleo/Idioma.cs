@@ -142,6 +142,10 @@ public static class Idioma
         ["perfil.semPerfil"]       = "Personagem ainda não criado",
         ["perfil.conectado"]       = "conectado",
         ["perfil.administrador"]   = "Administrador do servidor",
+        ["painel.umAviso"]         = "1 aviso publicado",
+        ["painel.avisos"]          = "{0} avisos publicados",
+        ["painel.noRanking"]       = "{0} jogadores no ranking",
+        ["principal.repararFalta"] = "Reparar arquivos ainda não está pronto. Falta o servidor publicar a lista de arquivos do jogo, e sem ela não há como saber o que conferir.",
         ["perfil.progresso"]       = "{0}% do caminho para a patente {1}. Faltam {2:N0} de experiência.",
     };
 
@@ -234,6 +238,10 @@ public static class Idioma
         ["perfil.semPerfil"]       = "Character not created yet",
         ["perfil.conectado"]       = "signed in",
         ["perfil.administrador"]   = "Server administrator",
+        ["painel.umAviso"]         = "1 notice published",
+        ["painel.avisos"]          = "{0} notices published",
+        ["painel.noRanking"]       = "{0} players ranked",
+        ["principal.repararFalta"] = "Repairing files is not ready yet. The server still has to publish the game file list, and without it there is nothing to check against.",
         ["perfil.progresso"]       = "{0}% of the way to rank {1}. {2:N0} experience to go.",
     };
 }
