@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using WarOne.Nucleo;
@@ -19,11 +20,27 @@ public partial class MainWindow : Window
     private string _abaAtual = "inicio";
     private bool _noticiasCarregadas;
     private bool _rankingCarregado;
-    private bool _rankingDeClas;
+
+    /// <summary>Quantas linhas cabem numa página do ranking.</summary>
+    private const int PorPagina = 8;
+
+    private List<Noticia> _noticias = new();
+    private List<FiltroDeNoticia> _filtros = new();
+    private string _filtroAtual = "";
+
+    private List<LinhaDeRanking> _jogadores = new();
+    private List<LinhaDeRanking> _clas = new();
+    private int _paginaJogadores;
+    private int _paginaClas;
 
     private List<Noticia> _banners = new();
     private int _banner;
     private System.Windows.Threading.DispatcherTimer? _giroDeBanner;
+
+    /// <summary>Quanto cada banner fica no ar, em milissegundos.</summary>
+    private const int DuracaoDoBanner = 8000;
+    private int _decorrido;
+    private bool _mouseNoCarrossel;
 
     private Manifesto? _manifesto;
     private IReadOnlyList<Divergencia> _divergencias = Array.Empty<Divergencia>();
@@ -111,6 +128,12 @@ public partial class MainWindow : Window
         // estiver no ar, e sobrescrever na troca de idioma apagaria a
         // notícia por cima do texto de exemplo.
         EstadoDoCliente.Text = Idioma.T("principal.clientePronto");
+
+        TituloRankJogadores.Text = Idioma.T("ranking.jogadores");
+        TituloRankClas.Text = Idioma.T("ranking.clas");
+        DicaBuscaNoticias.Text = Idioma.T("noticias.buscar");
+        DicaBuscaJogadores.Text = Idioma.T("ranking.buscarJogador");
+        DicaBuscaClas.Text = Idioma.T("ranking.buscarCla");
         TituloAbrindo.Text = Idioma.T("principal.abrindoTitulo");
         DetalheAbrindo.Text = Idioma.T("principal.abrindoDetalhe");
         TextoVersao.Text = string.Format(Idioma.T("rodape.build"), AbreviarVersao(_config.VersaoDoJogo));
@@ -227,44 +250,9 @@ public partial class MainWindow : Window
         // Carrega só quando a aba é aberta pela primeira vez: abrir o
         // launcher não precisa buscar o que ninguém vai olhar.
         if (aba == "noticias" && !_noticiasCarregadas) _ = CarregarNoticiasAsync();
-        if (aba == "ranking"  && !_rankingCarregado)   _ = CarregarRankingAsync(_rankingDeClas);
+        if (aba == "ranking"  && !_rankingCarregado)   _ = CarregarRankingAsync();
     }
 
-    private void Ranking_Click(object sender, RoutedEventArgs e)
-    {
-        var alvo = (sender as FrameworkElement)?.Tag as string ?? "jogadores";
-        _rankingDeClas = alvo == "clas";
-
-        AbaRankJogadores.Style = (Style)FindResource(_rankingDeClas ? "BotaoOpcao" : "BotaoOpcaoAtivo");
-        AbaRankClas.Style      = (Style)FindResource(_rankingDeClas ? "BotaoOpcaoAtivo" : "BotaoOpcao");
-
-        _ = CarregarRankingAsync(_rankingDeClas);
-    }
-
-    private async Task CarregarNoticiasAsync()
-    {
-        var lista = await PerfilDoServidor.NoticiasAsync(_config);
-        _noticiasCarregadas = true;
-
-        ListaNoticias.ItemsSource = lista;
-        AvisoSemNoticias.Visibility = lista.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-
-        // Os avisos e os banners do topo são a mesma lista. Ver o
-        // comentário na classe Noticia sobre por que não são duas.
-        MontarBanners(lista);
-    }
-
-    private async Task CarregarRankingAsync(bool clas)
-    {
-        var lista = clas
-            ? await PerfilDoServidor.RankingDeClasAsync(_config)
-            : await PerfilDoServidor.RankingDeJogadoresAsync(_config);
-        _rankingCarregado = true;
-
-        ListaRanking.ItemsSource = lista;
-        AvisoSemRanking.Visibility = lista.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-
-    }
 
     // =================================================================
     //  Banners
@@ -294,13 +282,35 @@ public partial class MainWindow : Window
         // só faria a tela piscar de tempos em tempos.
         if (_banners.Count > 1 && _giroDeBanner is null)
         {
+            // Um passo a cada 60 ms, e não um salto a cada oito segundos.
+            // O passo curto é o que faz a barrinha do cartão andar de
+            // verdade; com o salto, ela só existiria como cheia ou vazia.
             _giroDeBanner = new System.Windows.Threading.DispatcherTimer
             {
-                Interval = TimeSpan.FromSeconds(8)
+                Interval = TimeSpan.FromMilliseconds(60)
             };
-            _giroDeBanner.Tick += (_, _) => MostrarBanner((_banner + 1) % _banners.Count);
+            _giroDeBanner.Tick += PassoDoCarrossel;
             _giroDeBanner.Start();
         }
+    }
+
+    /// <summary>
+    /// Um passo do carrossel.
+    ///
+    /// <para>Com o mouse em cima de um cartão, o tempo para de correr. Não
+    /// é gentileza: o mouse ali significa que alguém está lendo aquilo, e
+    /// trocar o conteúdo debaixo de quem está lendo é a diferença entre um
+    /// carrossel e uma tela que se mexe sozinha.</para>
+    /// </summary>
+    private void PassoDoCarrossel(object? sender, EventArgs e)
+    {
+        if (_mouseNoCarrossel || _banners.Count == 0) return;
+
+        _decorrido += 60;
+        _banners[_banner].Andamento = Math.Min(100, _decorrido * 100.0 / DuracaoDoBanner);
+
+        if (_decorrido >= DuracaoDoBanner)
+            MostrarBanner((_banner + 1) % _banners.Count);
     }
 
     private List<Noticia> BannersPadrao() => new()
@@ -366,8 +376,15 @@ public partial class MainWindow : Window
         if (_banners.Count == 0) return;
         _banner = Math.Clamp(indice, 0, _banners.Count - 1);
 
+        _decorrido = 0;
         for (var i = 0; i < _banners.Count; i++)
+        {
             _banners[i].Ativo = i == _banner;
+
+            // A barrinha do banner que sai volta a zero. Deixá-la cheia
+            // faria três cartões parecerem todos no fim do tempo deles.
+            _banners[i].Andamento = 0;
+        }
 
         var atual = _banners[_banner];
         RotuloNovidades.Text = atual.Etiqueta;
@@ -391,15 +408,19 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Clique num cartão. Além de trocar o banner, <b>para a rotação de
-    /// vez</b>: quem escolheu o que ler não deve ter a leitura trocada
-    /// embaixo do dedo oito segundos depois.
+    /// Clique num cartão: mostra aquele banner e reinicia o relógio.
+    ///
+    /// <para>Não para o carrossel de vez. Com o mouse em cima o tempo já
+    /// fica parado, então quem clicou continua com o tempo dele enquanto
+    /// estiver ali; ao tirar o mouse, o giro volta do começo daquele
+    /// banner.</para>
     /// </summary>
+    private void Banner_Entrou(object sender, MouseEventArgs e) => _mouseNoCarrossel = true;
+
+    private void Banner_Saiu(object sender, MouseEventArgs e) => _mouseNoCarrossel = false;
+
     private void Banner_Click(object sender, RoutedEventArgs e)
     {
-        _giroDeBanner?.Stop();
-        _giroDeBanner = null;
-
         if (sender is FrameworkElement elemento && elemento.DataContext is Noticia escolhida)
         {
             var indice = _banners.IndexOf(escolhida);
@@ -446,8 +467,256 @@ public partial class MainWindow : Window
     }
 
     // =================================================================
-    //  Verificação dos arquivos
+    //  Notícias
     // =================================================================
+
+    /// <summary>Um filtro de categoria, com o estado que a tela observa.</summary>
+    private sealed class FiltroDeNoticia : System.ComponentModel.INotifyPropertyChanged
+    {
+        public string Chave { get; init; } = "";
+        public string Rotulo { get; init; } = "";
+
+        private bool _ativo;
+        public bool Ativo
+        {
+            get => _ativo;
+            set
+            {
+                if (_ativo == value) return;
+                _ativo = value;
+                PropertyChanged?.Invoke(this,
+                    new System.ComponentModel.PropertyChangedEventArgs(nameof(Ativo)));
+            }
+        }
+
+        public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
+    }
+
+    private async Task CarregarNoticiasAsync()
+    {
+        _noticias = await PerfilDoServidor.NoticiasAsync(_config);
+        _noticiasCarregadas = true;
+
+        MontarFiltros();
+        AplicarFiltroDeNoticias();
+
+        // Os avisos e os banners do topo são a mesma lista. Ver o
+        // comentário na classe Noticia sobre por que não são duas.
+        MontarBanners(_noticias);
+    }
+
+    /// <summary>
+    /// Monta os botões de filtro a partir das categorias que existem.
+    ///
+    /// <para>Uma lista fixa mostraria "EVENTOS" num servidor que nunca
+    /// publicou um evento, e o botão que não filtra nada é pior que a
+    /// ausência dele: a pessoa clica, a lista não muda, e ela conclui que
+    /// o filtro está quebrado.</para>
+    ///
+    /// <para>Com uma categoria só, nem os filtros aparecem: escolher entre
+    /// "tudo" e a única categoria que existe é escolher entre a mesma
+    /// coisa duas vezes.</para>
+    /// </summary>
+    private void MontarFiltros()
+    {
+        var categorias = _noticias
+            .Select(n => n.Etiqueta)
+            .Where(e => !string.IsNullOrWhiteSpace(e))
+            .Distinct()
+            .OrderBy(e => e)
+            .ToList();
+
+        if (categorias.Count <= 1)
+        {
+            FiltrosDeNoticia.ItemsSource = null;
+            _filtros.Clear();
+            _filtroAtual = "";
+            return;
+        }
+
+        _filtros = new List<FiltroDeNoticia>
+        {
+            new() { Chave = "", Rotulo = Idioma.T("noticias.todas"), Ativo = true }
+        };
+        _filtros.AddRange(categorias.Select(cat => new FiltroDeNoticia
+        {
+            Chave = cat,
+            Rotulo = cat,
+        }));
+
+        _filtroAtual = "";
+        FiltrosDeNoticia.ItemsSource = _filtros;
+    }
+
+    private void FiltroDeNoticia_Click(object sender, RoutedEventArgs e)
+    {
+        _filtroAtual = (sender as FrameworkElement)?.Tag as string ?? "";
+        foreach (var f in _filtros) f.Ativo = f.Chave == _filtroAtual;
+        AplicarFiltroDeNoticias();
+    }
+
+    private void BuscaNoticias_Mudou(object sender, TextChangedEventArgs e)
+    {
+        DicaBuscaNoticias.Visibility = BuscaNoticias.Text.Length == 0
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+        AplicarFiltroDeNoticias();
+    }
+
+    /// <summary>
+    /// Aplica busca e filtro juntos.
+    ///
+    /// <para>A busca olha título e texto. Só o título seria pouco: quem
+    /// procura "hangar" lembra do assunto do aviso, e não das palavras
+    /// exatas da manchete.</para>
+    /// </summary>
+    private void AplicarFiltroDeNoticias()
+    {
+        var termo = BuscaNoticias.Text.Trim();
+        var visiveis = _noticias.AsEnumerable();
+
+        if (_filtroAtual.Length > 0)
+            visiveis = visiveis.Where(n => n.Etiqueta == _filtroAtual);
+
+        if (termo.Length > 0)
+            visiveis = visiveis.Where(n =>
+                n.Titulo.Contains(termo, StringComparison.OrdinalIgnoreCase) ||
+                n.Texto.Contains(termo, StringComparison.OrdinalIgnoreCase));
+
+        var lista = visiveis.ToList();
+        ListaNoticias.ItemsSource = lista;
+
+        AvisoSemNoticias.Visibility = lista.Count == 0
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+
+        // A mensagem do vazio diz qual dos dois vazios é. "Nenhum aviso
+        // publicado" num servidor cheio de avisos, só porque a busca não
+        // achou nada, manda a pessoa procurar defeito no servidor.
+        AvisoSemNoticias.Text = _noticias.Count == 0
+            ? Idioma.T("noticias.nenhuma")
+            : Idioma.T("noticias.nadaEncontrado");
+    }
+
+    // =================================================================
+    //  Ranking
+    // =================================================================
+
+    private async Task CarregarRankingAsync()
+    {
+        _rankingCarregado = true;
+
+        // As duas listas juntas, porque as duas caixas aparecem juntas.
+        // Carregar sob demanda faria uma delas nascer vazia toda vez que a
+        // aba fosse aberta.
+        var jogadores = PerfilDoServidor.RankingDeJogadoresAsync(_config);
+        var clas = PerfilDoServidor.RankingDeClasAsync(_config);
+        await Task.WhenAll(jogadores, clas);
+
+        _jogadores = jogadores.Result;
+        _clas = clas.Result;
+
+        TextoContadorJogadores.Text = _jogadores.Count.ToString();
+        TextoContadorClas.Text = _clas.Count.ToString();
+
+        _paginaJogadores = 0;
+        _paginaClas = 0;
+        MostrarJogadores();
+        MostrarClas();
+    }
+
+    private void BuscaRanking_Mudou(object sender, TextChangedEventArgs e)
+    {
+        // Uma busca reinicia a paginação. Sem isso, procurar algo estando
+        // na página três mostraria uma lista vazia com "3 / 1" embaixo.
+        if (ReferenceEquals(sender, BuscaJogadores))
+        {
+            DicaBuscaJogadores.Visibility = BuscaJogadores.Text.Length == 0
+                ? Visibility.Visible : Visibility.Collapsed;
+            _paginaJogadores = 0;
+            MostrarJogadores();
+        }
+        else
+        {
+            DicaBuscaClas.Visibility = BuscaClas.Text.Length == 0
+                ? Visibility.Visible : Visibility.Collapsed;
+            _paginaClas = 0;
+            MostrarClas();
+        }
+    }
+
+    private void PaginaJogadores_Click(object sender, RoutedEventArgs e)
+    {
+        var passo = int.Parse((string)((FrameworkElement)sender).Tag);
+        _paginaJogadores += passo;
+        MostrarJogadores();
+    }
+
+    private void PaginaClas_Click(object sender, RoutedEventArgs e)
+    {
+        var passo = int.Parse((string)((FrameworkElement)sender).Tag);
+        _paginaClas += passo;
+        MostrarClas();
+    }
+
+    private void MostrarJogadores() => MostrarPagina(
+        _jogadores, BuscaJogadores.Text, ref _paginaJogadores,
+        ListaJogadores, AvisoSemJogadores, PaginacaoJogadores,
+        PaginaJogadores, JogadoresAnterior, JogadoresProxima,
+        Idioma.T("ranking.semJogadores"));
+
+    private void MostrarClas() => MostrarPagina(
+        _clas, BuscaClas.Text, ref _paginaClas,
+        ListaClas, AvisoSemClas, PaginacaoClas,
+        PaginaClas, ClasAnterior, ClasProxima,
+        Idioma.T("ranking.semClas"));
+
+    /// <summary>
+    /// Filtra, pagina e desenha uma das duas caixas.
+    ///
+    /// <para>É uma função só para as duas porque o comportamento é
+    /// idêntico: mesma busca, mesma paginação, mesmo tratamento de vazio.
+    /// Duas cópias divergiriam na primeira correção feita só de um lado.</para>
+    /// </summary>
+    private void MostrarPagina(
+        List<LinhaDeRanking> tudo,
+        string termo,
+        ref int pagina,
+        System.Windows.Controls.ItemsControl lista,
+        System.Windows.Controls.TextBlock aviso,
+        System.Windows.Controls.Panel paginacao,
+        System.Windows.Controls.TextBlock rotuloDaPagina,
+        System.Windows.Controls.Button anterior,
+        System.Windows.Controls.Button proxima,
+        string textoVazio)
+    {
+        termo = termo.Trim();
+
+        var filtrada = termo.Length == 0
+            ? tudo
+            : tudo.Where(l =>
+                  l.Nome.Contains(termo, StringComparison.OrdinalIgnoreCase) ||
+                  l.Detalhe.Contains(termo, StringComparison.OrdinalIgnoreCase))
+              .ToList();
+
+        var paginas = Math.Max(1, (int)Math.Ceiling(filtrada.Count / (double)PorPagina));
+        pagina = Math.Clamp(pagina, 0, paginas - 1);
+
+        lista.ItemsSource = filtrada
+            .Skip(pagina * PorPagina)
+            .Take(PorPagina)
+            .ToList();
+
+        aviso.Visibility = filtrada.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        aviso.Text = tudo.Count == 0 ? textoVazio : Idioma.T("ranking.nadaEncontrado");
+
+        // A paginação só aparece quando há mais de uma página. Um "1 / 1"
+        // com duas setas apagadas ocupa espaço para não dizer nada.
+        paginacao.Visibility = paginas > 1 ? Visibility.Visible : Visibility.Collapsed;
+        rotuloDaPagina.Text = $"{pagina + 1} / {paginas}";
+        anterior.IsEnabled = pagina > 0;
+        proxima.IsEnabled = pagina < paginas - 1;
+    }
 
     /// <summary>
     /// A verificação rápida da abertura.

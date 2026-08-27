@@ -105,6 +105,26 @@ public sealed class Noticia : INotifyPropertyChanged
         }
     }
 
+    /// <summary>
+    /// Quanto falta do tempo deste banner, de 0 a 100.
+    ///
+    /// <para>Vira a barrinha na base do cartão. Sem ela, o carrossel troca
+    /// sem aviso: a pessoa começa a ler e o texto muda embaixo dos olhos
+    /// sem que nada tivesse indicado que ia mudar.</para>
+    /// </summary>
+    private double _andamento;
+    [JsonIgnore]
+    public double Andamento
+    {
+        get => _andamento;
+        set
+        {
+            if (Math.Abs(_andamento - value) < 0.01) return;
+            _andamento = value;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Andamento)));
+        }
+    }
+
     /// <summary>A categoria em maiúsculas, ou "AVISO" quando não vier.</summary>
     [JsonIgnore]
     public string Etiqueta => string.IsNullOrWhiteSpace(Categoria)

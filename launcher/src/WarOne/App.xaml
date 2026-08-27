@@ -1048,5 +1048,284 @@
             </Setter>
         </Style>
 
+
+        <!-- ==================================================================
+             Busca
+
+             Aparece nas notícias e nas duas caixas de ranking. É o mesmo
+             desenho nos três lugares de propósito: um campo de busca que
+             muda de forma conforme a aba ensina a procurar de novo a cada
+             tela.
+             ================================================================== -->
+        <Style x:Key="CaixaDeBusca" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource SuperficieAlta}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Linha}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="Height" Value="36"/>
+        </Style>
+
+        <Style x:Key="CampoDeBusca" TargetType="TextBox">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource Acento}"/>
+            <Setter Property="SelectionBrush" Value="{DynamicResource AcentoEscuro}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="34,0,10,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <ScrollViewer x:Name="PART_ContentHost"
+                                      Margin="{TemplateBinding Padding}"
+                                      VerticalAlignment="Center"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Filtro de categoria. Marcado por Tag, e não por estado próprio,
+             porque quem manda é a lista: o código marca um e desmarca os
+             outros de uma vez só. -->
+        <Style x:Key="Filtro" TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="10.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextoFraco}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="caixa" CornerRadius="13" Padding="13,0"
+                                Height="36" Background="{DynamicResource SuperficieAlta}"
+                                BorderBrush="{DynamicResource Linha}" BorderThickness="1">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <DataTrigger Binding="{Binding Ativo}" Value="True">
+                                <Setter TargetName="caixa" Property="Background"
+                                        Value="#1A00D96A"/>
+                                <Setter TargetName="caixa" Property="BorderBrush"
+                                        Value="#5900D96A"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Acento}"/>
+                            </DataTrigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="caixa" Property="BorderBrush"
+                                        Value="{DynamicResource LinhaForte}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ==================================================================
+             Barra de rolagem
+
+             A do Windows tem 17 px de largura, fundo cinza claro e setas
+             nas pontas. Numa janela escura ela aparece antes do conteúdo,
+             e as setas não servem para nada num painel que cabe em três
+             rolagens. Esta tem 6 px, vive sobre o conteúdo e some quando
+             não há o que rolar.
+             ================================================================== -->
+        <Style x:Key="Rolagem" TargetType="ScrollViewer">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollViewer">
+                        <Grid>
+                            <ScrollContentPresenter Margin="{TemplateBinding Padding}"/>
+                            <ScrollBar x:Name="PART_VerticalScrollBar"
+                                       HorizontalAlignment="Right" Width="6"
+                                       Margin="0,2,2,2"
+                                       Value="{TemplateBinding VerticalOffset}"
+                                       Maximum="{TemplateBinding ScrollableHeight}"
+                                       ViewportSize="{TemplateBinding ViewportHeight}"
+                                       Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ScrollBar">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Width" Value="6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid Background="Transparent">
+                            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border x:Name="polegar" CornerRadius="3"
+                                                        Background="#FF333D42"/>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="polegar"
+                                                                Property="Background"
+                                                                Value="#FF4A555B"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                                <!-- Sem os botões de seta das pontas, e sem
+                                     as páginas clicáveis: num painel que
+                                     cabe em três rolagens, nada disso é
+                                     usado e tudo isso ocupa espaço. -->
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageDownCommand"
+                                                  Opacity="0" Focusable="False"/>
+                                </Track.IncreaseRepeatButton>
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageUpCommand"
+                                                  Opacity="0" Focusable="False"/>
+                                </Track.DecreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ==================================================================
+             Caixas do ranking
+             ================================================================== -->
+        <Style x:Key="CaixaDeRanking" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource Superficie}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Linha}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="5"/>
+        </Style>
+
+        <Style x:Key="TituloDeCaixa" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="10.5"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="9,0,0,0"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+
+        <Style x:Key="Contador" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource SuperficieAlta}"/>
+            <Setter Property="CornerRadius" Value="9"/>
+            <Setter Property="Padding" Value="7,1"/>
+            <Setter Property="Margin" Value="8,0,0,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="TextoDoContador" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="9.5"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextoFraco}"/>
+        </Style>
+
+        <Style x:Key="AvisoVazio" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextoFraco}"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="24,0"/>
+            <Setter Property="Visibility" Value="Collapsed"/>
+        </Style>
+
+        <!-- Uma linha do ranking. Serve às duas caixas: as duas mostram
+             posição, nome, uma linha de detalhe e um número à direita. -->
+        <DataTemplate x:Key="LinhaDoRanking">
+            <Border Background="{DynamicResource SuperficieAlta}"
+                    CornerRadius="4" Padding="12,9" Margin="6,0,4,6">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="26"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- A posição alinha à direita para que 1, 10 e 100
+                         terminem na mesma coluna. Alinhada à esquerda, a
+                         lista fica com os nomes em degrau. -->
+                    <TextBlock Grid.Column="0" Text="{Binding Posicao}"
+                               FontFamily="Segoe UI" FontSize="12.5" FontWeight="Bold"
+                               Foreground="{DynamicResource TextoFraco}"
+                               HorizontalAlignment="Right" VerticalAlignment="Center"
+                               Margin="0,0,10,0"/>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Nome}"
+                                   FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Texto}"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding Detalhe}"
+                                   FontFamily="Segoe UI" FontSize="10.5"
+                                   Foreground="{DynamicResource TextoFraco}"
+                                   TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="2" Text="{Binding Valor}"
+                               FontFamily="Segoe UI" FontSize="11.5" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextoFraco}"
+                               VerticalAlignment="Center" Margin="10,0,0,0"/>
+                </Grid>
+            </Border>
+        </DataTemplate>
+
+        <!-- Paginação -->
+        <Style x:Key="BotaoPagina" TargetType="Button">
+            <Setter Property="Width" Value="28"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextoFraco}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="caixa" CornerRadius="4"
+                                Background="{DynamicResource SuperficieAlta}"
+                                BorderBrush="{DynamicResource Linha}" BorderThickness="1">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="caixa" Property="BorderBrush"
+                                        Value="{DynamicResource Acento}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Acento}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" Value="#FF3A4348"/>
+                                <Setter TargetName="caixa" Property="Background" Value="Transparent"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TextoDaPagina" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextoFraco}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="12,0"/>
+            <Setter Property="MinWidth" Value="46"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+        </Style>
+
     </Application.Resources>
 </Application>

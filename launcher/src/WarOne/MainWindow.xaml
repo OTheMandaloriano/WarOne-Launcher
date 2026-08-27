@@ -308,7 +308,8 @@
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <Button Style="{StaticResource CartaoBanner}"
-                                        Height="76" Margin="0,0,10,0" Click="Banner_Click">
+                                        Height="76" Margin="0,0,10,0" Click="Banner_Click"
+                                        MouseEnter="Banner_Entrou" MouseLeave="Banner_Saiu">
                                     <Grid>
                                         <Image Source="{Binding Arte}" Stretch="UniformToFill"
                                                Opacity="0.35"
@@ -341,10 +342,18 @@
                                                        Margin="0,3,0,0"/>
                                         </StackPanel>
 
-                                        <Rectangle x:Name="faixa" Height="3"
-                                                   VerticalAlignment="Bottom"
-                                                   Fill="{DynamicResource Acento}"
-                                                   Visibility="Collapsed"/>
+                                        <!-- A barrinha da base enche ao
+                                             longo do tempo do banner. É o
+                                             que avisa que a troca vem, em
+                                             vez de o texto mudar embaixo
+                                             dos olhos de quem lê. -->
+                                        <ProgressBar x:Name="faixa" Height="3"
+                                                     VerticalAlignment="Bottom"
+                                                     Style="{StaticResource Barra}"
+                                                     Background="Transparent"
+                                                     Minimum="0" Maximum="100"
+                                                     Value="{Binding Andamento, Mode=OneWay}"
+                                                     Visibility="Collapsed"/>
                                     </Grid>
                                     <Button.ToolTip>
                                         <ToolTip Content="{Binding Titulo}"/>
@@ -361,37 +370,107 @@
                     </ItemsControl>
                 </Grid>
 
-                <!-- NOTÍCIAS -->
+                <!-- NOTÍCIAS ================================================
+
+                     Uma coluna rolável com busca. A busca não é enfeite de
+                     tela cheia: um servidor que publica um aviso por semana
+                     acumula cinquenta num ano, e achar "aquele aviso sobre
+                     o evento" rolando a lista inteira é pior do que não ter
+                     o histórico. -->
                 <Grid x:Name="PainelNoticias" Visibility="Collapsed">
-                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource CaixaDeBusca}">
+                            <Grid>
+                                <Path Data="M 7,1 A 6,6 0 1 1 7,13 A 6,6 0 1 1 7,1 Z M 11.5,11.5 L 16,16"
+                                      Stroke="{DynamicResource TextoFraco}" StrokeThickness="1.6"
+                                      Stretch="Uniform" Width="14" Height="14"
+                                      HorizontalAlignment="Left" VerticalAlignment="Center"
+                                      Margin="11,0,0,0"/>
+                                <TextBox x:Name="BuscaNoticias" Style="{StaticResource CampoDeBusca}"
+                                         TextChanged="BuscaNoticias_Mudou"/>
+                                <TextBlock x:Name="DicaBuscaNoticias"
+                                           Style="{StaticResource DicaDoCampo}"
+                                           Margin="35,0,0,0" FontSize="12.5"
+                                           Text="Buscar nos avisos"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Os filtros nascem das categorias que existem de
+                             verdade nos avisos publicados. Uma lista fixa
+                             mostraria "EVENTOS" num servidor que nunca
+                             publicou um evento. -->
+                        <ItemsControl x:Name="FiltrosDeNoticia" Grid.Column="1"
+                                      Margin="12,0,0,0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource Filtro}"
+                                            Content="{Binding Rotulo}"
+                                            Tag="{Binding Chave}"
+                                            Click="FiltroDeNoticia_Click"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                                  Style="{StaticResource Rolagem}">
                         <ItemsControl x:Name="ListaNoticias">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Background="{DynamicResource SuperficieAlta}"
-                                            BorderBrush="{DynamicResource Linha}" BorderThickness="1"
-                                            CornerRadius="3" Padding="18,15" Margin="0,0,0,10">
+                                    <Border Background="{DynamicResource Superficie}"
+                                            BorderBrush="{DynamicResource Linha}"
+                                            BorderThickness="1" CornerRadius="4"
+                                            Padding="18,15" Margin="0,0,4,10">
                                         <StackPanel>
                                             <StackPanel Orientation="Horizontal">
+                                                <Border Background="#1A00D96A" CornerRadius="3"
+                                                        Padding="6,2" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Etiqueta}"
+                                                               FontFamily="Segoe UI" FontSize="9"
+                                                               FontWeight="Bold"
+                                                               Foreground="{DynamicResource Acento}"/>
+                                                </Border>
                                                 <TextBlock Text="{Binding Data}"
-                                                           FontFamily="Consolas" FontSize="11"
+                                                           FontFamily="Segoe UI" FontSize="10.5"
                                                            Foreground="{DynamicResource TextoFraco}"
-                                                           VerticalAlignment="Center"/>
-                                                <Border Background="{DynamicResource Acento}"
-                                                        CornerRadius="2" Padding="6,1" Margin="10,0,0,0"
+                                                           VerticalAlignment="Center"
+                                                           Margin="10,0,0,0"/>
+                                                <Border Background="#1AE0A33C" CornerRadius="3"
+                                                        Padding="6,2" Margin="10,0,0,0"
+                                                        VerticalAlignment="Center"
                                                         Visibility="{Binding VisibilidadeDestaque}">
-                                                    <TextBlock Text="DESTAQUE" FontFamily="Segoe UI"
-                                                               FontSize="9" FontWeight="Bold"
-                                                               Foreground="{DynamicResource Fundo}"/>
+                                                    <TextBlock Text="DESTAQUE"
+                                                               FontFamily="Segoe UI" FontSize="9"
+                                                               FontWeight="Bold"
+                                                               Foreground="{DynamicResource Atencao}"/>
                                                 </Border>
                                             </StackPanel>
+
                                             <TextBlock Text="{Binding Titulo}"
-                                                       FontFamily="Segoe UI" FontSize="14.5" FontWeight="SemiBold"
+                                                       FontFamily="Segoe UI" FontSize="14.5"
+                                                       FontWeight="SemiBold"
                                                        Foreground="{DynamicResource Texto}"
-                                                       TextWrapping="Wrap" Margin="0,7,0,0"/>
+                                                       TextWrapping="Wrap" Margin="0,10,0,0"/>
                                             <TextBlock Text="{Binding Texto}"
-                                                       FontFamily="Segoe UI" FontSize="12.5"
+                                                       FontFamily="Segoe UI" FontSize="12"
+                                                       LineHeight="19"
                                                        Foreground="{DynamicResource TextoFraco}"
-                                                       TextWrapping="Wrap" Margin="0,5,0,0"/>
+                                                       TextWrapping="Wrap" Margin="0,7,0,0"/>
                                         </StackPanel>
                                     </Border>
                                 </DataTemplate>
@@ -399,77 +478,154 @@
                         </ItemsControl>
                     </ScrollViewer>
 
-                    <TextBlock x:Name="AvisoSemNoticias"
-                               Text="Nenhum aviso publicado ainda."
-                               FontFamily="Segoe UI" FontSize="13"
+                    <TextBlock x:Name="AvisoSemNoticias" Grid.Row="1"
+                               Text="Nenhum aviso publicado."
+                               FontFamily="Segoe UI" FontSize="12.5"
                                Foreground="{DynamicResource TextoFraco}"
                                HorizontalAlignment="Center" VerticalAlignment="Center"
                                Visibility="Collapsed"/>
                 </Grid>
 
-                <!-- RANKING -->
+                <!-- RANKING =================================================
+
+                     Duas caixas lado a lado, e não uma lista com dois
+                     botões em cima. Jogadores e clãs são rankings
+                     diferentes, com colunas diferentes, e alternar entre
+                     eles obrigava a clicar para lembrar o que havia do
+                     outro lado. Cada caixa tem a própria busca e a própria
+                     paginação, porque procurar um jogador não tem nada a
+                     ver com procurar um clã. -->
                 <Grid x:Name="PainelRanking" Visibility="Collapsed">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
 
-                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
-                        <Button x:Name="AbaRankJogadores" Style="{StaticResource BotaoOpcaoAtivo}"
-                                Content="JOGADORES" Tag="jogadores" Click="Ranking_Click"
-                                Margin="0,0,8,0"/>
-                        <Button x:Name="AbaRankClas" Style="{StaticResource BotaoOpcao}"
-                                Content="CLÃS" Tag="clas" Click="Ranking_Click"/>
-                    </StackPanel>
+                    <!-- jogadores -->
+                    <Border Grid.Column="0" Style="{StaticResource CaixaDeRanking}"
+                            Margin="0,0,7,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
 
-                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-                        <ItemsControl x:Name="ListaRanking">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <Border Background="{DynamicResource SuperficieAlta}"
-                                            BorderBrush="{DynamicResource Linha}" BorderThickness="1"
-                                            CornerRadius="2" Padding="14,10" Margin="0,0,0,6">
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="42"/>
-                                                <ColumnDefinition Width="*"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="16,14,16,0">
+                                <Path Data="M 8,1 A 3.4,3.4 0 1 1 8,8 A 3.4,3.4 0 1 1 8,1 Z M 1.5,15 C 1.5,11.4 4.4,9.6 8,9.6 C 11.6,9.6 14.5,11.4 14.5,15 Z"
+                                      Fill="{DynamicResource Acento}" Stretch="Uniform"
+                                      Width="15" Height="15" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TituloRankJogadores" Text="RANKING DE JOGADORES"
+                                           Style="{StaticResource TituloDeCaixa}"/>
+                                <Border x:Name="ContadorJogadores" Style="{StaticResource Contador}">
+                                    <TextBlock x:Name="TextoContadorJogadores" Text="0"
+                                               Style="{StaticResource TextoDoContador}"/>
+                                </Border>
+                            </StackPanel>
 
-                                            <TextBlock Grid.Column="0" Text="{Binding Posicao}"
-                                                       FontFamily="Segoe UI" FontSize="15" FontWeight="Bold"
-                                                       Foreground="{DynamicResource Acento}"
-                                                       VerticalAlignment="Center"/>
+                            <Border Grid.Row="1" Style="{StaticResource CaixaDeBusca}"
+                                    Margin="16,12,16,10">
+                                <Grid>
+                                    <Path Data="M 7,1 A 6,6 0 1 1 7,13 A 6,6 0 1 1 7,1 Z M 11.5,11.5 L 16,16"
+                                          Stroke="{DynamicResource TextoFraco}" StrokeThickness="1.6"
+                                          Stretch="Uniform" Width="13" Height="13"
+                                          HorizontalAlignment="Left" VerticalAlignment="Center"
+                                          Margin="10,0,0,0"/>
+                                    <TextBox x:Name="BuscaJogadores" Style="{StaticResource CampoDeBusca}"
+                                             TextChanged="BuscaRanking_Mudou"/>
+                                    <TextBlock x:Name="DicaBuscaJogadores"
+                                               Style="{StaticResource DicaDoCampo}"
+                                               Margin="33,0,0,0" FontSize="12"
+                                               Text="Buscar jogador"/>
+                                </Grid>
+                            </Border>
 
-                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding Nome}"
-                                                           FontFamily="Segoe UI" FontSize="13" FontWeight="SemiBold"
-                                                           Foreground="{DynamicResource Texto}"
-                                                           TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Text="{Binding Detalhe}"
-                                                           FontFamily="Segoe UI" FontSize="11"
-                                                           Foreground="{DynamicResource TextoFraco}"
-                                                           Margin="0,2,0,0"
-                                                           TextTrimming="CharacterEllipsis"/>
-                                            </StackPanel>
+                            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto"
+                                          Style="{StaticResource Rolagem}" Margin="10,0,6,0">
+                                <ItemsControl x:Name="ListaJogadores"
+                                              ItemTemplate="{StaticResource LinhaDoRanking}"/>
+                            </ScrollViewer>
 
-                                            <TextBlock Grid.Column="2" Text="{Binding Valor}"
-                                                       FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold"
-                                                       Foreground="{DynamicResource TextoFraco}"
-                                                       VerticalAlignment="Center"/>
-                                        </Grid>
-                                    </Border>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </ScrollViewer>
+                            <TextBlock x:Name="AvisoSemJogadores" Grid.Row="2"
+                                       Text="Ninguém no ranking ainda."
+                                       Style="{StaticResource AvisoVazio}"/>
 
-                    <TextBlock x:Name="AvisoSemRanking" Grid.Row="1"
-                               Text="Ainda não há dados para mostrar."
-                               FontFamily="Segoe UI" FontSize="13"
-                               Foreground="{DynamicResource TextoFraco}"
-                               HorizontalAlignment="Center" VerticalAlignment="Center"
-                               Visibility="Collapsed"/>
+                            <StackPanel x:Name="PaginacaoJogadores" Grid.Row="3"
+                                        Orientation="Horizontal" HorizontalAlignment="Center"
+                                        Margin="0,10,0,14" Visibility="Collapsed">
+                                <Button x:Name="JogadoresAnterior" Style="{StaticResource BotaoPagina}"
+                                        Content="&#x2039;" Click="PaginaJogadores_Click" Tag="-1"/>
+                                <TextBlock x:Name="PaginaJogadores" Text="1 / 1"
+                                           Style="{StaticResource TextoDaPagina}"/>
+                                <Button x:Name="JogadoresProxima" Style="{StaticResource BotaoPagina}"
+                                        Content="&#x203A;" Click="PaginaJogadores_Click" Tag="1"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- clãs -->
+                    <Border Grid.Column="1" Style="{StaticResource CaixaDeRanking}"
+                            Margin="7,0,0,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="16,14,16,0">
+                                <Path Data="M 8,0.8 L 15,4 L 15,8.6 C 15,12.2 12,14.8 8,15.6 C 4,14.8 1,12.2 1,8.6 L 1,4 Z"
+                                      Fill="{DynamicResource Acento}" Stretch="Uniform"
+                                      Width="14" Height="15" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TituloRankClas" Text="RANKING DE CLÃS"
+                                           Style="{StaticResource TituloDeCaixa}"/>
+                                <Border x:Name="ContadorClas" Style="{StaticResource Contador}">
+                                    <TextBlock x:Name="TextoContadorClas" Text="0"
+                                               Style="{StaticResource TextoDoContador}"/>
+                                </Border>
+                            </StackPanel>
+
+                            <Border Grid.Row="1" Style="{StaticResource CaixaDeBusca}"
+                                    Margin="16,12,16,10">
+                                <Grid>
+                                    <Path Data="M 7,1 A 6,6 0 1 1 7,13 A 6,6 0 1 1 7,1 Z M 11.5,11.5 L 16,16"
+                                          Stroke="{DynamicResource TextoFraco}" StrokeThickness="1.6"
+                                          Stretch="Uniform" Width="13" Height="13"
+                                          HorizontalAlignment="Left" VerticalAlignment="Center"
+                                          Margin="10,0,0,0"/>
+                                    <TextBox x:Name="BuscaClas" Style="{StaticResource CampoDeBusca}"
+                                             TextChanged="BuscaRanking_Mudou"/>
+                                    <TextBlock x:Name="DicaBuscaClas"
+                                               Style="{StaticResource DicaDoCampo}"
+                                               Margin="33,0,0,0" FontSize="12"
+                                               Text="Buscar clã"/>
+                                </Grid>
+                            </Border>
+
+                            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto"
+                                          Style="{StaticResource Rolagem}" Margin="10,0,6,0">
+                                <ItemsControl x:Name="ListaClas"
+                                              ItemTemplate="{StaticResource LinhaDoRanking}"/>
+                            </ScrollViewer>
+
+                            <TextBlock x:Name="AvisoSemClas" Grid.Row="2"
+                                       Text="Nenhum clã formado ainda."
+                                       Style="{StaticResource AvisoVazio}"/>
+
+                            <StackPanel x:Name="PaginacaoClas" Grid.Row="3"
+                                        Orientation="Horizontal" HorizontalAlignment="Center"
+                                        Margin="0,10,0,14" Visibility="Collapsed">
+                                <Button x:Name="ClasAnterior" Style="{StaticResource BotaoPagina}"
+                                        Content="&#x2039;" Click="PaginaClas_Click" Tag="-1"/>
+                                <TextBlock x:Name="PaginaClas" Text="1 / 1"
+                                           Style="{StaticResource TextoDaPagina}"/>
+                                <Button x:Name="ClasProxima" Style="{StaticResource BotaoPagina}"
+                                        Content="&#x203A;" Click="PaginaClas_Click" Tag="1"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
                 </Grid>
 
                 <Border x:Name="CaixaRecado" Visibility="Collapsed"
