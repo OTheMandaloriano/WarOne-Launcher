@@ -121,6 +121,7 @@ public static class ImagensDoPerfil
 public static class NomesDePatente
 {
     private static Dictionary<string, string>? _tabela;
+    private static string _idiomaDaTabela = "";
 
     public static string Descrever(int? patente)
     {
@@ -137,12 +138,33 @@ public static class NomesDePatente
 
     private static void Carregar()
     {
-        if (_tabela is not null) return;
+        // Recarrega quando o idioma muda: a tabela é de um idioma só, e a
+        // que está em memória pode ser a de antes da troca.
+        if (_tabela is not null && _idiomaDaTabela == Idioma.Atual) return;
+
+        _idiomaDaTabela = Idioma.Atual;
         _tabela = new Dictionary<string, string>();
 
         try
         {
-            var arquivo = Path.Combine(AppContext.BaseDirectory, "Recursos", "patentes.json");
+            // Uma tabela por idioma. Os nomes das patentes vivem nos
+            // arquivos de localização do jogo, um por língua, e não há
+            // como traduzi-los aqui: "Sargento de 2ª Classe" é o nome que
+            // a Crytek deu àquela patente em português, e o equivalente
+            // russo é outro nome, não uma tradução dele.
+            //
+            // Sem a tabela do idioma em uso, a patente aparece como
+            // número. É pior que o nome e melhor que o nome errado: uma
+            // interface em russo mostrando "Sargento" diz à pessoa que
+            // aquela parte do launcher não foi traduzida.
+            var pasta = Path.Combine(AppContext.BaseDirectory, "Recursos");
+            var arquivo = Path.Combine(pasta, $"patentes.{Idioma.Atual}.json");
+
+            // O arquivo sem idioma no nome é o formato antigo, e vale
+            // como português: quem já tinha um não fica sem nomes.
+            if (!File.Exists(arquivo) && Idioma.Atual == Idioma.Portugues)
+                arquivo = Path.Combine(pasta, "patentes.json");
+
             if (!File.Exists(arquivo)) return;
 
             var lida = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(arquivo));

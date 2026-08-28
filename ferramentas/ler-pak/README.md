@@ -81,7 +81,7 @@ Os textos e tabelas extraídos dos `.pak` são da Crytek e da Level Up, do
 mesmo jeito que as imagens do jogo. O `.gitignore` os mantém de fora, e
 quem precisar deles roda o extrator, que está versionado.
 
-Foi por isso que o `launcher/exemplos/patentes.json` é um modelo em
+Foi por isso que o `launcher/exemplos/patentes.pt.json` é um modelo em
 branco, com as 76 entradas e nenhum nome. Para preenchê-lo com os nomes
 reais:
 
@@ -89,8 +89,20 @@ reais:
 python extrair_um.py "<jogo>/Game/Localized/BrazilianPortuguese.pak" ^
                      "<chaves>/rsa_BR.txt" ^
                      "Languages/text_ranks.xml" text_ranks.xml
-python ler_patentes.py text_ranks.xml patentes.json
+python ler_patentes.py text_ranks.xml patentes.pt.json
 ```
 
-Depois é só copiar o `patentes.json` para `Recursos/`, ao lado do
-executável. Sem ele o launcher mostra "Patente 20" e funciona igual.
+Depois é só copiar para `Recursos/`, ao lado do executável, com o idioma
+no nome: `patentes.pt.json`.
+
+**Uma tabela por idioma.** Os nomes vivem nos arquivos de localização do
+jogo, um por língua, e não são traduzíveis: "Sargento de 2ª Classe" é o
+nome que a Crytek deu àquela patente em português, e o equivalente em
+russo é outro nome, não uma tradução dele. Para ter os nomes em outro
+idioma, extraia do `.pak` daquele idioma e grave como `patentes.en.json`
+ou `patentes.ru.json`.
+
+Sem a tabela do idioma em uso, o launcher mostra "Patente 20" e funciona
+igual. É pior que o nome e melhor que o nome errado: uma interface em
+russo mostrando "Sargento" diz à pessoa que aquela parte não foi
+traduzida.

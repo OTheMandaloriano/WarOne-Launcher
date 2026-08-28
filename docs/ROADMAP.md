@@ -91,48 +91,126 @@ Nada disso é necessário na primeira versão. Baixar o arquivo inteiro é mais 
 
 ---
 
-## Atualizar o próprio launcher
+## Instalador do jogo
 
-**Por que vale:** sem isso, cada correção vira reenvio manual do programa para todo mundo por WhatsApp. É a função que mais economiza trabalho seu.
+Hoje o cliente é um ZIP de 5,2 GB que a pessoa descompacta onde quiser. Funciona, e
+tem três problemas que só aparecem em escala:
 
-**Como funciona:** um JSON com a versão mais recente e o endereço do executável. O launcher compara com a própria versão, avisa, baixa e se substitui na próxima abertura.
+**Não há atalho.** Quem descompacta na pasta de Downloads perde o launcher na próxima
+faxina do Windows. Um atalho no menu Iniciar resolve, e ninguém cria à mão.
 
-**Cuidado:** um programa não consegue sobrescrever a si mesmo enquanto roda. O caminho normal é baixar ao lado, fechar, e deixar um pequeno processo trocar os arquivos. Vale testar bem, porque falhar aqui deixa o launcher quebrado na máquina de quem estava usando.
+**Não há caminho conhecido.** Sem um lugar padrão, cada instalação está num canto, e
+qualquer instrução de suporte vira "procure onde você descompactou".
+
+**Não há desinstalação.** Quem quiser sair leva 5,2 GB no disco até lembrar de apagar
+a pasta.
+
+**O que fazer.** [Inno Setup](https://jrsoftware.org/isinfo.php) é gratuito, gera um
+`.exe` único e cuida de atalho, pasta padrão, registro e desinstalação. O script é um
+arquivo de texto que entra no repositório.
+
+**O que ele não resolve, e é bom saber antes.** Um instalador de 5,2 GB continua sendo
+um download de 5,2 GB. O ganho é de organização, não de tamanho. Reduzir o download
+depende da comparação por pedaço, descrita abaixo.
+
+**Ordem sugerida:** depois da comparação por pedaço. Um instalador que baixa tudo de
+novo a cada versão nova é um instalador que ninguém vai querer rodar duas vezes.
 
 ---
 
-## A API e as informações
+## Comparação por pedaço
 
-Aqui entram as áreas que você quer, e todas dependem da mesma base.
+A verificação de arquivos funciona, e compara **o arquivo inteiro**. Dezessete arquivos
+carregam 78,7% do peso do jogo, e o maior tem 811 MB: mudar uma textura dentro dele faz
+cada jogador baixar 811 MB.
 
-**A API mínima**, em Node, com quatro endereços:
+**O que fazer.** Dividir os arquivos grandes em blocos de alguns megabytes, guardar o
+hash de cada bloco no manifesto, e baixar só os blocos que mudaram.
 
-| Endereço | Devolve |
-|---|---|
-| `/online` | Quantos jogadores estão conectados |
-| `/contas` | Quantas contas existem |
-| `/noticias` | Lista de avisos |
-| `/status` | Se os serviços estão de pé |
+**O que isso custa.** Um manifesto maior (alguns milhares de linhas em vez de
+quatrocentas) e suporte a requisição parcial na API, que é o cabeçalho `Range` do HTTP
+e o Node já sabe responder.
 
-Os dois primeiros já são fáceis: o emulador tem um `/getonline`, e a contagem de contas é uma consulta ao Mongo. A API existe para não expor a porta 8081 do emulador, que não tem autenticação nenhuma.
+**Por que vem antes do instalador.** É o que transforma "publicar uma correção" de um
+download de gigabytes em um de megabytes. Sem isso, atualizar o servidor é um evento
+que ninguém quer promover.
 
-**Área de anúncios.** O mais simples que funciona é um JSON que você edita à mão e o launcher exibe. Um painel para escrever notícias é conforto, e pode vir depois.
+---
 
-**Jogadores online e contas cadastradas.** Números pequenos, mas são o que faz o launcher parecer vivo. Valem cedo.
+## Atualizar o próprio launcher
 
-**Salas abertas.** Mais trabalhoso: as salas vivem na memória do Masterserver, e ele não expõe isso hoje. Exige um endpoint novo no lado do servidor. Vale quando o grupo crescer a ponto de "tem alguém jogando?" virar pergunta frequente.
+Uma versão nova do launcher hoje é enviada à mão, e quem não trocar o arquivo continua
+com a versão velha sem saber.
+
+**Por que não é só baixar por cima.** O Windows não deixa um programa substituir o
+próprio executável enquanto ele roda. O caminho usual é o launcher baixar a versão nova
+com outro nome, iniciar um processo pequeno que espera ele fechar, e esse processo fazer
+a troca e reabrir.
+
+**O manifesto já tem a metade disso.** A rota de download e a conferência por hash já
+existem; falta a dança de troca do arquivo.
+
+---
+
+## Proteger o launcher de edição
+
+**O pedido:** que o cliente não possa editar o launcher, e que exista uma versão de
+desenvolvimento e outra de distribuição.
+
+**O que é possível, e o que não é.** Nenhum programa que roda na máquina de outra
+pessoa pode impedir que aquela pessoa o modifique: para executar, o código precisa estar
+legível para o processador, e quem tem o arquivo tem o código. Empacotar num `.pak`
+cifrado, como o jogo faz com os dados, não muda isso: o `.pak` protege *dados*, e o
+executável não pode estar cifrado no momento em que executa.
+
+O que se consegue de verdade é **detectar** a modificação, e é o suficiente:
+
+| Recurso | O que dá | O que não dá |
+|---|---|---|
+| **Assinatura digital** | o Windows recusa o executável alterado e mostra o autor | não impede rodar uma cópia sem assinatura |
+| **Verificação pelo servidor** | o servidor recusa login de um launcher cujo hash não bate | não impede a pessoa usar o jogo direto |
+| **Ofuscação** | dificulta ler a lógica | atrasa, não impede |
+
+**O que recomendo, nesta ordem:**
+
+1. **Verificação pelo servidor.** O launcher manda o hash do próprio executável ao
+   autenticar, e o servidor recusa o que não conhece. É o único que protege o *servidor*,
+   que é o que interessa; os outros só protegem o arquivo.
+2. **Assinatura digital.** Um certificado de assinatura de código custa algo em torno de
+   uma centena de dólares por ano. O ganho maior não é a proteção: é o Windows deixar de
+   mostrar o aviso de "editor desconhecido" a cada instalação.
+
+**Sobre duas versões.** Separar o launcher de desenvolvimento do de distribuição já
+acontece, e é o que o `EMPACOTAR.ps1` faz: o pacote sai sem credenciais, sem logs e sem
+configuração local. O que não existe é um launcher com *funções* diferentes, e vale
+perguntar se é preciso: hoje não há nada no launcher que só a equipe deva ver.
 
 ---
 
 ## Loja e cash
 
-Deixada para o fim de propósito.
+O saldo aparece no perfil, e não há como gastá-lo pelo launcher. A loja do jogo já
+funciona por dentro; o que falta é a compra de cash, que exigiria pagamento de verdade e
+tudo o que vem junto.
 
-Com moeda do jogo, distribuída por você, é só mais uma tela consumindo a API.
+**Ficou de fora de propósito** enquanto o servidor é de amigos. Cobrar muda a natureza
+do projeto, e traz obrigações que hoje não existem.
 
-Com dinheiro real, muda a natureza do projeto: deixa de ser servidor privado entre amigos e passa a ser serviço comercial sobre propriedade intelectual de terceiros, com as obrigações que isso traz. Não é impedimento, é uma decisão que merece ser tomada de propósito e não por acidente.
+---
 
-**Sugestão:** construa a loja com moeda do jogo. Se um dia quiser cobrar de verdade, essa é uma conversa separada, e a loja já estará pronta para receber a mudança.
+## Ideias menores, por ordem de valor
+
+| Ideia | Por quê | Esforço |
+|---|---|---|
+| **Backup automático do Mongo** | hoje uma corrupção perde tudo, e já aconteceu uma vez neste projeto | baixo |
+| **Contas no banco, e não no `config.js`** | criar conta exige reiniciar o serviço, o que derruba todos os jogadores online | médio |
+| **Aviso de servidor fora do ar** | quem hospeda descobre pelo grupo, e não pelo servidor | baixo |
+| **Códigos de convite** | criar conta hoje é pedir a alguém e esperar | médio |
+| **Parar de registrar senha em log** | o log do emulador guarda senha em texto claro | baixo |
+| **Certificado próprio para a API** | o atual é do jogo, vencido desde 2016 e de outro domínio: cifra, mas não autentica | baixo |
+
+**As duas primeiras vêm antes de qualquer painel administrativo.** Um painel que cria
+contas escrevendo no `config.js` herda o mesmo problema de derrubar quem está jogando.
 
 ---
 

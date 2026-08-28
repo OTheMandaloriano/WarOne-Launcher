@@ -1182,7 +1182,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            Recado($"Não consegui abrir o perfil: {ex.Message}");
+            Recado(string.Format(Idioma.T("recado.naoAbriPerfil"), ex.Message));
         }
     }
 
@@ -1225,7 +1225,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            Recado($"Não consegui abrir as configurações: {ex.Message}");
+            Recado(string.Format(Idioma.T("recado.naoAbriConfig"), ex.Message));
         }
     }
 

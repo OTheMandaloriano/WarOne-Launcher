@@ -23,6 +23,14 @@ Roda em conferência por padrão e mostra o que sairia, com os valores das crede
 
 ### Adicionado
 
+**Tradução completa.** Ficaram faltando dez pontos: as três abas, o botão de reparar, o rótulo de acesso do login, o selo de destaque, os dois avisos de lista vazia e duas mensagens de erro montadas em português fixo no código. Trocar o idioma deixava a navegação inteira em português, o que é pior que não ter tradução: parece defeito.
+
+**Os nomes das patentes agora são por idioma.** Eles vivem nos arquivos de localização do jogo, um por língua, e não são traduzíveis: "Sargento de 2ª Classe" é o nome que a Crytek deu àquela patente em português, e o equivalente russo é outro nome, não uma tradução dele. A tabela passou a ser `patentes.<idioma>.json`, e sem a do idioma em uso o launcher mostra "Звание 21". É pior que o nome e melhor que o nome errado: uma interface em russo mostrando "Sargento" diz à pessoa que aquela parte não foi traduzida.
+
+**READMEs refeitos** nos três idiomas, com badges de tecnologia, blocos de callout, seções recolhíveis e âncoras declaradas. As âncoras são explícitas porque com emoji no título a que o GitHub gera sozinho é imprevisível: ele remove o emoji mas deixa o espaço, que vira hífen.
+
+**Roadmap com o que estava só na conversa:** instalador do jogo, comparação por pedaço, autoatualização do launcher e a questão de proteger o launcher de edição, com o que é possível e o que não é.
+
 **Russo.** O Warface nasceu na Rússia e a comunidade de servidores próprios do jogo é majoritariamente russa: quem procura por emulador acha documentação e ferramentas nessa língua antes de achar em qualquer outra. Um launcher que só fala português e inglês deixa de fora justamente quem mais entende do assunto. As 169 chaves traduzidas, com os marcadores de formatação conferidos um a um.
 
 Sete textos estavam presos no XAML e nunca mudavam de idioma: as três abas, o botão de reparar, o rótulo de acesso do login, o selo de destaque das notícias e os avisos de lista vazia. Trocar o idioma deixava a navegação inteira em português. O selo de destaque vive dentro de um `DataTemplate`, onde não há nome para o code-behind alcançar, então ele passou a vir da própria notícia.

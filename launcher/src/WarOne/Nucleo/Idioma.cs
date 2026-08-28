@@ -305,6 +305,8 @@ public static class Idioma
         ["aba.noticias"]              = "NOTÍCIAS",
         ["aba.ranking"]               = "RANKING",
         ["principal.reparar"]         = "REPARAR",
+        ["recado.naoAbriPerfil"]      = "Não consegui abrir o perfil: {0}",
+        ["recado.naoAbriConfig"]      = "Não consegui abrir as configurações: {0}",
     };
 
     private static readonly Dictionary<string, string> _en = new()
@@ -492,6 +494,8 @@ public static class Idioma
         ["aba.noticias"]              = "NEWS",
         ["aba.ranking"]               = "RANKING",
         ["principal.reparar"]         = "REPAIR",
+        ["recado.naoAbriPerfil"]      = "Could not open the profile: {0}",
+        ["recado.naoAbriConfig"]      = "Could not open settings: {0}",
     };
 
     /// <summary>
@@ -677,6 +681,8 @@ public static class Idioma
         ["aba.noticias"]              = "НОВОСТИ",
         ["aba.ranking"]               = "РЕЙТИНГ",
         ["principal.reparar"]         = "ВОССТАНОВИТЬ",
+        ["recado.naoAbriPerfil"]      = "Не удалось открыть профиль: {0}",
+        ["recado.naoAbriConfig"]      = "Не удалось открыть настройки: {0}",
     };
 
 }

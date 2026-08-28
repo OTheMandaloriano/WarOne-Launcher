@@ -65,6 +65,7 @@ desktop.ini
 **/Recursos/moedas/
 **/Recursos/bandeiras/
 **/Recursos/patentes.json
+**/Recursos/patentes.*.json
 
 # Registro de falhas, gerado em execucao
 erro.log
