@@ -69,6 +69,7 @@ public partial class LoginWindow : Window
         // O painel de confirmação não entra aqui: quem escreve nele é o
         // momento do login. Sobrescrever na troca de idioma apagaria
         // "processando" e poria "confirmado" numa conta ainda em análise.
+        RotuloStatus.Text = Idioma.T("servidor.rotulo");
         DicaLogin.Text = Idioma.T("login.dicaUsuario");
         DicaSenha.Text = Idioma.T("login.dicaSenha");
 
@@ -229,33 +230,23 @@ public partial class LoginWindow : Window
 
     private void MostrarStatus(EstadoDoServidor estado)
     {
-        // Cada estado tem cor, palavra e tom de pílula. Os quatro andam
-        // juntos, e por isso saem da mesma decisão: em lugares separados,
-        // acrescentar um estado novo deixaria um deles para trás.
-        var (cor, texto, fundo, borda) = estado switch
+        // Cor e palavra saem da mesma decisão: em lugares separados,
+        // acrescentar um estado novo deixaria um dos dois para trás.
+        var (cor, texto) = estado switch
         {
-            EstadoDoServidor.NoAr =>
-                (Recurso("Acento"), Idioma.T("servidor.noAr"),
-                 Recurso("PilulaOnlineFundo"), Recurso("PilulaOnlineBorda")),
-
-            EstadoDoServidor.Manutencao =>
-                (Recurso("Atencao"), Idioma.T("servidor.manutencao"),
-                 Recurso("PilulaAtencaoFundo"), Recurso("PilulaAtencaoBorda")),
-
-            EstadoDoServidor.Fora =>
-                (Recurso("Perigo"), Idioma.T("servidor.fora"),
-                 Recurso("PilulaOfflineFundo"), Recurso("PilulaOfflineBorda")),
-
-            _ =>
-                (Recurso("TextoFraco"), Idioma.T("servidor.verificando"),
-                 Recurso("PilulaNeutraFundo"), Recurso("PilulaNeutraBorda"))
+            EstadoDoServidor.NoAr       => (Recurso("Acento"),     Idioma.T("servidor.noAr")),
+            EstadoDoServidor.Manutencao => (Recurso("Atencao"),    Idioma.T("servidor.manutencao")),
+            EstadoDoServidor.Fora       => (Recurso("Perigo"),     Idioma.T("servidor.fora")),
+            _                           => (Recurso("TextoFraco"), Idioma.T("servidor.verificando")),
         };
 
-        PilulaStatus.Background = fundo;
-        PilulaStatus.BorderBrush = borda;
         LuzStatus.Fill = cor;
+        HaloStatus.Fill = cor;
+
+        // O nome do estado vive na dica, junto do endereço, como na janela
+        // principal. O ponto já diz o que precisa ser dito de relance.
         TextoStatus.Text = texto;
-        TextoStatus.Foreground = estado == EstadoDoServidor.Verificando ? Recurso("TextoFraco") : cor;
+        DicaDoEndereco.Content = $"{texto}  ·  {EnderecoServidor.Text}";
     }
 
     private SolidColorBrush Recurso(string chave) => (SolidColorBrush)FindResource(chave);

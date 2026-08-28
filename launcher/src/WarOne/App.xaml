@@ -712,41 +712,6 @@
         </RadialGradientBrush>
 
 
-        <!-- ==================================================================
-             Pílula de estado do servidor
-
-             Era uma bolinha e uma palavra soltas no canto, do tamanho da
-             letra miúda ao lado. Estado de conexão não é nota de rodapé: é
-             a primeira coisa que alguém procura quando o launcher não faz o
-             que devia.
-
-             A pílula tem fundo e borda na cor do próprio estado, com alfa
-             baixo (1A é 10%, 4D é 30%). Isso dá presença sem gritar, e faz
-             verde e vermelho se distinguirem de relance mesmo para quem não
-             lê a palavra.
-
-             As três cores vivem aqui e não no código. Trocar o acento do
-             tema troca a pílula junto, o que não aconteceria se ela fosse
-             montada com valores fixos no code-behind.
-             ================================================================== -->
-        <Style x:Key="Pilula" TargetType="Border">
-            <Setter Property="CornerRadius" Value="11"/>
-            <Setter Property="Padding" Value="10,4"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="HorizontalAlignment" Value="Left"/>
-            <Setter Property="Background" Value="#141D2225"/>
-            <Setter Property="BorderBrush" Value="#3A4348"/>
-        </Style>
-
-        <SolidColorBrush x:Key="PilulaOnlineFundo"  Color="#1A00D96A"/>
-        <SolidColorBrush x:Key="PilulaOnlineBorda"  Color="#5900D96A"/>
-        <SolidColorBrush x:Key="PilulaOfflineFundo" Color="#1AE45C5C"/>
-        <SolidColorBrush x:Key="PilulaOfflineBorda" Color="#59E45C5C"/>
-        <SolidColorBrush x:Key="PilulaAtencaoFundo" Color="#1AE0A33C"/>
-        <SolidColorBrush x:Key="PilulaAtencaoBorda" Color="#59E0A33C"/>
-        <SolidColorBrush x:Key="PilulaNeutraFundo"  Color="#141D2225"/>
-        <SolidColorBrush x:Key="PilulaNeutraBorda"  Color="#FF3A4348"/>
 
 
         <!-- ==================================================================

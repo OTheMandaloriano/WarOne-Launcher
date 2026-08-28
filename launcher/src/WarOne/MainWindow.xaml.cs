@@ -56,6 +56,12 @@ public partial class MainWindow : Window
     /// </summary>
     private bool _clienteVerificado;
 
+    /// <summary>Verdadeiro enquanto a verificação ou o download rodam.</summary>
+    private bool _verificandoAgora;
+
+    /// <summary>O último estado que o servidor informou.</summary>
+    private EstadoDoServidor _estadoDoServidor = EstadoDoServidor.Verificando;
+
     /// <summary>
     /// O perfil como o servidor o devolveu, guardado para a janela de
     /// perfil não ter que buscar de novo. Buscar lá faria a janela abrir
@@ -777,8 +783,8 @@ public partial class MainWindow : Window
         _verificando = new CancellationTokenSource();
         var ct = _verificando.Token;
 
+        _verificandoAgora = true;
         LiberarJogar(false);
-        BotaoReparar.IsEnabled = false;
         BarraDoCliente.Visibility = Visibility.Visible;
         BarraDoCliente.IsIndeterminate = true;
         PercentualDoCliente.Text = "";
@@ -792,6 +798,7 @@ public partial class MainWindow : Window
             BarraDoCliente.Visibility = Visibility.Collapsed;
             EstadoDoCliente.Text = Idioma.T("principal.clientePronto");
             TextoVersao.Text = Idioma.T("cliente.semManifesto");
+            _verificandoAgora = false;
             LiberarJogar(true);
             return;
         }
@@ -827,13 +834,18 @@ public partial class MainWindow : Window
         }
         catch (OperationCanceledException)
         {
+            // Cancelada porque outra verificação começou. Quem começou vai
+            // cuidar dos botões; mexer neles aqui os deixaria no estado
+            // desta, que já não vale.
             return;
         }
         catch (Exception erro)
         {
+            _verificandoAgora = false;
             EstadoDoCliente.Text = Idioma.T("cliente.falhouVerificar");
             TextoVersao.Text = erro.Message;
             BarraDoCliente.Visibility = Visibility.Collapsed;
+            _verificandoAgora = false;
             LiberarJogar(true);
             return;
         }
@@ -845,8 +857,6 @@ public partial class MainWindow : Window
     private async Task ConcluirVerificacaoAsync(
         RelatorioDaVerificacao relatorio, string pasta, CancellationToken ct)
     {
-        BotaoReparar.IsEnabled = true;
-
         if (relatorio.EstaIntacto)
         {
             BarraDoCliente.Value = 100;
@@ -854,6 +864,7 @@ public partial class MainWindow : Window
             EstadoDoCliente.Text = Idioma.T("cliente.atualizado");
             TextoVersao.Text = string.Format(
                 Idioma.T("cliente.conferidos"), relatorio.Conferidos);
+            _verificandoAgora = false;
             LiberarJogar(true);
             return;
         }
@@ -866,6 +877,7 @@ public partial class MainWindow : Window
         if (string.IsNullOrWhiteSpace(_manifesto?.BaseDeDownload))
         {
             TextoVersao.Text = Idioma.T("cliente.semOndeBaixar");
+            _verificandoAgora = false;
             LiberarJogar(true);
             return;
         }
@@ -893,8 +905,10 @@ public partial class MainWindow : Window
         }
         catch (Exception erro)
         {
+            _verificandoAgora = false;
             EstadoDoCliente.Text = Idioma.T("cliente.falhouBaixar");
             TextoVersao.Text = erro.Message;
+            _verificandoAgora = false;
             LiberarJogar(true);
             return;
         }
@@ -921,21 +935,57 @@ public partial class MainWindow : Window
             TextoVersao.Text = Idioma.T("cliente.tenteReparar");
         }
 
+        _verificandoAgora = false;
         LiberarJogar(true);
     }
 
-    /// <summary>
-    /// Liga e desliga o JOGAR. O texto muda junto: um botão apagado sem
-    /// explicação faz a pessoa clicar várias vezes achando que travou.
-    /// </summary>
     private void LiberarJogar(bool pode)
     {
         _clienteVerificado = pode;
-        BotaoJogar.IsEnabled = pode && !_ocupado;
-        if (!_ocupado)
-            BotaoJogar.Content = pode
-                ? Idioma.T("principal.jogar")
-                : Idioma.T("cliente.aguarde");
+        AtualizarBotoes();
+    }
+
+    /// <summary>
+    /// Decide, num lugar só, se dá para jogar e se dá para reparar.
+    ///
+    /// <para><b>Três coisas independentes mandam nesses botões</b>: o
+    /// estado do servidor, que chega a cada vinte segundos; a verificação
+    /// dos arquivos, que termina uma vez; e o jogo estar abrindo agora.
+    /// Enquanto cada uma escrevia direto no botão, a última a rodar
+    /// vencia: o relógio do servidor reabilitava o JOGAR no meio de uma
+    /// verificação, e o fim de uma tentativa de abrir o jogo o reabilitava
+    /// mesmo com arquivo faltando.</para>
+    ///
+    /// <para>O texto acompanha o estado. Um botão apagado sem explicação
+    /// faz a pessoa clicar várias vezes achando que travou, e um botão
+    /// apagado dizendo "JOGAR" é pior ainda: ele afirma que dá para
+    /// jogar.</para>
+    /// </summary>
+    private void AtualizarBotoes()
+    {
+        // Abrindo o jogo: o texto é outro e nada mais importa.
+        if (_ocupado)
+        {
+            BotaoJogar.IsEnabled = false;
+            BotaoJogar.Content = Idioma.T("login.abrindo");
+            BotaoReparar.IsEnabled = false;
+            return;
+        }
+
+        // Verificando ou baixando: reparar de novo no meio faria duas
+        // leituras dos mesmos arquivos ao mesmo tempo.
+        BotaoReparar.IsEnabled = !_verificandoAgora && _manifesto is not null;
+
+        var servidorDeixa = _estadoDoServidor == EstadoDoServidor.NoAr;
+
+        BotaoJogar.IsEnabled = servidorDeixa && _clienteVerificado;
+        BotaoJogar.Content = _estadoDoServidor switch
+        {
+            EstadoDoServidor.Fora       => Idioma.T("login.servidorFora"),
+            EstadoDoServidor.Manutencao => Idioma.T("principal.emManutencao"),
+            _ when !_clienteVerificado  => Idioma.T("cliente.aguarde"),
+            _                           => Idioma.T("principal.jogar"),
+        };
     }
 
     /// <summary>
@@ -969,32 +1019,15 @@ public partial class MainWindow : Window
 
     private void MostrarStatus(EstadoDoServidor estado, int? jogadores)
     {
-        // Cada estado tem cor, palavra e tom de pílula. Os quatro andam
-        // juntos, e por isso saem da mesma decisão: em lugares separados,
-        // acrescentar um estado novo deixaria um deles para trás.
-        var (cor, texto, fundo, borda) = estado switch
+        // Cor e palavra saem da mesma decisão: em lugares separados,
+        // acrescentar um estado novo deixaria um dos dois para trás.
+        var (cor, texto) = estado switch
         {
-            EstadoDoServidor.NoAr =>
-                (Recurso("Acento"), Idioma.T("servidor.noAr"),
-                 Recurso("PilulaOnlineFundo"), Recurso("PilulaOnlineBorda")),
-
-            EstadoDoServidor.Manutencao =>
-                (Recurso("Atencao"), Idioma.T("servidor.manutencao"),
-                 Recurso("PilulaAtencaoFundo"), Recurso("PilulaAtencaoBorda")),
-
-            EstadoDoServidor.Fora =>
-                (Recurso("Perigo"), Idioma.T("servidor.fora"),
-                 Recurso("PilulaOfflineFundo"), Recurso("PilulaOfflineBorda")),
-
-            _ =>
-                (Recurso("TextoFraco"), Idioma.T("servidor.verificando"),
-                 Recurso("PilulaNeutraFundo"), Recurso("PilulaNeutraBorda"))
+            EstadoDoServidor.NoAr       => (Recurso("Acento"),     Idioma.T("servidor.noAr")),
+            EstadoDoServidor.Manutencao => (Recurso("Atencao"),    Idioma.T("servidor.manutencao")),
+            EstadoDoServidor.Fora       => (Recurso("Perigo"),     Idioma.T("servidor.fora")),
+            _                           => (Recurso("TextoFraco"), Idioma.T("servidor.verificando")),
         };
-
-        // Sem caixa nem borda para pintar: o estado agora é o ponto e a
-        // palavra. Os tons de pílula continuam definidos no tema porque a
-        // janela de login ainda os usa.
-        _ = (fundo, borda);
 
         LuzStatus.Fill = cor;
         HaloStatus.Fill = cor;
@@ -1026,20 +1059,13 @@ public partial class MainWindow : Window
                 ? Idioma.T("servidor.umJogando")
                 : string.Format(Idioma.T("servidor.jogando"), jogadores);
 
-        if (_ocupado) return;
-
         // Manutenção impede de jogar tanto quanto o servidor fora do ar.
-        // A porta responde, então o jogo abriria, e é exatamente por isso
-        // que a trava precisa estar aqui: sem ela alguém entraria no meio
-        // de uma migração de banco e perderia progresso.
-        var podeJogar = estado == EstadoDoServidor.NoAr;
-        BotaoJogar.IsEnabled = podeJogar && _clienteVerificado;
-        BotaoJogar.Content = estado switch
-        {
-            EstadoDoServidor.Fora       => Idioma.T("login.servidorFora"),
-            EstadoDoServidor.Manutencao => Idioma.T("principal.emManutencao"),
-            _                           => Idioma.T("principal.jogar")
-        };
+        // A porta responde, então o jogo abriria, e é por isso que a trava
+        // precisa existir: sem ela alguém entraria no meio de uma migração
+        // de banco e perderia progresso. Quem aplica a regra é o
+        // AtualizarBotoes, que também sabe da verificação em andamento.
+        _estadoDoServidor = estado;
+        AtualizarBotoes();
     }
 
     private SolidColorBrush Recurso(string chave) => (SolidColorBrush)FindResource(chave);
@@ -1068,15 +1094,13 @@ public partial class MainWindow : Window
         }
 
         _ocupado = true;
-        BotaoJogar.IsEnabled = false;
-        BotaoJogar.Content = Idioma.T("login.abrindo");
+        AtualizarBotoes();
 
         var resultado = _jogo.Abrir(_sessao.Login, _sessao.Senha);
         if (!resultado.Deu)
         {
             _ocupado = false;
-            BotaoJogar.IsEnabled = true;
-            BotaoJogar.Content = Idioma.T("principal.jogar");
+            AtualizarBotoes();
             Recado(resultado.Erro ?? Idioma.T("recado.naoAbriu"));
             return;
         }
@@ -1093,8 +1117,11 @@ public partial class MainWindow : Window
         WindowState = WindowState.Minimized;
         PainelAbrindo.Visibility = Visibility.Collapsed;
         _ocupado = false;
-        BotaoJogar.IsEnabled = true;
-        BotaoJogar.Content = Idioma.T("principal.jogar");
+
+        // Passa pela decisão em vez de reabilitar direto. Reabilitando
+        // direto, voltar do jogo liberava o JOGAR mesmo com arquivo
+        // faltando ou com o servidor em manutenção.
+        AtualizarBotoes();
     }
 
     // =====================================================================

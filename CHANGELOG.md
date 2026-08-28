@@ -8,6 +8,14 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ### Adicionado
 
+**O JOGAR passou a respeitar quem manda nele.** Três coisas independentes decidem se dá para jogar: o estado do servidor, que chega a cada vinte segundos; a verificação dos arquivos, que termina uma vez; e o jogo estar abrindo agora. Enquanto cada uma escrevia direto no botão, a última a rodar vencia — o relógio do servidor reabilitava o JOGAR no meio de uma verificação, e voltar do jogo o reabilitava mesmo com arquivo faltando. Agora as três alimentam uma decisão só.
+
+O texto acompanha o estado. Um botão apagado dizendo "JOGAR" é pior que um botão apagado sem explicação: ele afirma que dá para jogar.
+
+Verificado por automação, lendo `IsEnabled` em vez de olhar a captura: durante o reparo, JOGAR fica em **AGUARDE desligado** e REPARAR desligado junto — reparar de novo no meio faria duas leituras dos mesmos arquivos ao mesmo tempo.
+
+**A tela de login recebeu o mesmo indicador de status** da janela principal: rótulo, ponto e halo. Ela tinha ficado com a pílula antiga. Duas telas mostrando a mesma informação de dois jeitos obriga a aprender duas vezes.
+
 **O status foi para o rodapé, abaixo da linha de build**, e ficou só com o rótulo e o ponto. É onde ele pertence: o rodapé já reúne o que se sabe sobre esta instalação (quantos arquivos, qual versão, se está em dia), e o estado do servidor é a última peça da mesma frase. Na barra de cima ele disputava atenção com a navegação.
 
 A palavra "Online" saiu porque repetia o que o ponto verde já dizia. Verde, âmbar e vermelho são lidos sem legenda em qualquer lugar; o nome do estado continua na dica do mouse, junto do endereço. O ponto ganhou um halo apagado na mesma cor, que é o que dá leitura de luz acesa em vez de círculo pintado.
