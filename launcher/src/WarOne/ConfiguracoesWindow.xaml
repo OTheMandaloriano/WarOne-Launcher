@@ -201,6 +201,39 @@
                         </StackPanel>
                     </Button>
 
+                    <TextBlock x:Name="RotuloSobre" Text="SOBRE"
+                               Style="{StaticResource Rotulo}" Margin="0,20,0,10"/>
+
+                    <!-- A build do jogo e a versão do launcher.
+                    
+                         Não é enfeite: quando alguém relata um problema, a
+                         primeira pergunta é "qual versão?", e sem um lugar
+                         para ler isso a resposta vira adivinhação. Fica
+                         numa caixa que não é botão, porque não há nada
+                         para clicar. -->
+                    <Border Style="{StaticResource LinhaComControle}" Padding="14,4">
+                        <StackPanel>
+                            <Grid Style="{StaticResource LinhaDeDado}">
+                                <TextBlock x:Name="RotuloBuildJogo" Text="Build do jogo"
+                                           Style="{StaticResource ChaveDoDado}"/>
+                                <TextBlock x:Name="ValorBuildJogo" Text="&#8212;"
+                                           Style="{StaticResource ValorDoDado}"/>
+                            </Grid>
+                            <Grid Style="{StaticResource LinhaDeDado}">
+                                <TextBlock x:Name="RotuloVersaoLauncher" Text="Versão do launcher"
+                                           Style="{StaticResource ChaveDoDado}"/>
+                                <TextBlock x:Name="ValorVersaoLauncher" Text="&#8212;"
+                                           Style="{StaticResource ValorDoDado}"/>
+                            </Grid>
+                            <Grid Style="{StaticResource LinhaDeDado}">
+                                <TextBlock x:Name="RotuloServidorNome" Text="Servidor"
+                                           Style="{StaticResource ChaveDoDado}"/>
+                                <TextBlock x:Name="ValorServidorNome" Text="&#8212;"
+                                           Style="{StaticResource ValorDoDado}"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
                     <Border x:Name="CaixaRecado" Visibility="Collapsed"
                             Background="{DynamicResource SuperficieAlta}"
                             BorderThickness="2,0,0,0" BorderBrush="{DynamicResource Acento}"

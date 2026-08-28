@@ -40,6 +40,15 @@ public partial class ConfiguracoesWindow : Window
         TituloTelaCheia.Text = Idioma.T("config.telaCheia");
         SubTelaCheia.Text = Idioma.T("config.telaCheiaSub");
         DicaEsc.Text = Idioma.T("config.dicaEsc");
+
+        RotuloSobre.Text = Idioma.T("config.sobre");
+        RotuloBuildJogo.Text = Idioma.T("config.buildJogo");
+        RotuloVersaoLauncher.Text = Idioma.T("config.versaoLauncher");
+        RotuloServidorNome.Text = Idioma.T("perfil.servidor");
+
+        ValorBuildJogo.Text = _config.VersaoDoJogo;
+        ValorVersaoLauncher.Text = VersaoDoLauncher();
+        ValorServidorNome.Text = _config.NomeDoServidor;
         TituloLimparLogin.Text = Idioma.T("config.limparLogin");
         SubLimparLogin.Text = Idioma.T("config.limparLoginSub");
         TituloCapturas.Text = Idioma.T("config.capturas");
@@ -63,6 +72,27 @@ public partial class ConfiguracoesWindow : Window
     /// que ninguém decifra sem clicar. E sigla não é nome: quem procura
     /// inglês procura "English".</para>
     /// </summary>
+    /// <summary>
+    /// A versão deste executável.
+    ///
+    /// <para>Vem do próprio assembly, e não de uma constante escrita à
+    /// mão. Constante à mão fica para trás na primeira vez que alguém
+    /// esquece de atualizá-la, e uma versão errada é pior que nenhuma:
+    /// manda quem investiga procurar defeito na build errada.</para>
+    /// </summary>
+    private static string VersaoDoLauncher()
+    {
+        try
+        {
+            var nome = System.Reflection.Assembly.GetExecutingAssembly().GetName();
+            return nome.Version?.ToString(3) ?? "—";
+        }
+        catch
+        {
+            return "—";
+        }
+    }
+
     private void MarcarIdioma()
     {
         var atual = Idioma.Descrever(Idioma.Atual);

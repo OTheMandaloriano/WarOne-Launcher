@@ -8,6 +8,16 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ### Adicionado
 
+**Um launcher por vez.** Abrir o segundo pede que o primeiro feche e espera. Dois launchers abertos gravam o mesmo `launcher.config.json`, escrevem no mesmo `erro.log` e oferecem o botão JOGAR para um jogo que só abre uma vez. Pede antes de matar: o `WM_CLOSE` deixa o outro encerrar limpo, e um JSON truncado por gravação abortada é um launcher que não abre mais. Só encerra launcher do mesmo executável, porque duas instalações em pastas diferentes são dois servidores diferentes.
+
+**O launcher sai quando o jogo abre**, em vez de minimizar. O trabalho dele acabou, e uma janela minimizada é só mais uma coisa para fechar depois de jogar. Espera seis segundos antes: a caixa "Too many apps" aparece por volta de 900 ms e quem a responde vive neste processo.
+
+**Faxina automática na abertura.** O jogo escreve um log a cada execução e nunca apaga nenhum: aqui a pasta tinha 57 arquivos em `LogBackups`. Agora ficam os cinco mais recentes, e na raiz fica o último de cada tipo. A lista do que sai é fechada e por nome; um filtro por "o que não parece importante" apagaria a primeira coisa que alguém guardasse ali. O `imgui.ini` ficou de fora de propósito: é configuração de uma ferramenta de terceiros, e apagar o que é do outro sem pedir não é faxina.
+
+**O status virou frase.** "Servidor disponível" diz sozinho o que um rótulo `STATUS` mais um ponto verde pedia para o leitor deduzir. E o endereço saiu de vez, inclusive da dica: é a primeira coisa que vaza numa captura publicada num grupo, e quem vai jogar não precisa dele.
+
+**As configurações ganharam a seção SOBRE**, com a build do jogo, a versão do launcher e o nome do servidor. Quando alguém relata um problema a primeira pergunta é "qual versão?", e sem um lugar para ler isso a resposta vira adivinhação. A versão vem do próprio assembly: uma constante escrita à mão fica para trás na primeira vez que alguém esquece de atualizá-la, e versão errada é pior que nenhuma.
+
 **O JOGAR passou a respeitar quem manda nele.** Três coisas independentes decidem se dá para jogar: o estado do servidor, que chega a cada vinte segundos; a verificação dos arquivos, que termina uma vez; e o jogo estar abrindo agora. Enquanto cada uma escrevia direto no botão, a última a rodar vencia — o relógio do servidor reabilitava o JOGAR no meio de uma verificação, e voltar do jogo o reabilitava mesmo com arquivo faltando. Agora as três alimentam uma decisão só.
 
 O texto acompanha o estado. Um botão apagado dizendo "JOGAR" é pior que um botão apagado sem explicação: ele afirma que dá para jogar.

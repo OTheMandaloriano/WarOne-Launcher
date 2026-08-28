@@ -678,64 +678,52 @@
                                    Foreground="{DynamicResource TextoFraco}"
                                    TextTrimming="CharacterEllipsis" Margin="0,7,0,0"/>
 
-                        <!-- Estado do servidor, embaixo da linha de build.
-                        
-                             Aqui é onde ele pertence: o rodapé já reúne o
-                             que se sabe sobre esta instalação (quantos
-                             arquivos, qual versão, se está em dia), e o
-                             estado do servidor é a última peça dessa mesma
-                             frase. Na barra de cima, entre as abas e o
-                             perfil, ele disputava atenção com a navegação.
-                        
-                             Só o rótulo e o ponto. A palavra "Online" ao
-                             lado de um ponto verde repete o que o ponto já
-                             disse, e verde, âmbar e vermelho são lidos sem
-                             legenda em qualquer lugar. O nome do estado
-                             continua na dica, para quem quiser confirmar. -->
+                        <!-- Estado do servidor.
+
+                             O que aparece é uma frase, e não um rótulo com
+                             um ponto ao lado: "Servidor disponível" diz
+                             sozinho o que "STATUS" mais um círculo verde
+                             pedia para o leitor deduzir.
+
+                             O endereço não aparece em lugar nenhum, nem na
+                             dica. Ele não ajuda quem vai jogar, e é a
+                             primeira coisa que vaza numa captura de tela
+                             publicada num grupo. Quem administra o servidor
+                             já sabe o endereço; quem joga não precisa
+                             dele. -->
                         <StackPanel x:Name="PilulaStatus" Orientation="Horizontal"
-                                    HorizontalAlignment="Left" Margin="0,9,0,0"
+                                    HorizontalAlignment="Left" Margin="0,10,0,0"
                                     Background="Transparent">
-                            <StackPanel.ToolTip>
-                                <ToolTip x:Name="DicaDoEndereco" Content="&#8212;"/>
-                            </StackPanel.ToolTip>
-
-                            <TextBlock x:Name="RotuloStatus" Text="STATUS"
-                                       FontFamily="Segoe UI" FontSize="9"
-                                       FontWeight="Bold"
-                                       Foreground="#FF5C666B"
-                                       VerticalAlignment="Center"/>
-
-                            <!-- Um halo atrás do ponto, na mesma cor e bem
-                                 apagado. É o que dá a leitura de luz acesa
-                                 em vez de círculo pintado, e o que faz um
-                                 ponto de 7 px ser notado num rodapé. -->
-                            <Grid VerticalAlignment="Center" Margin="9,0,0,0">
-                                <Ellipse x:Name="HaloStatus" Width="15" Height="15"
-                                         Fill="{DynamicResource TextoFraco}" Opacity="0.22"/>
+                            <Grid VerticalAlignment="Center" Width="16" Height="16">
+                                <Ellipse x:Name="HaloStatus" Width="14" Height="14"
+                                         Fill="{DynamicResource TextoFraco}" Opacity="0.20"/>
                                 <Ellipse x:Name="LuzStatus" Width="7" Height="7"
                                          Fill="{DynamicResource TextoFraco}"/>
                             </Grid>
 
-                            <TextBlock x:Name="TextoStatus" Text="Verificando"
-                                       Visibility="Collapsed"/>
+                            <TextBlock x:Name="TextoStatus" Text="Verificando o servidor"
+                                       FontFamily="Segoe UI" FontSize="11"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextoFraco}"
+                                       VerticalAlignment="Center" Margin="8,0,0,0"/>
 
                             <!-- Quantos estão jogando, e só quando há
                                  alguém. Zero é o normal num servidor
                                  pequeno e não é notícia. -->
                             <StackPanel x:Name="PainelJogadores" Orientation="Horizontal"
-                                        VerticalAlignment="Center" Margin="16,0,0,0"
+                                        VerticalAlignment="Center" Margin="0,0,0,0"
                                         Visibility="Collapsed">
-                                <Path Data="M 6,1 A 2.6,2.6 0 1 1 6,6.2 A 2.6,2.6 0 1 1 6,1 Z M 1,12 C 1,9.2 3.2,7.8 6,7.8 C 8.8,7.8 11,9.2 11,12 Z M 11.6,2.2 A 2.1,2.1 0 1 1 11.6,6.4 M 12.4,7.9 C 14.4,8.2 15.6,9.4 15.6,12 L 12.6,12 C 12.6,10.3 12.2,9 12.4,7.9 Z"
-                                      Fill="{DynamicResource Acento}" Stretch="Uniform"
-                                      Width="13" Height="13" VerticalAlignment="Center"/>
+                                <TextBlock Text="&#183;" FontFamily="Segoe UI" FontSize="11"
+                                           Foreground="{DynamicResource TextoFraco}"
+                                           VerticalAlignment="Center" Margin="7,0"/>
                                 <TextBlock x:Name="ContagemJogadores" Text=""
-                                           FontFamily="Segoe UI" FontSize="10.5"
-                                           FontWeight="SemiBold"
-                                           Foreground="{DynamicResource Texto}"
-                                           VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                           FontFamily="Segoe UI" FontSize="11"
+                                           Foreground="{DynamicResource TextoFraco}"
+                                           VerticalAlignment="Center"/>
                             </StackPanel>
                         </StackPanel>
 
+                        <TextBlock x:Name="RotuloStatus" Visibility="Collapsed"/>
                         <TextBlock x:Name="SeparadorStatus" Visibility="Collapsed"/>
                         <TextBlock x:Name="EnderecoServidor" Text="&#8212;"
                                    Visibility="Collapsed"/>

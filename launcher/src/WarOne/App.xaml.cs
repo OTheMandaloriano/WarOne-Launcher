@@ -50,6 +50,23 @@ public partial class App : Application
         // meio do caminho. Quem decide a hora de sair é este arquivo.
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
+        // Um launcher por vez. Se já havia outro, ele é convidado a sair
+        // antes desta janela aparecer: dois launchers gravam o mesmo
+        // arquivo de configuração e oferecem o mesmo botão de jogar para
+        // um jogo que só abre uma vez.
+        if (!InstanciaUnica.Tomar())
+        {
+            MessageBox.Show(
+                "Já existe um WarOne aberto e ele não respondeu ao pedido de fechar." +
+                Environment.NewLine + Environment.NewLine +
+                "Encerre-o pelo Gerenciador de Tarefas e abra de novo.",
+                "WarOne", MessageBoxButton.OK, MessageBoxImage.Information);
+            Shutdown();
+            return;
+        }
+
+        Exit += (_, _) => InstanciaUnica.Soltar();
+
         var config = Configuracao.Carregar();
         // Vazio quer dizer que ninguém escolheu ainda: vale o do
         // sistema. Uma escolha gravada vence, porque foi uma decisão.

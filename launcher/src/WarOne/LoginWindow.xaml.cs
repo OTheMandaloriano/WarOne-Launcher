@@ -34,7 +34,6 @@ public partial class LoginWindow : Window
 
         TituloServidor.Text = config.NomeDoServidor;
         EnderecoServidor.Text = $"{config.Endereco}:{config.Porta}";
-        DicaDoEndereco.Content = EnderecoServidor.Text;
 
         AplicarTextos();
         AplicarImagemDeFundo();
@@ -69,7 +68,6 @@ public partial class LoginWindow : Window
         // O painel de confirmação não entra aqui: quem escreve nele é o
         // momento do login. Sobrescrever na troca de idioma apagaria
         // "processando" e poria "confirmado" numa conta ainda em análise.
-        RotuloStatus.Text = Idioma.T("servidor.rotulo");
         DicaLogin.Text = Idioma.T("login.dicaUsuario");
         DicaSenha.Text = Idioma.T("login.dicaSenha");
 
@@ -242,11 +240,14 @@ public partial class LoginWindow : Window
 
         LuzStatus.Fill = cor;
         HaloStatus.Fill = cor;
-
-        // O nome do estado vive na dica, junto do endereço, como na janela
-        // principal. O ponto já diz o que precisa ser dito de relance.
         TextoStatus.Text = texto;
-        DicaDoEndereco.Content = $"{texto}  ·  {EnderecoServidor.Text}";
+
+        // Discreto quando está tudo bem; colorido quando há o que
+        // comunicar. Um "Servidor disponível" em verde vibrante puxa o
+        // olho para algo que não pede ação nenhuma.
+        TextoStatus.Foreground = estado == EstadoDoServidor.NoAr
+            ? Recurso("TextoFraco")
+            : cor;
     }
 
     private SolidColorBrush Recurso(string chave) => (SolidColorBrush)FindResource(chave);

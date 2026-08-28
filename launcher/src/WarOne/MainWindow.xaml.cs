@@ -91,7 +91,6 @@ public partial class MainWindow : Window
 
         TituloServidor.Text = config.NomeDoServidor;
         EnderecoServidor.Text = $"{config.Endereco}:{config.Porta}";
-        DicaDoEndereco.Content = EnderecoServidor.Text;
 
         AplicarTextos();
         AplicarImagemDeFundo();
@@ -117,6 +116,12 @@ public partial class MainWindow : Window
 
         MostrarLinks();
 
+        // A faxina roda em segundo plano, na abertura. O jogo escreve um
+        // log a cada execução e nunca apaga nenhum; sem isso a pasta
+        // acumula centenas de arquivos que ninguém vai ler. Guarda os mais
+        // recentes, que são os que alguém abre quando algo dá errado.
+        _ = Task.Run(() => Faxina.Limpar(_config.DescobrirPastaDoJogo()));
+
         // A verificação dos arquivos começa junto com a janela e o JOGAR
         // fica desligado até ela terminar. É rápida quando não há nada a
         // fazer, e quando há, é exatamente o que precisava ser feito antes
@@ -134,7 +139,6 @@ public partial class MainWindow : Window
         // estiver no ar, e sobrescrever na troca de idioma apagaria a
         // notícia por cima do texto de exemplo.
         EstadoDoCliente.Text = Idioma.T("principal.clientePronto");
-        RotuloStatus.Text = Idioma.T("servidor.rotulo");
 
         TituloRankJogadores.Text = Idioma.T("ranking.jogadores");
         TituloRankClas.Text = Idioma.T("ranking.clas");
@@ -1031,12 +1035,15 @@ public partial class MainWindow : Window
 
         LuzStatus.Fill = cor;
         HaloStatus.Fill = cor;
-
-        // O nome do estado vive na dica, junto do endereço. O ponto já diz
-        // o que precisa ser dito de relance; a dica é para quem quer
-        // confirmar em palavras.
         TextoStatus.Text = texto;
-        DicaDoEndereco.Content = $"{texto}  ·  {EnderecoServidor.Text}";
+
+        // O texto acompanha a cor quando há o que comunicar, e fica
+        // discreto quando o estado é o normal. Um "Servidor disponível" em
+        // verde vibrante puxa o olho para uma informação que não pede
+        // ação nenhuma.
+        TextoStatus.Foreground = estado == EstadoDoServidor.NoAr
+            ? Recurso("TextoFraco")
+            : cor;
 
         // A contagem só aparece quando há alguém jogando.
         //
@@ -1112,16 +1119,22 @@ public partial class MainWindow : Window
             _ = DialogoDoJogo.ResponderQuandoAparecerAsync(_jogo.UltimoPid, TimeSpan.FromSeconds(45));
 
         PainelAbrindo.Visibility = Visibility.Visible;
+
+        // Seis segundos antes de sair de cena.
+        //
+        // Não é espera decorativa: a caixa "Too many apps" do jogo aparece
+        // por volta de 900 ms, e quem a responde é um laço de eventos que
+        // vive neste processo. Fechar o launcher antes disso deixaria a
+        // caixa na tela esperando um clique que ninguém vai dar.
         await Task.Delay(TimeSpan.FromSeconds(6));
 
-        WindowState = WindowState.Minimized;
-        PainelAbrindo.Visibility = Visibility.Collapsed;
+        // O launcher sai. O trabalho dele acabou quando o jogo abriu, e
+        // uma janela minimizada na barra de tarefas é só uma coisa a mais
+        // para fechar depois de jogar. Quem quiser voltar abre de novo.
+        // Fechar aqui encerra o launcher: o App só volta ao login quando
+        // a janela pede troca de conta, e ela não pediu.
         _ocupado = false;
-
-        // Passa pela decisão em vez de reabilitar direto. Reabilitando
-        // direto, voltar do jogo liberava o JOGAR mesmo com arquivo
-        // faltando ou com o servidor em manutenção.
-        AtualizarBotoes();
+        Close();
     }
 
     // =====================================================================

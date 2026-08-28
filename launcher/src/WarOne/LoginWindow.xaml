@@ -83,34 +83,28 @@
                      publica pedindo ajuda. Continua na dica do mouse, para
                      quem precisa dele saber conferir sem ter que abrir o
                      arquivo de configuração. -->
-                <!-- Mesmo desenho do rodapé da janela principal: rótulo,
-                     ponto na cor do estado e um halo apagado atrás dele.
-                     Duas telas mostrando a mesma informação de dois jeitos
-                     diferentes obriga a aprender duas vezes. -->
+                <!-- Mesma frase do rodapé da janela principal, para a
+                     mesma informação não ser dita de dois jeitos.
+
+                     O endereço não aparece nem na dica: é a primeira coisa
+                     que vaza numa captura publicada pedindo ajuda, e quem
+                     vai jogar não precisa dele. -->
                 <StackPanel x:Name="PilulaStatus" Orientation="Horizontal"
                             VerticalAlignment="Bottom" HorizontalAlignment="Left"
                             Margin="36,0,0,26" Background="Transparent">
-                    <StackPanel.ToolTip>
-                        <ToolTip x:Name="DicaDoEndereco" Content="&#8212;"/>
-                    </StackPanel.ToolTip>
-
-                    <TextBlock x:Name="RotuloStatus" Text="STATUS"
-                               FontFamily="Segoe UI" FontSize="9" FontWeight="Bold"
-                               Foreground="#FF5C666B" VerticalAlignment="Center"/>
-
-                    <Grid VerticalAlignment="Center" Margin="9,0,0,0">
-                        <Ellipse x:Name="HaloStatus" Width="15" Height="15"
-                                 Fill="{DynamicResource TextoFraco}" Opacity="0.22"/>
+                    <Grid VerticalAlignment="Center" Width="16" Height="16">
+                        <Ellipse x:Name="HaloStatus" Width="14" Height="14"
+                                 Fill="{DynamicResource TextoFraco}" Opacity="0.20"/>
                         <Ellipse x:Name="LuzStatus" Width="7" Height="7"
                                  Fill="{DynamicResource TextoFraco}"/>
                     </Grid>
-
-                    <TextBlock x:Name="TextoStatus" Text="Verificando"
-                               Visibility="Collapsed"/>
+                    <TextBlock x:Name="TextoStatus" Text="Verificando o servidor"
+                               FontFamily="Segoe UI" FontSize="11.5" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextoFraco}"
+                               VerticalAlignment="Center" Margin="8,0,0,0"/>
                 </StackPanel>
 
-                <!-- Preenchido pelo código e nunca desenhado: o endereço
-                     vive na dica acima. -->
+                <TextBlock x:Name="RotuloStatus" Visibility="Collapsed"/>
                 <TextBlock x:Name="EnderecoServidor" Text="&#8212;" Visibility="Collapsed"/>
             </Grid>
 
