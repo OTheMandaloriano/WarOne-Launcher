@@ -16,6 +16,7 @@ public static class Idioma
 {
     public const string Portugues = "pt";
     public const string Ingles = "en";
+    public const string Russo = "ru";
 
     public static string Atual { get; private set; } = Portugues;
 
@@ -26,6 +27,7 @@ public static class Idioma
         var novo = codigo?.ToLowerInvariant() switch
         {
             "en" or "en-us" => Ingles,
+            "ru" or "ru-ru" => Russo,
             _ => Portugues
         };
 
@@ -36,7 +38,12 @@ public static class Idioma
 
     public static string T(string chave)
     {
-        var tabela = Atual == Ingles ? _en : _pt;
+        var tabela = Atual switch
+        {
+            Ingles => _en,
+            Russo  => _ru,
+            _      => _pt,
+        };
         return tabela.TryGetValue(chave, out var texto) ? texto : chave;
     }
 
@@ -59,6 +66,7 @@ public static class Idioma
     {
         new Disponivel(Portugues, "Português", "PT", "br.png"),
         new Disponivel(Ingles,    "English",   "EN", "us.png"),
+        new Disponivel(Russo,     "Русский",   "RU", "ru.png"),
     };
 
     public static Disponivel Descrever(string codigo) =>
@@ -288,6 +296,15 @@ public static class Idioma
         ["cliente.falhouBaixar"]   = "Não consegui baixar",
         ["cliente.aguarde"]        = "AGUARDE",
         ["perfil.progresso"]       = "{0}% do caminho para a patente {1}. Faltam {2:N0} de experiência.",
+        ["config.github"]             = "Código-fonte no GitHub",
+        ["config.feitoPor"]           = "Desenvolvido por",
+        ["config.semVinculo"]         = "Projeto pessoal, sem vínculo com a Crytek ou a Level Up.",
+        ["login.acessoCliente"]       = "ACESSO DO CLIENTE",
+        ["noticias.destaque"]         = "DESTAQUE",
+        ["aba.inicio"]                = "INÍCIO",
+        ["aba.noticias"]              = "NOTÍCIAS",
+        ["aba.ranking"]               = "RANKING",
+        ["principal.reparar"]         = "REPARAR",
     };
 
     private static readonly Dictionary<string, string> _en = new()
@@ -466,5 +483,200 @@ public static class Idioma
         ["cliente.falhouBaixar"]   = "Could not download",
         ["cliente.aguarde"]        = "PLEASE WAIT",
         ["perfil.progresso"]       = "{0}% of the way to rank {1}. {2:N0} experience to go.",
+        ["config.github"]             = "Source code on GitHub",
+        ["config.feitoPor"]           = "Developed by",
+        ["config.semVinculo"]         = "Personal project, not affiliated with Crytek or Level Up.",
+        ["login.acessoCliente"]       = "CLIENT ACCESS",
+        ["noticias.destaque"]         = "FEATURED",
+        ["aba.inicio"]                = "HOME",
+        ["aba.noticias"]              = "NEWS",
+        ["aba.ranking"]               = "RANKING",
+        ["principal.reparar"]         = "REPAIR",
     };
+
+    /// <summary>
+    /// Russo.
+    ///
+    /// <para>O Warface nasceu na Rússia e a comunidade de servidores
+    /// próprios do jogo é majoritariamente russa: quem procura por
+    /// emulador acha documentação e ferramentas nessa língua antes de
+    /// achar em qualquer outra. Um launcher que só fala português e inglês
+    /// deixa de fora justamente quem mais entende do assunto.</para>
+    /// </summary>
+    private static readonly Dictionary<string, string> _ru = new()
+    {
+        ["abertura.lendoConfig"]         = "чтение настроек",
+        ["abertura.jogoEncontrado"]      = "файлы игры найдены",
+        ["abertura.jogoNaoEncontrado"]   = "игра не найдена в этой папке",
+        ["abertura.sincronizando"]       = "синхронизация с сервером",
+        ["abertura.emManutencao"]        = "сервер на техобслуживании",
+        ["abertura.rotuloErro"]          = "Ошибка {0}",
+        ["abertura.recursos"]            = "подготовка ресурсов",
+        ["abertura.recursosContando"]    = "подготовка ресурсов {0}/{1}...",
+        ["abertura.rotuloProgresso"]     = "ЛАУНЧЕР {0}%",
+        ["abertura.verificando"]         = "проверка файлов",
+        ["abertura.conectando"]          = "подключение к серверу",
+        ["abertura.pronto"]              = "сервер доступен",
+        ["abertura.semResposta"]         = "сервер не ответил",
+        ["abertura.erroTitulo"]          = "Нет соединения",
+        ["abertura.tentarDeNovo"]        = "ПОВТОРИТЬ",
+        ["abertura.continuar"]           = "ПРОДОЛЖИТЬ ВСЁ РАВНО",
+        ["login.chamada"]                = "ВХОД В {0}",
+        ["login.subchamada"]             = "Введите логин и пароль для доступа к клиенту.",
+        ["login.usuario"]                = "ЛОГИН",
+        ["login.senha"]                  = "ПАРОЛЬ",
+        ["login.lembrar"]                = "Запомнить меня",
+        ["login.processandoTitulo"]      = "ВХОД В СИСТЕМУ",
+        ["login.processandoDetalhe"]     = "Проверка данных на сервере...",
+        ["login.dicaUsuario"]            = "Введите логин",
+        ["login.dicaSenha"]              = "Введите пароль",
+        ["login.permanecer"]             = "Оставаться в системе",
+        ["login.entrar"]                 = "ВОЙТИ",
+        ["principal.jogar"]              = "ИГРАТЬ",
+        ["principal.conectado"]          = "вы вошли",
+        ["principal.clientePronto"]      = "Клиент готов",
+        ["principal.clienteAusente"]     = "Клиент не найден",
+        ["principal.abrindoTitulo"]      = "ЗАПУСК ИГРЫ",
+        ["principal.abrindoDetalhe"]     = "В первый раз это занимает около минуты.",
+        ["login.verificando"]            = "ПРОВЕРКА...",
+        ["login.abrindo"]                = "ЗАПУСК...",
+        ["login.servidorFora"]           = "СЕРВЕР НЕДОСТУПЕН",
+        ["login.mostrarSenha"]           = "Показать пароль",
+        ["login.ocultarSenha"]           = "Скрыть пароль",
+        ["servidor.rotulo"]              = "СТАТУС",
+        ["servidor.noAr"]                = "Сервер доступен",
+        ["servidor.manutencao"]          = "Сервер на техобслуживании",
+        ["principal.emManutencao"]       = "ТЕХОБСЛУЖИВАНИЕ",
+        ["servidor.fora"]                = "Сервер недоступен",
+        ["servidor.verificando"]         = "Проверка сервера",
+        ["servidor.ninguem"]             = "никто не играет",
+        ["servidor.umJogando"]           = "1 в игре",
+        ["servidor.jogando"]             = "{0} в игре",
+        ["recado.digiteLogin"]           = "Введите логин.",
+        ["recado.digiteSenha"]           = "Введите пароль.",
+        ["recado.jaAberto"]              = "Игра уже запущена на этом компьютере.",
+        ["recado.semPasta"]              = "Папка с игрой не найдена. Откройте настройки и укажите её.",
+        ["recado.senhaErrada"]           = "Неверный логин или пароль.",
+        ["recado.semResposta"]           = "Сервер не ответил. Возможно, он выключен.",
+        ["recado.naoConferi"]            = "Не удалось проверить логин: {0}",
+        ["recado.naoAbriu"]              = "Не удалось запустить игру.",
+        ["confirmado.titulo"]            = "ВХОД ВЫПОЛНЕН",
+        ["confirmado.detalhe"]           = "Аккаунт подтверждён. Запуск игры...",
+        ["config.titulo"]                = "АККАУНТ И НАСТРОЙКИ",
+        ["config.perfil"]                = "ПРОФИЛЬ",
+        ["config.login"]                 = "Логин",
+        ["config.perfilDepois"]          = "Имя и звание появятся после первого входа в игру",
+        ["config.opcoes"]                = "ЛАУНЧЕР",
+        ["config.idioma"]                = "Язык лаунчера",
+        ["config.limparLogin"]           = "Очистить сохранённый логин",
+        ["config.limparLoginSub"]        = "Удаляет запомненный аккаунт с этого компьютера",
+        ["config.capturas"]              = "Скриншоты",
+        ["config.capturasSub"]           = "Открывает папку со скриншотами игры",
+        ["config.trocarConta"]           = "СМЕНИТЬ АККАУНТ",
+        ["config.trocarContaSub"]        = "Выход из аккаунта и возврат к экрану входа",
+        ["config.arquivo"]               = "Файл настроек",
+        ["config.arquivoSub"]            = "Открывает launcher.config.json в Блокноте",
+        ["config.ajustes"]               = "Сохранённые настройки игры",
+        ["config.ajustesSub"]            = "Открывает папку, где игра хранит настройки и кэш",
+        ["config.ajustesLimpar"]         = "Очистить сохранённые настройки",
+        ["config.ajustesVazioSub"]       = "Пока ничего не сохранено",
+        ["config.ajustesResumo"]         = "{0} файлов, {1:N0} МБ настроек, кэша и предпочтений.",
+        ["config.ajustesAntigos"]        = "{0} файлов, {1:N0} МБ, включая данные {2}-дневной давности. Очистка вернёт игру к исходному состоянию.",
+        ["config.ajustesConfirmar"]      = "Это переместит {0} файлов ({1:N0} МБ) в соседнюю папку, и игра создаст всё необходимое при следующем запуске.\n\nВы потеряете только локальные предпочтения: громкость, разрешение и подобное. Аккаунт, профиль и прогресс хранятся на сервере и не пострадают.\n\nОчистить сейчас?",
+        ["config.ajustesLimpos"]         = "Настройки очищены. Игра создаст их заново при следующем запуске.",
+        ["config.ajustesJaVazio"]        = "Нет сохранённых настроек для очистки.",
+        ["config.ajustesFalhou"]         = "Не удалось очистить. Закройте игру и попробуйте снова.",
+        ["config.ajustesNaoAchei"]       = "Не удалось найти папку с настройками игры.",
+        ["config.fechar"]                = "ЗАКРЫТЬ",
+        ["config.servidor"]              = "Сервер",
+        ["config.versao"]                = "Версия игры",
+        ["config.loginLimpo"]            = "Сохранённый логин удалён с этого компьютера.",
+        ["config.semCapturas"]           = "Папка со скриншотами не найдена.",
+        ["rodape.configuracoes"]         = "настройки",
+        ["rodape.build"]                 = "сборка {0}",
+        ["perfil.patenteNumero"]         = "Звание {0}",
+        ["perfil.semPerfil"]             = "Персонаж ещё не создан",
+        ["perfil.conectado"]             = "вы вошли",
+        ["noticias.todas"]               = "ВСЕ",
+        ["noticias.nenhuma"]             = "Объявлений пока нет.",
+        ["noticias.nadaEncontrado"]      = "Ничего не найдено по запросу.",
+        ["noticias.buscar"]              = "Поиск по объявлениям",
+        ["ranking.jogadores"]            = "РЕЙТИНГ ИГРОКОВ",
+        ["ranking.clas"]                 = "РЕЙТИНГ КЛАНОВ",
+        ["ranking.buscarJogador"]        = "Поиск игрока",
+        ["ranking.buscarCla"]            = "Поиск клана",
+        ["ranking.semJogadores"]         = "В рейтинге пока никого нет. Он заполняется по мере игры.",
+        ["ranking.semClas"]              = "Кланов пока нет.",
+        ["ranking.nadaEncontrado"]       = "Ничего не найдено по запросу.",
+        ["perfil.saldo"]                 = "БАЛАНС",
+        ["perfil.conta"]                 = "АККАУНТ",
+        ["perfil.login"]                 = "Логин",
+        ["perfil.experiencia"]           = "Опыт",
+        ["perfil.cla"]                   = "Клан",
+        ["perfil.servidor"]              = "Сервер",
+        ["perfil.proximaPatente"]        = "СЛЕДУЮЩЕЕ ЗВАНИЕ",
+        ["perfil.gp"]                    = "GP",
+        ["perfil.cash"]                  = "Warcash",
+        ["perfil.coroa"]                 = "Короны",
+        ["perfil.trocarConta"]           = "СМЕНИТЬ АККАУНТ",
+        ["perfil.fechar"]                = "ЗАКРЫТЬ",
+        ["perfil.semPatente"]            = "звания пока нет",
+        ["perfil.semCla"]                = "без клана",
+        ["perfil.semApi"]                = "Сервер не публикует данные профиля. Лаунчер работает как обычно, просто не может их показать.",
+        ["perfil.aindaNaoJogou"]         = "Аккаунт существует, а персонаж ещё нет. Он создаётся при первом входе в игру.",
+        ["perfil.faltam"]                = "Осталось {0:N0} опыта.",
+        ["perfil.faltamPara"]            = "Осталось {0:N0} опыта до звания {1}.",
+        ["config.sobre"]                 = "О ПРОГРАММЕ",
+        ["config.buildJogo"]             = "Сборка игры",
+        ["config.versaoLauncher"]        = "Версия лаунчера",
+        ["config.jogo"]                  = "ИГРА",
+        ["config.conta"]                 = "АККАУНТ",
+        ["config.idiomaSub"]             = "Сначала используется язык Windows, пока вы не выберете свой.",
+        ["config.telaCheia"]             = "Полный экран без рамки",
+        ["config.telaCheiaSub"]          = "Использует весь экран без рамки Windows. Если выключено, игра запускается в окне.",
+        ["config.telaCheiaLigada"]       = "Со следующего запуска игра откроется в полноэкранном режиме без рамки.",
+        ["config.telaCheiaDesligada"]    = "Со следующего запуска игра откроется в окне.",
+        ["config.dicaEsc"]               = "ESC закрывает этот экран.",
+        ["configuracoes.titulo"]         = "НАСТРОЙКИ",
+        ["perfil.administrador"]         = "Администратор сервера",
+        ["principal.linkFalhou"]         = "Не удалось открыть адрес. Проверьте ссылку в настройках сервера.",
+        ["banner.servidorRotulo"]        = "сервер",
+        ["banner.servidorTexto"]         = "Вы подключены. Заходите и играйте с теми, кто сейчас в сети.",
+        ["banner.clienteRotulo"]         = "клиент",
+        ["banner.clienteTitulo"]         = "Файлы проверены",
+        ["banner.clienteTexto"]          = "Лаунчер проверяет файлы игры при каждом запуске.",
+        ["banner.contaRotulo"]           = "аккаунт",
+        ["banner.contaTexto"]            = "Звание, баланс и прогресс показаны в верхней панели.",
+        ["cliente.procurandoManifesto"]  = "Поиск обновлений",
+        ["cliente.verificando"]          = "Проверка файлов",
+        ["cliente.verificandoCompleta"]  = "Полная проверка",
+        ["cliente.contando"]             = "Проверка клиента {0}/{1}",
+        ["cliente.contandoCompleta"]     = "Полная проверка {0}/{1}",
+        ["cliente.baixandoContando"]     = "Загрузка файлов {0}/{1}",
+        ["cliente.atualizado"]           = "Клиент обновлён",
+        ["cliente.conferidos"]           = "Проверено файлов: {0}. Обновлений не найдено.",
+        ["cliente.faltam"]               = "Файлов к обновлению: {0}",
+        ["cliente.baixando"]             = "Загрузка {0:N1} МБ",
+        ["cliente.baixados"]             = "Обновлено файлов: {0}.",
+        ["cliente.aindaFaltam"]          = "Файлов всё ещё не совпадает: {0}",
+        ["cliente.tenteReparar"]         = "Нажмите ВОССТАНОВИТЬ для полной проверки.",
+        ["cliente.conferindoDeNovo"]     = "Проверка загруженного",
+        ["cliente.semManifesto"]         = "Сервер не публикует список файлов. Проверять нечего.",
+        ["cliente.semOndeBaixar"]        = "В манифесте не указан адрес загрузки. Обратитесь к администратору сервера.",
+        ["cliente.semJogo"]              = "Игра не найдена",
+        ["cliente.falhouVerificar"]      = "Не удалось проверить",
+        ["cliente.falhouBaixar"]         = "Не удалось загрузить",
+        ["cliente.aguarde"]              = "ПОДОЖДИТЕ",
+        ["perfil.progresso"]             = "{0}% пути до звания {1}. Осталось {2:N0} опыта.",
+        ["config.github"]             = "Исходный код на GitHub",
+        ["config.feitoPor"]           = "Разработано",
+        ["config.semVinculo"]         = "Личный проект, не связан с Crytek или Level Up.",
+        ["login.acessoCliente"]       = "ДОСТУП К КЛИЕНТУ",
+        ["noticias.destaque"]         = "ВАЖНОЕ",
+        ["aba.inicio"]                = "ГЛАВНАЯ",
+        ["aba.noticias"]              = "НОВОСТИ",
+        ["aba.ranking"]               = "РЕЙТИНГ",
+        ["principal.reparar"]         = "ВОССТАНОВИТЬ",
+    };
+
 }

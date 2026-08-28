@@ -97,7 +97,7 @@ Passo "Bandeiras dos idiomas"
 # O flag-icons publica SVG, e o WPF nao renderiza SVG sem biblioteca.
 # O flagcdn e a versao PNG do mesmo projeto, e resolve sem dependencia.
 $pastaBandeiras = Join-Path $destino 'bandeiras'
-foreach ($b in @(@{ n='br.png'; c='br' }, @{ n='us.png'; c='us' })) {
+foreach ($b in @(@{ n='br.png'; c='br' }, @{ n='us.png'; c='us' }, @{ n='ru.png'; c='ru' })) {
     $r = Baixar "https://flagcdn.com/w80/$($b.c).png" (Join-Path $pastaBandeiras $b.n)
     if ($r -eq 'baixado' -or $r -eq 'existia') { Ok "$($b.n) ($r)" } else { Falha "$($b.n): $r" }
 }

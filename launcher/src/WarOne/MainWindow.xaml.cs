@@ -145,6 +145,21 @@ public partial class MainWindow : Window
         DicaBuscaNoticias.Text = Idioma.T("noticias.buscar");
         DicaBuscaJogadores.Text = Idioma.T("ranking.buscarJogador");
         DicaBuscaClas.Text = Idioma.T("ranking.buscarCla");
+
+        // Os dois avisos de lista vazia nascem escritos no XAML e só são
+        // reescritos quando o ranking carrega. Sem isto, quem abre a aba
+        // antes da resposta do servidor lê a frase em português mesmo com
+        // o launcher em outro idioma.
+        AvisoSemJogadores.Text = Idioma.T("ranking.semJogadores");
+        AvisoSemClas.Text = Idioma.T("ranking.semClas");
+        AvisoSemNoticias.Text = Idioma.T("noticias.nenhuma");
+
+        // As abas e o REPARAR nasciam escritos no XAML e nunca mudavam:
+        // trocar o idioma deixava a navegação inteira em português.
+        AbaInicio.Content = Idioma.T("aba.inicio");
+        AbaNoticias.Content = Idioma.T("aba.noticias");
+        AbaRanking.Content = Idioma.T("aba.ranking");
+        BotaoReparar.Content = Idioma.T("principal.reparar");
         TituloAbrindo.Text = Idioma.T("principal.abrindoTitulo");
         DetalheAbrindo.Text = Idioma.T("principal.abrindoDetalhe");
         TextoVersao.Text = string.Format(Idioma.T("rodape.build"), AbreviarVersao(_config.VersaoDoJogo));

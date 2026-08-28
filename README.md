@@ -1,111 +1,177 @@
+<div align="center">
+
 # WarOne
 
-Launcher para servidor privado de Warface (build `1.11700.452.21500`, locale BR), escrito em C# com .NET 10 e WPF.
+**Launcher e ferramentas para servidor privado de Warface**
 
-Substitui o launcher original da Level Up, que depende de servidores desligados desde o encerramento do Warface brasileiro e por isso não passa da tela de atualização.
+[![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?style=flat-square)](https://dotnet.microsoft.com/)
+[![Plataforma](https://img.shields.io/badge/plataforma-Windows-0078D6?style=flat-square)](#requisitos)
+[![Build do jogo](https://img.shields.io/badge/build-1.11700.452.21500-00D96A?style=flat-square)](#a-qual-vers%C3%A3o-do-jogo-isto-serve)
+[![Idiomas](https://img.shields.io/badge/idiomas-PT%20%C2%B7%20EN%20%C2%B7%20RU-lightgrey?style=flat-square)](#idiomas)
+
+**Português** · [English](README.en.md) · [Русский](README.ru.md)
+
+</div>
 
 ---
 
-## O que ele faz hoje
+O WarOne substitui o launcher original do Warface por um que fala com um servidor
+próprio. Ele confere a conta antes de abrir o jogo, verifica os arquivos do cliente,
+mostra o perfil de quem entrou e cuida das configurações locais.
 
-- **Confere usuário e senha no servidor antes de abrir o jogo.** Fala XMPP direto com o servidor, então um erro de senha aparece no launcher e não um minuto depois, dentro do jogo.
-- **Mostra se o servidor está no ar**, com um teste real de conexão na porta de login.
-- **Guarda o login**, com a senha protegida pela DPAPI do Windows: só a mesma conta do Windows, na mesma máquina, consegue lê-la de volta.
-- **Abre o jogo** com os parâmetros do servidor privado.
-- **Responde sozinho ao aviso "Too many apps"**, que o jogo mostra quando existe outra instância aberta. Quem hospeda o servidor na própria máquina vê esse aviso sempre, porque os servidores dedicados também são o `Game.exe`.
-- **É personalizável por arquivo**: cores, imagem de fundo, logo e textos, sem recompilar.
+O servidor em si é o [IgEmulator](https://github.com/ivanygames/igemulator). Este
+repositório traz o launcher, a API que o alimenta e os scripts que mantêm a instalação
+de pé.
+
+---
+
+## A qual versão do jogo isto serve
+
+| | |
+|---|---|
+| **Build** | `1.11700.452.21500` |
+| **Região** | `br` (Brasil) |
+| **Cliente** | Warface, versão distribuída pela Level Up |
+
+Outras builds usam protocolo e formato de dados diferentes. O launcher provavelmente
+conecta, mas o emulador vai recusar o cliente, e o manifesto de arquivos não vai bater.
+
+---
+
+## O que ele faz
+
+**Antes de abrir o jogo**
+
+- Confere usuário e senha falando XMPP direto com o servidor, então um erro de senha
+  aparece aqui e não um minuto depois, dentro do jogo.
+- Verifica os arquivos do cliente contra um manifesto publicado pelo servidor, e baixa
+  sozinho o que estiver faltando ou diferente.
+- Guarda o login com a senha protegida pela DPAPI do Windows: só a mesma conta do
+  Windows, na mesma máquina, consegue lê-la de volta.
+
+**Enquanto está aberto**
+
+- Mostra o perfil vindo do servidor: apelido, patente com insígnia, saldo das três
+  moedas, clã e progresso para a próxima patente.
+- Traz notícias, ranking de jogadores e ranking de clãs, com busca e paginação.
+- Diz se o servidor está disponível, em manutenção ou fora do ar, e bloqueia o botão
+  de jogar quando não dá para jogar.
+
+**Cuidando da instalação**
+
+- Faz faxina dos registros de execução, que o jogo cria e nunca apaga.
+- Responde sozinho à caixa "Too many apps" que o jogo mostra quando há servidores
+  dedicados na mesma máquina.
+- Abre em um só. Se já houver um launcher aberto, pede que ele feche antes.
+
+---
 
 ## O que ele ainda não faz
 
-- Verificar e reparar arquivos do jogo
-- Atualizar o jogo
-- Atualizar a si mesmo
-- Mostrar notícias, quantidade de jogadores online e salas abertas
-
-O [roadmap](docs/ROADMAP.md) detalha cada um, com o que cada função exige.
-
-**Para retomar o trabalho, comece por [docs/ESTADO.md](docs/ESTADO.md):**
-onde o projeto está, o que falta e qual é o próximo passo.
+- **Atualizar a si mesmo.** Uma versão nova ainda é enviada à mão.
+- **Instalador.** Hoje se descompacta uma pasta.
+- **Loja.** O saldo aparece, mas não há como gastá-lo pelo launcher.
+- **Comparar arquivos por pedaço.** A verificação compara o arquivo inteiro, então
+  mudar uma textura dentro de um `.pak` de 800 MB faz baixar os 800 MB.
 
 ---
 
-## Organização do repositório
+## Requisitos
 
-| Pasta | O que é |
-|---|---|
-| `launcher/` | O projeto C# |
-| `servidor/` | Scripts de quem hospeda |
-| `cliente/` | Scripts de quem joga |
-| `ferramentas/` | Scripts de apoio ao desenvolvimento |
-| `docs/` | Estado, roadmap, decisões e levantamentos |
+**Para jogar**
 
-Os scripts aqui são a origem, e os pacotes entregues são montados a
-partir deles. O contrário já custou um script perdido.
+- Windows 10 ou 11
+- O cliente do Warface na build acima
+- Um servidor WarOne no ar, e o endereço dele
+
+Não precisa instalar o .NET: o executável leva o runtime dentro.
+
+**Para hospedar**
+
+- Node.js e MongoDB (vêm no pacote do servidor)
+- As portas do emulador livres na máquina
+
+**Para compilar**
+
+- [.NET SDK 10.0](https://dotnet.microsoft.com/download) ou mais novo
 
 ---
 
 ## Como usar
 
-### Requisitos
+### Jogando
 
-- Windows 10 ou 11
-- Um servidor de Warface no ar ([IgEmulator](https://github.com/ivanygames/igemulator))
-- O cliente do jogo, com `Bin32Release\Game.exe`
+1. Descompacte o pacote do cliente.
+2. Abra o `WarOne.exe`.
+3. Na primeira vez, aponte o endereço do servidor nas configurações.
+4. Entre com o login e a senha que o dono do servidor deu.
 
-### Configuração
+O launcher começa no idioma do Windows. Para mudar, use o seletor no canto da tela de
+entrada, e a escolha passa a valer nas próximas aberturas.
 
-O arquivo `launcher.config.json` fica ao lado do executável:
+### Hospedando
 
-```json
-{
-  "nomeDoServidor": "Meu Servidor Warface",
-  "endereco": "127.0.0.1",
-  "porta": 5222,
-  "versaoDoJogo": "1.11700.452.21500",
-  "pastaDoJogo": "",
-  "api": "",
-  "aparencia": {
-    "imagemDaAbertura": "",
-    "imagemDeFundo": "",
-    "logo": "",
-    "corDeDestaque": "#00D96A",
-    "corDeFundo": "#0D1012",
-    "fraseDaAbertura": "",
-    "escurecerFundo": 0.55
-  }
-}
-```
+Os scripts em [`servidor/scripts`](servidor/scripts) cuidam do ciclo de vida da
+instalação:
 
-| Campo | Para que serve |
+| Script | O que faz |
 |---|---|
-| `endereco` e `porta` | Onde o servidor atende. A porta padrão do XMPP é 5222. |
-| `pastaDoJogo` | Vazio faz o launcher procurar sozinho. Ele sobe até quatro níveis a partir de onde está, e depois tenta os caminhos comuns. |
-| `api` | Endereço da API do servidor, quando houver. Vazio esconde o que depende dela, sem quebrar nada. |
-| `aparencia` | Tudo opcional. Sem imagens, usa o visual embutido. |
+| `INSTALAR-TUDO.ps1` | prepara a instalação do zero |
+| `INICIAR-SERVIDOR.ps1` | sobe banco, emulador e servidores dedicados |
+| `PARAR-SERVIDOR.ps1` | encerra só os processos desta instalação |
+| `CRIAR-CONTA.ps1` | cria uma conta de jogador |
+| `GERAR-MANIFESTO.ps1` | publica a lista de arquivos para a verificação |
+| `EMPACOTAR.ps1` | monta o pacote de distribuição sem levar dados locais |
+| `VERIFICAR-SAUDE.ps1` | diz o que está de pé e o que não está |
+| `LIMPAR.ps1` | tira os registros de execução acumulados |
 
-Os caminhos de imagem podem ser relativos à pasta do launcher, o que permite distribuir o tema junto com o programa:
+Todos rodam em modo de conferência por padrão e só agem com um parâmetro explícito.
 
-```json
-"imagemDeFundo": "tema/fundo.jpg",
-"logo": "tema/logo.png"
-```
-
-**Nenhum endereço fica escrito dentro do código.** Trocar de servidor é editar um arquivo de texto, não recompilar e redistribuir o programa.
-
-### Compilar
+### Compilando
 
 ```bash
-cd launcher/src/WarOne
-dotnet build -c Release
-```
-
-### Publicar para distribuir
-
-```bash
+git clone https://github.com/OTheMandaloriano/WarOne.git
+cd WarOne/launcher/src/WarOne
 dotnet publish -c Release
 ```
 
-Sai um executável único que não exige instalar nada na máquina de quem vai jogar. Fica maior por incluir o runtime, mas evita a pergunta "preciso instalar o quê?".
+Sai um executável único, sem dependências externas.
+
+Um clone limpo compila e roda sem as imagens: elas são arte de terceiros e ficam fora
+do repositório. O script [`ferramentas/baixar-assets.ps1`](ferramentas/baixar-assets.ps1)
+monta a pasta `Recursos`, e o launcher trata a ausência de cada uma.
+
+---
+
+## Idiomas
+
+Português, inglês e russo. O launcher começa no idioma do Windows quando ele é um dos
+três, e em inglês quando não é.
+
+Acrescentar um idioma é acrescentar uma linha em
+[`Nucleo/Idioma.cs`](launcher/src/WarOne/Nucleo/Idioma.cs), um dicionário com as mesmas
+chaves e um arquivo de bandeira. Nenhuma tela precisa ser tocada.
+
+---
+
+## Organização
+
+```
+WarOne/
+├── launcher/          o launcher em C# e WPF
+│   ├── src/WarOne/
+│   └── exemplos/      modelos de configuração
+├── servidor/          scripts, API e documentação do servidor
+│   ├── scripts/
+│   ├── bats/
+│   └── exemplos/
+├── cliente/           scripts do lado de quem joga
+├── ferramentas/       utilitários de desenvolvimento
+└── docs/              estado, decisões e descobertas do projeto
+```
+
+A documentação técnica vive em [`docs/`](docs). Vale começar por
+[`docs/ESTADO.md`](docs/ESTADO.md), que diz onde o projeto está e o que vem a seguir.
 
 ---
 
@@ -115,52 +181,59 @@ Sai um executável único que não exige instalar nada na máquina de quem vai j
 
 O launcher fala o mesmo protocolo que o jogo, o suficiente para saber se a senha vale:
 
-```
-1. abre o stream       →  servidor responde com as opções
-2. pede STARTTLS       →  servidor responde "proceed"
-3. faz o TLS
-4. reabre o stream     →  servidor oferece o mecanismo PLAIN
-5. manda o SASL PLAIN  →  "success" ou "failure"
-```
+1. Abre TCP na porta de login e envia o cabeçalho XMPP.
+2. Sobe para TLS.
+3. Autentica com SASL PLAIN.
 
-O SASL PLAIN carrega `\0login\0versão~senha`. A versão e a senha vão juntas, separadas por til, e é por isso que a senha não pode conter esse caractere.
+O SASL PLAIN carrega `\0login\0versão~senha`. A versão e a senha vão juntas, separadas
+por til, e é por isso que a senha não pode conter esse caractere.
 
-O certificado do servidor é próprio, então a validação normal falharia e ela é dispensada. Isso não abre brecha: a senha que trafega é a mesma que o jogo manda em seguida pelo mesmo canal, e o servidor é escolhido por quem usa, no arquivo de configuração.
+O certificado do servidor é próprio, então a validação normal falharia e ela é
+dispensada. Isso não abre brecha: a senha que trafega é a mesma que o jogo manda em
+seguida pelo mesmo canal, e o servidor é escolhido por quem usa, no arquivo de
+configuração.
 
-### Estrutura
+### Verificação dos arquivos
 
-```
-src/WarOne/
-├── App.xaml                 paleta e estilos
-├── SplashWindow.xaml        abertura, com a primeira consulta ao servidor
-├── MainWindow.xaml          login e status
-└── Nucleo/
-    ├── Configuracao.cs      leitura do arquivo e descoberta da pasta do jogo
-    ├── Credenciais.cs       "lembrar de mim", com DPAPI
-    ├── Servidor.cs          status e contagem de jogadores
-    ├── Autenticador.cs      conferência de senha por XMPP
-    ├── Jogo.cs              abertura do jogo
-    ├── DialogoDoJogo.cs     resposta ao aviso "Too many apps"
-    └── Tema.cs              cores e imagens do arquivo de configuração
-```
+São dois níveis, e a diferença entre eles é o motivo de existirem dois:
+
+- **Rápida**, na abertura: olha existência e tamanho. Termina em segundos num jogo de
+  vários gigabytes porque não lê o conteúdo de nada.
+- **Completa**, no botão reparar: calcula o SHA-256 de cada arquivo. Pega corrupção que
+  o tamanho não pega, e por isso lê todos os bytes do disco.
+
+O que diverge é gravado num arquivo temporário e só então posto no lugar: uma queda de
+rede deixa pela metade o temporário, e não o arquivo que o jogo precisa.
 
 ---
 
 ## Sobre o launcher original
 
-Este projeto não reaproveita código do launcher da Level Up. O que foi feito foi estudar o original para entender o que ele fazia e por que parou de funcionar, e esse levantamento está em [docs/](docs/):
+O launcher da Level Up existe nos arquivos do jogo, mas não abre. Ele espera um serviço
+de atualização que saiu do ar quando o jogo foi encerrado no Brasil, e trava esperando
+uma resposta que não vem.
 
-- [MAPA-DE-DOMINIOS.md](docs/MAPA-DE-DOMINIOS.md): os 11 endereços que o jogo e o launcher original procuram, o que cada um fazia e o que fazer com ele
-- [REFERENCIA-VISUAL.md](docs/REFERENCIA-VISUAL.md): como era a interface original e as decisões de design dela
-
-Um resumo do que se descobriu: o launcher original era um navegador embutido renderizando HTML, e chegava a servir a própria interface de um `localhost`. O `LUGPatch.exe` é só o atualizador, e é ele que mostra "Não há resposta do servidor de atualização", porque procura endereços que não existem mais, um deles por IP fixo.
-
-Imagens e recursos do launcher original não fazem parte deste repositório.
+O executável é .NET sem ofuscação, então dá para ler o que ele fazia. Foi de onde saiu
+o entendimento do protocolo de login que este launcher implementa.
 
 ---
 
-## Licença
+## Créditos
 
-MIT. Veja [LICENSE](LICENSE).
+Desenvolvido por [**@OTheMandaloriano**](https://github.com/OTheMandaloriano).
 
-Warface é uma marca da Crytek. Este é um projeto independente, sem vínculo com a Crytek ou com a Level Up, feito para servidores privados de um jogo cuja operação brasileira foi encerrada.
+O servidor é o [IgEmulator](https://github.com/ivanygames/igemulator), de Ivan Ygames.
+A leitura dos arquivos `.pak` do jogo segue o caminho do
+[WFPakCrypt](https://github.com/n1kodim/WFPakCrypt), de n1kodim.
+
+---
+
+## Licença e aviso legal
+
+Projeto pessoal, sem qualquer vínculo com a **Crytek** ou a **Level Up Games**.
+
+Warface é marca e propriedade da Crytek. Este repositório não distribui o jogo, nem
+arquivos dele: contém apenas código próprio e scripts. As imagens usadas pelo launcher
+são arte de terceiros e ficam fora do repositório de propósito.
+
+O objetivo é preservação e estudo de um jogo que não é mais operado no Brasil.

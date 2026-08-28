@@ -125,6 +125,16 @@ public sealed class Noticia : INotifyPropertyChanged
         }
     }
 
+    /// <summary>
+    /// O rótulo de destaque, já traduzido.
+    ///
+    /// <para>Ele vive dentro de um <c>DataTemplate</c>, onde não há
+    /// <c>x:Name</c> para o code-behind alcançar na troca de idioma. Sai
+    /// daqui pelo mesmo caminho da <see cref="Etiqueta"/>.</para>
+    /// </summary>
+    [JsonIgnore]
+    public static string RotuloDestaque => Idioma.T("noticias.destaque");
+
     /// <summary>A categoria em maiúsculas, ou "AVISO" quando não vier.</summary>
     [JsonIgnore]
     public string Etiqueta => string.IsNullOrWhiteSpace(Categoria)

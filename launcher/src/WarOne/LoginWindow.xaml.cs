@@ -68,6 +68,7 @@ public partial class LoginWindow : Window
         // O painel de confirmação não entra aqui: quem escreve nele é o
         // momento do login. Sobrescrever na troca de idioma apagaria
         // "processando" e poria "confirmado" numa conta ainda em análise.
+        RotuloAcesso.Text = Idioma.T("login.acessoCliente");
         DicaLogin.Text = Idioma.T("login.dicaUsuario");
         DicaSenha.Text = Idioma.T("login.dicaSenha");
 

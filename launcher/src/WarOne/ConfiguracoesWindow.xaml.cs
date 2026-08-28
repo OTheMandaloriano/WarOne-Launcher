@@ -49,6 +49,10 @@ public partial class ConfiguracoesWindow : Window
         ValorBuildJogo.Text = _config.VersaoDoJogo;
         ValorVersaoLauncher.Text = VersaoDoLauncher();
         ValorServidorNome.Text = _config.NomeDoServidor;
+
+        TituloGitHub.Text = Idioma.T("config.github");
+        RotuloFeitoPor.Text = Idioma.T("config.feitoPor");
+        LicencaTexto.Text = Idioma.T("config.semVinculo");
         TituloLimparLogin.Text = Idioma.T("config.limparLogin");
         SubLimparLogin.Text = Idioma.T("config.limparLoginSub");
         TituloCapturas.Text = Idioma.T("config.capturas");
@@ -289,6 +293,27 @@ public partial class ConfiguracoesWindow : Window
     private void BarraDeTitulo_Arrastar(object sender, MouseButtonEventArgs e)
     {
         if (e.ButtonState == MouseButtonState.Pressed) DragMove();
+    }
+
+    /// <summary>
+    /// Abre o repositório no navegador padrão.
+    ///
+    /// <para>O endereço é constante aqui, e não vem da configuração: é o
+    /// endereço deste projeto, e não algo que cada servidor ajusta. Um
+    /// campo configurável para isso só serviria para alguém apontar os
+    /// créditos deste launcher para outro lugar.</para>
+    /// </summary>
+    private void GitHub_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(
+                "https://github.com/OTheMandaloriano/WarOne") { UseShellExecute = true });
+        }
+        catch
+        {
+            Recado(Idioma.T("principal.linkFalhou"), erro: true);
+        }
     }
 
     private void Fechar_Click(object sender, RoutedEventArgs e) => Close();

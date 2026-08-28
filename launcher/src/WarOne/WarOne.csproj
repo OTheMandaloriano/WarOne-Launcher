@@ -10,6 +10,21 @@
     <RootNamespace>WarOne</RootNamespace>
     <Version>0.1.0</Version>
 
+    <!-- Autoria e origem, gravadas no proprio executavel.
+    
+         Sao os campos que o Windows mostra em Propriedades > Detalhes, e o
+         unico lugar onde essa informacao sobrevive a um arquivo renomeado
+         ou a um zip repassado de mao em mao. Um binario sem autor circula
+         como binario anonimo, e binario anonimo baixado da internet e
+         exatamente o que se aprende a nao executar. -->
+    <Authors>OTheMandaloriano</Authors>
+    <Company>WarOne</Company>
+    <Product>WarOne Launcher</Product>
+    <Description>Launcher do servidor privado WarOne, para Warface build 1.11700.452.21500.</Description>
+    <Copyright>© 2026 OTheMandaloriano</Copyright>
+    <RepositoryUrl>https://github.com/OTheMandaloriano/WarOne</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+
     <!-- O ícone é opcional de propósito. Hoje ele é arte de terceiros
          (Crytek e Level Up), usada temporariamente, e por isso não entra
          no repositório. A condição faz o build funcionar em um clone

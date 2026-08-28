@@ -23,6 +23,16 @@ Roda em conferência por padrão e mostra o que sairia, com os valores das crede
 
 ### Adicionado
 
+**Russo.** O Warface nasceu na Rússia e a comunidade de servidores próprios do jogo é majoritariamente russa: quem procura por emulador acha documentação e ferramentas nessa língua antes de achar em qualquer outra. Um launcher que só fala português e inglês deixa de fora justamente quem mais entende do assunto. As 169 chaves traduzidas, com os marcadores de formatação conferidos um a um.
+
+Sete textos estavam presos no XAML e nunca mudavam de idioma: as três abas, o botão de reparar, o rótulo de acesso do login, o selo de destaque das notícias e os avisos de lista vazia. Trocar o idioma deixava a navegação inteira em português. O selo de destaque vive dentro de um `DataTemplate`, onde não há nome para o code-behind alcançar, então ele passou a vir da própria notícia.
+
+**Créditos.** A seção SOBRE ganhou o link do repositório com o ícone do GitHub e o nome do autor. Todo programa que circula deveria dizer quem o fez e onde ele mora: é o que permite conferir a origem, achar a versão nova e relatar um problema no lugar certo.
+
+O executável passou a carregar autoria, produto, direitos e endereço do repositório nos metadados. São os campos que o Windows mostra em Propriedades, e o único lugar onde essa informação sobrevive a um arquivo renomeado ou a um zip repassado de mão em mão. Binário sem autor circula como binário anônimo, e binário anônimo baixado da internet é o que se aprende a não executar.
+
+**Três READMEs**, em português, inglês e russo, com navegação entre eles. O README dizia o que o launcher faz, mas não a qual build do jogo ele serve, que é a primeira coisa que alguém precisa saber antes de baixar qualquer coisa.
+
 **Um launcher por vez.** Abrir o segundo pede que o primeiro feche e espera. Dois launchers abertos gravam o mesmo `launcher.config.json`, escrevem no mesmo `erro.log` e oferecem o botão JOGAR para um jogo que só abre uma vez. Pede antes de matar: o `WM_CLOSE` deixa o outro encerrar limpo, e um JSON truncado por gravação abortada é um launcher que não abre mais. Só encerra launcher do mesmo executável, porque duas instalações em pastas diferentes são dois servidores diferentes.
 
 **O launcher sai quando o jogo abre**, em vez de minimizar. O trabalho dele acabou, e uma janela minimizada é só mais uma coisa para fechar depois de jogar. Espera seis segundos antes: a caixa "Too many apps" aparece por volta de 900 ms e quem a responde vive neste processo.

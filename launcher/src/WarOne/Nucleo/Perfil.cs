@@ -98,9 +98,14 @@ public static class ImagensDoPerfil
     public static BitmapImage? Moeda(string nome) =>
         Tema.CarregarImagem(Path.Combine(Pasta("moedas"), $"{nome}.png"));
 
+    /// <summary>
+    /// Bandeira do idioma. O nome do arquivo vem da própria lista de
+    /// idiomas, e não de um <c>if</c>: acrescentar uma língua passa a ser
+    /// acrescentar uma linha lá e um arquivo aqui, sem tocar neste método.
+    /// </summary>
     public static BitmapImage? Bandeira(string idioma) =>
         Tema.CarregarImagem(Path.Combine(Pasta("bandeiras"),
-            idioma == Idioma.Ingles ? "us.png" : "br.png"));
+            Idioma.Descrever(idioma).Bandeira));
 }
 
 /// <summary>
