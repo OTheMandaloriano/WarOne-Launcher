@@ -6,6 +6,21 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ## [Não publicado]
 
+### Corrigido (segurança)
+
+**O pacote do cliente levava a senha de um serviço.** O `autoexec.cfg` do jogo carrega `online_dedicated_id` e `online_dedicated_pwd`: são as credenciais que o `DedicatedServer.exe` usa para se registrar no emulador. O `Game.exe` de quem joga não precisa delas, porque o launcher passa o que o jogador precisa por linha de comando. Elas iam no pacote desde sempre, o que é entregar a senha de um serviço a todo mundo que baixa o cliente.
+
+O estrago era limitado porque a conta `dedicated` só autentica no listener 0 (porta 5224, interna), e não na porta pública. Mas a senha estaria publicada no dia em que essa porta fosse exposta, e nenhuma dessas duas linhas fazia falta ao pacote.
+
+**`EMPACOTAR.ps1`**, para o pacote deixar de ser montado de memória. Até agora se copiava a pasta do jogo e se tirava o que se lembrava de tirar, e lembrar não é um método: basta uma distração para um log, uma senha ou o nome da máquina sair junto. O script tem uma lista fechada do que não sai daqui e a aplica sempre.
+
+Fica de fora: as duas linhas de credencial, os registros de execução (`Game.log`, `dedicated_*.log`, `LogBackups`), as ferramentas de terceiros (`ddraw.dll`, `imgui.ini`), o `launcher.config.json` desta máquina (o pacote leva o modelo) e as pastas de perfil e captura.
+
+As credenciais são removidas da **cópia**, nunca do original: a instalação daqui continua funcionando.
+
+Roda em conferência por padrão e mostra o que sairia, com os valores das credenciais ocultos, porque este script também gera log.
+
+
 ### Adicionado
 
 **Um launcher por vez.** Abrir o segundo pede que o primeiro feche e espera. Dois launchers abertos gravam o mesmo `launcher.config.json`, escrevem no mesmo `erro.log` e oferecem o botão JOGAR para um jogo que só abre uma vez. Pede antes de matar: o `WM_CLOSE` deixa o outro encerrar limpo, e um JSON truncado por gravação abortada é um launcher que não abre mais. Só encerra launcher do mesmo executável, porque duas instalações em pastas diferentes são dois servidores diferentes.
