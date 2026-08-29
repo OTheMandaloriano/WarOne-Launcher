@@ -190,16 +190,3 @@ O código lê uma configuração chamada `allowedIps`, que existiria para restri
 
 **Não dá para dar foco a outra janela por script:** o Windows recusa `SetForegroundWindow` vindo de um processo que não está em primeiro plano, e sem foco o `SendKeys` vai para outro lugar e o `mouse_event` só desenha o retângulo de foco no botão sem acioná-lo. `SetWindowPos` com `HWND_TOPMOST` também não resolve quando há outras janelas topmost na frente. O caminho que funciona é UI Automation: `AutomationElement.FromHandle`, achar o botão por `ControlType` e chamar `InvokePattern.Invoke()`, que aciona direto sem passar por foco nenhum.
 
-## Sobre o emulador
-
-**Criar clã derrubava o jogo, e o clã era criado assim mesmo.** O log do cliente parava no segundo exato em que o clã aparecia no banco: a criação dava certo e o crash vinha ao processar a resposta.
-
-O `modules/clan_create.js` respondia com `<clan_create description="..." clan_name="..."/>`, dois atributos soltos, e mandava as informações do clã **depois**, numa requisição separada. O cliente espera a resposta já trazer o clã montado, com a lista de membros; recebia dois atributos onde esperava a lista, e morria ao lê-la.
-
-O próprio autor do emulador tinha escrito a versão certa: ela estava **comentada** logo abaixo, e faz o contrário, uma resposta só e completa (`elementClanInfo.name = "clan_create"`). Foi só tirar do comentário, com uma guarda para o caso de `elementClanInfo` vir nulo.
-
-A versão comentada também atualizava `profileObject.clan_name` em memória, o que a ativa não fazia: sem isso o servidor continuava achando que a pessoa não tinha clã até ela reconectar, e a sala em que ela estivesse mostrava o nome antigo.
-
-**Os outros módulos de clã respondem com elemento vazio** (`clan_leave`, `set_clan_info`). O `clan_create` era o único que fugia do padrão, o que ajudou a apontar o dedo para ele.
-
-**O `clan_leave` está correto e apaga o clã sozinho** quando o último membro sai. Não é preciso mexer no banco para desfazer um clã de teste: basta sair por dentro do jogo.
