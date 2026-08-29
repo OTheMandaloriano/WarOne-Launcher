@@ -1,0 +1,43 @@
+# Fim de linha
+#
+# O ambiente e Windows e o core.autocrlf vem ligado, entao o Git converte
+# LF e CRLF por conta propria. Serve para a maioria dos arquivos e estraga
+# tres tipos: patch, script de shell e qualquer coisa que dependa do byte
+# exato. Aqui isso fica escrito, e para de depender da configuracao de
+# cada maquina.
+
+# Por padrao, deixa o Git decidir o que e texto e normaliza no repositorio.
+* text=auto
+
+# Patches guardam o fim de linha do arquivo que corrigem. Convertidos,
+# deixam de aplicar: o contexto passa a nao bater com o original.
+*.patch -text
+*.diff -text
+
+# Ferramentas do Windows. O PowerShell le sem CRLF, mas o .bat nao: um
+# arquivo de lote com LF quebra em rotulos e blocos de varias linhas.
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# Scripts de shell precisam de LF. Com CRLF, o interpretador le o
+# retorno de carro como parte do comando e falha com "not found".
+*.sh   text eol=lf
+
+# Codigo do emulador. O projeto original usa CRLF, e manter isso evita
+# que uma edicao nossa vire um diff do arquivo inteiro.
+# Binarios, que nao devem passar por conversao nenhuma.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.pak  binary
+*.dll  binary
+*.exe  binary
+*.zip  binary
+*.7z   binary
+*.ttf  binary
+*.otf  binary
+*.woff binary
+*.woff2 binary
