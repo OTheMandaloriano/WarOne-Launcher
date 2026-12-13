@@ -174,6 +174,7 @@ Ela não serve perfil nem saldo. Os dados existem, mas falta decidir como autent
 
 O `INICIAR-SERVIDOR` agora sobe um `_renovar-cache.js`, que faz o trabalho dos dois em um processo só. O `shop` fica de fora de propósito: ele só muda quando alguém edita a loja, e regerar 200 KB a toa a cada poucos minutos custa mais do que resolve.
 
+**Material de referência documentado.** Os arquivos originais serviram para orientar a implantação, mas suas cópias não fazem parte da distribuição pública. As fontes estão creditadas em [NOTICE](NOTICE.md).
 
 **`docs/ESTADO.md`**, com onde o projeto está, o que falta e o próximo passo. É a porta de entrada para retomar o trabalho.
 
