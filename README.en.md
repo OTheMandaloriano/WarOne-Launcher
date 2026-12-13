@@ -37,7 +37,37 @@ installation running.
 
 **[Download 0.2.0-rc.2](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.2) · [Changelog](CHANGELOG.en.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)**
 
-**[Game version](#version) · [What it does](#what-it-does) · [Requirements](#requirements) · [Usage](#usage) · [Languages](#languages) · [Layout](#layout) · [Internals](#internals) · [Roadmap](#roadmap) · [Credits](#credits)**
+**[Game version](#version) · [Screenshots](#screenshots) · [What it does](#what-it-does) · [Requirements](#requirements) · [Usage](#usage) · [Languages](#languages) · [Layout](#layout) · [Internals](#internals) · [Roadmap](#roadmap) · [Credits](#credits)**
+
+---
+
+## <img src="docs/assets/icons/monitor.svg" width="22" height="22" align="top" alt="" /> &nbsp;Screenshots
+
+<a name="screenshots"></a>
+
+<div align="center">
+<a href="docs/screenshots/en/home.png"><img src="docs/screenshots/en/home.png" width="720" alt="WarOne Launcher home page in English" /></a>
+<br>
+<sub>English home page. Account names, avatar, and profile data are masked.</sub>
+</div>
+
+<details>
+<summary><b>View the other 10 English screenshots</b></summary>
+
+<br>
+
+The sign-in and language-menu captures preserve the supplied layout. In RC2, the flag and language name are centered above the sign-in fields.
+
+<table>
+<tr><td align="center"><b>Startup</b><br><a href="docs/screenshots/en/splash.png"><img src="docs/screenshots/en/splash.png" width="360" alt="English startup screen" /></a></td><td align="center"><b>Sign-in</b><br><a href="docs/screenshots/en/login.png"><img src="docs/screenshots/en/login.png" width="360" alt="English sign-in screen, fields masked" /></a></td></tr>
+<tr><td align="center"><b>Language menu</b><br><a href="docs/screenshots/en/language.png"><img src="docs/screenshots/en/language.png" width="360" alt="Menu showing the three available languages" /></a></td><td align="center"><b>Server check</b><br><a href="docs/screenshots/en/server-checking.png"><img src="docs/screenshots/en/server-checking.png" width="360" alt="Server check in English" /></a></td></tr>
+<tr><td align="center"><b>Server available</b><br><a href="docs/screenshots/en/server-online.png"><img src="docs/screenshots/en/server-online.png" width="360" alt="Server available in English" /></a></td><td align="center"><b>News</b><br><a href="docs/screenshots/en/news.png"><img src="docs/screenshots/en/news.png" width="360" alt="News page in English" /></a></td></tr>
+<tr><td align="center"><b>Rankings</b><br><a href="docs/screenshots/en/ranking.png"><img src="docs/screenshots/en/ranking.png" width="360" alt="Player and clan rankings, names and data masked" /></a></td><td align="center"><b>Profile</b><br><a href="docs/screenshots/en/profile.png"><img src="docs/screenshots/en/profile.png" width="360" alt="Player profile, personal data masked" /></a></td></tr>
+<tr><td align="center"><b>Settings</b><br><a href="docs/screenshots/en/settings.png"><img src="docs/screenshots/en/settings.png" width="360" alt="Settings in English" /></a></td><td align="center"><b>About</b><br><a href="docs/screenshots/en/about.png"><img src="docs/screenshots/en/about.png" width="360" alt="About page, owner identifiers masked" /></a></td></tr>
+</table>
+
+<p><a href="docs/screenshots/en/README.md">Full gallery with captions</a></p>
+</details>
 
 ---
 

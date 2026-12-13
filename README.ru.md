@@ -37,7 +37,36 @@ WarOne заменяет оригинальный лаунчер Warface на т�
 
 **[Скачать 0.2.0-rc.2](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.2) · [История](CHANGELOG.ru.md) · [Участие](CONTRIBUTING.md) · [Безопасность](SECURITY.md)**
 
-**[Версия игры](#version) · [Возможности](#what-it-does) · [Требования](#requirements) · [Использование](#usage) · [Языки](#languages) · [Структура](#layout) · [Внутри](#internals) · [Планы](#roadmap) · [Благодарности](#credits)**
+**[Версия игры](#version) · [Скриншоты](#screenshots) · [Возможности](#what-it-does) · [Требования](#requirements) · [Использование](#usage) · [Языки](#languages) · [Структура](#layout) · [Внутри](#internals) · [Планы](#roadmap) · [Благодарности](#credits)**
+
+---
+
+## <img src="docs/assets/icons/monitor.svg" width="22" height="22" align="top" alt="" /> &nbsp;Скриншоты
+
+<a name="screenshots"></a>
+
+<div align="center">
+<a href="docs/screenshots/ru/home.png"><img src="docs/screenshots/ru/home.png" width="720" alt="Главная страница WarOne Launcher на русском языке" /></a>
+<br>
+<sub>Главная страница на русском языке. Данные аккаунта и профиля замаскированы.</sub>
+</div>
+
+<details>
+<summary><b>Показать остальные 9 скриншотов на русском</b></summary>
+
+<br>
+
+Снимки экрана входа и меню языка сохраняют исходное расположение. В RC2 флаг и название языка размещены по центру над полями входа.
+
+<table>
+<tr><td align="center"><b>Запуск</b><br><a href="docs/screenshots/ru/splash.png"><img src="docs/screenshots/ru/splash.png" width="360" alt="Запуск на русском языке" /></a></td><td align="center"><b>Вход</b><br><a href="docs/screenshots/ru/login.png"><img src="docs/screenshots/ru/login.png" width="360" alt="Вход на русском языке, поля замаскированы" /></a></td></tr>
+<tr><td align="center"><b>Проверка сервера</b><br><a href="docs/screenshots/ru/server-checking.png"><img src="docs/screenshots/ru/server-checking.png" width="360" alt="Проверка сервера" /></a></td><td align="center"><b>Сервер доступен</b><br><a href="docs/screenshots/ru/server-online.png"><img src="docs/screenshots/ru/server-online.png" width="360" alt="Сервер доступен" /></a></td></tr>
+<tr><td align="center"><b>Новости</b><br><a href="docs/screenshots/ru/news.png"><img src="docs/screenshots/ru/news.png" width="360" alt="Новости на русском языке" /></a></td><td align="center"><b>Рейтинг</b><br><a href="docs/screenshots/ru/ranking.png"><img src="docs/screenshots/ru/ranking.png" width="360" alt="Рейтинг игроков и кланов, имена и данные замаскированы" /></a></td></tr>
+<tr><td align="center"><b>Профиль</b><br><a href="docs/screenshots/ru/profile.png"><img src="docs/screenshots/ru/profile.png" width="360" alt="Профиль, личные данные замаскированы" /></a></td><td align="center"><b>Настройки</b><br><a href="docs/screenshots/ru/settings.png"><img src="docs/screenshots/ru/settings.png" width="360" alt="Настройки на русском языке" /></a></td></tr>
+<tr><td align="center"><b>О программе</b><br><a href="docs/screenshots/ru/about.png"><img src="docs/screenshots/ru/about.png" width="360" alt="Информация о лаунчере, идентификаторы владельца замаскированы" /></a></td><td align="center"><b><a href="docs/screenshots/ru/README.md">Полная галерея с подписями</a></b></td></tr>
+</table>
+
+</details>
 
 ---
 

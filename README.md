@@ -42,7 +42,36 @@ de pé.
 
 **[Baixar 0.2.0-rc.2](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.2) · [Histórico](CHANGELOG.md) · [Contribuir](CONTRIBUTING.md) · [Segurança](SECURITY.md)**
 
-**[Versão do jogo](#versao) · [O que faz](#o-que-faz) · [Requisitos](#requisitos) · [Como usar](#como-usar) · [Idiomas](#idiomas) · [Organização](#organizacao) · [Por dentro](#por-dentro) · [Roadmap](#roadmap) · [Créditos](#creditos)**
+**[Versão do jogo](#versao) · [Capturas](#capturas) · [O que faz](#o-que-faz) · [Requisitos](#requisitos) · [Como usar](#como-usar) · [Idiomas](#idiomas) · [Organização](#organizacao) · [Por dentro](#por-dentro) · [Roadmap](#roadmap) · [Créditos](#creditos)**
+
+---
+
+## <img src="docs/assets/icons/monitor.svg" width="22" height="22" align="top" alt="" /> &nbsp;Capturas de tela
+
+<a name="capturas"></a>
+
+<div align="center">
+<a href="docs/screenshots/pt/home.png"><img src="docs/screenshots/pt/home.png" width="720" alt="Página inicial do launcher em português" /></a>
+<br>
+<sub>Tela inicial em português. Login, avatar e dados de perfil foram mascarados.</sub>
+</div>
+
+<details>
+<summary><b>Ver as outras 9 capturas em português</b></summary>
+
+<br>
+
+As capturas de login preservam a posição original do seletor. No RC2, bandeira e nome ficam centralizados acima dos campos.
+
+<table>
+<tr><td align="center"><b>Inicialização</b><br><a href="docs/screenshots/pt/splash.png"><img src="docs/screenshots/pt/splash.png" width="360" alt="Inicialização em português" /></a></td><td align="center"><b>Login</b><br><a href="docs/screenshots/pt/login.png"><img src="docs/screenshots/pt/login.png" width="360" alt="Login em português, campos mascarados" /></a></td></tr>
+<tr><td align="center"><b>Verificação do servidor</b><br><a href="docs/screenshots/pt/server-checking.png"><img src="docs/screenshots/pt/server-checking.png" width="360" alt="Verificação do servidor" /></a></td><td align="center"><b>Servidor disponível</b><br><a href="docs/screenshots/pt/server-online.png"><img src="docs/screenshots/pt/server-online.png" width="360" alt="Servidor disponível" /></a></td></tr>
+<tr><td align="center"><b>Notícias</b><br><a href="docs/screenshots/pt/news.png"><img src="docs/screenshots/pt/news.png" width="360" alt="Notícias em português" /></a></td><td align="center"><b>Ranking</b><br><a href="docs/screenshots/pt/ranking.png"><img src="docs/screenshots/pt/ranking.png" width="360" alt="Ranking em português, nomes e estatísticas mascarados" /></a></td></tr>
+<tr><td align="center"><b>Perfil</b><br><a href="docs/screenshots/pt/profile.png"><img src="docs/screenshots/pt/profile.png" width="360" alt="Perfil em português, dados pessoais mascarados" /></a></td><td align="center"><b>Configurações</b><br><a href="docs/screenshots/pt/settings.png"><img src="docs/screenshots/pt/settings.png" width="360" alt="Configurações em português" /></a></td></tr>
+<tr><td align="center"><b>Sobre</b><br><a href="docs/screenshots/pt/about.png"><img src="docs/screenshots/pt/about.png" width="360" alt="Sobre o launcher em português, identificadores mascarados" /></a></td><td align="center"><b><a href="docs/screenshots/pt/README.md">Galeria com contexto</a></b></td></tr>
+</table>
+
+</details>
 
 ---
 
