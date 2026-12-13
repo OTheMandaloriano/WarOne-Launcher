@@ -82,18 +82,18 @@ Procurado tambem em UTF-8 e UTF-16 nos 60 MB iniciais, e no gamedata do servidor
 
 ## Sobre segurança
 
-**A tela de "enviar relatorio de erro" pode ser desligada, e nao serve para nada aqui.** Quem a mostra e o `CrashSender1402.exe`, que tenta enviar o relatorio para `http://<internal-endpoint>/crashfix/...`, endereco da rede interna da Level Up. Testado: nao responde. A tela pede permissao para mandar algo a lugar nenhum.
+**A tela de "enviar relatorio de erro" pode ser desligada, e nao serve para nada aqui.** Quem a mostra e o `CrashSender1402.exe`, que tenta enviar o relatorio para um endpoint interno da Level Up. Testado: nao responde. A tela pede permissao para mandar algo a lugar nenhum.
 
 O `Game.exe` importa o `CrashRpt1402.dll`, que nao pode sair, mas **nao** cita o `CrashSender1402.exe`. Renomeando so o enviador, verificado com travamentos provocados de proposito: nenhuma tela apareceu, nenhum relatorio ficou pendente, e o jogo continuou normal.
 
 O custo e perder os minidumps, que sao o que permite diagnosticar um travamento.
 
-**Na instalacao de desenvolvimento ele foi removido**, e esta guardado em `<project-workspace>\_referencia-original
+**Na instalacao de desenvolvimento ele foi removido**, e esta guardado em `<pasta-de-referencia-original>
 emovidos-da-instalacao\`. **No pacote do cliente ele continua**, porque na maquina de um amigo o minidump e a unica pista quando algo trava: ali a tela chata vale o preco, aqui nao.
 
 **Nao da para apontar os relatorios para um servidor nosso.** Parecia possivel, porque o `system.cfg` tem `sys_crashserver_url` na linha 181. Testado: subi um receptor HTTP proprio, apontei a linha para ele e provoquei um travamento com o hook antigo. **Nada chegou**, embora o receptor respondesse a um teste manual.
 
-O motivo aparece na busca: `sys_crashserver_url`, `crashfix` e `<internal-endpoint>` **nao existem em binario nenhum** do jogo, nem em ASCII nem em UTF-16. Aquela linha e resto de configuracao que ninguem le mais. A URL real esta compilada dentro do executavel, provavelmente cifrada pela protecao da StarForce, e mudar isso exigiria editar o binario.
+O motivo aparece na busca: `sys_crashserver_url` e `crashfix` **nao existem em binario nenhum** do jogo, nem em ASCII nem em UTF-16. A linha é um resto de configuração que não é mais usado. A URL ativa está compilada no executável, provavelmente cifrada pela proteção da StarForce, e alterá-la exigiria modificar o binário.
 
 Se um dia quisermos receber travamentos dos jogadores, o caminho e outro: o launcher enviar o minidump, que ele consegue achar em `%LOCALAPPDATA%\CrashRpt`, para uma rota da nossa API.
 
@@ -146,7 +146,7 @@ O código lê uma configuração chamada `allowedIps`, que existiria para restri
 
 **O que o atualizador trazia embutido:** `aria2c` (download paralelo), `xdelta3` (diferenças binárias), `MonoTorrent` (distribuição entre jogadores), `Ionic.Zip`. A sequência era ler o estado local, ler o desejado, calcular a diferença, escolher pacotes, baixar, descompactar e aplicar.
 
-**Por que ele não funciona:** procura `config.warface.levelupgames.com.br` e, como plano B, o **IP fixo** `<legacy-endpoint>`. Ambos desligados. O arquivo `hosts` do Windows só mapeia nomes, então nem redirecionando o domínio se resolve.
+**Por que ele não funciona:** procura `config.warface.levelupgames.com.br` e, como plano B, o **IP fixo** `endereço IP legado removido`. Ambos desligados. O arquivo `hosts` do Windows só mapeia nomes, então nem redirecionando o domínio se resolve.
 
 **Ele acumula processos zumbi.** Foram encontrados **27 processos `LUGPatch.exe`** rodando, um por tentativa frustrada de conectar, consumindo memória em silêncio.
 

@@ -18,8 +18,8 @@ using WarOne.Nucleo;
 //   testar-aviso-do-jogo [--sem-tratamento] [--instalacao "D:\caminho"]
 //
 //   --sem-tratamento   mede a linha de base, sem o launcher interferir
-//   --instalacao       pasta da instalacao; o padrao vem do
-//                      launcher.config.json ou de <server-installation>
+//   --instalacao       pasta raiz da instalacao do cliente e servidor
+//   --login            login de teste existente no config.js do servidor
 //
 // Precisa dos servidores dedicados no ar: sao eles que provocam a caixa.
 
@@ -35,6 +35,13 @@ class Program
     {
         var usarClasse = !args.Contains("--sem-tratamento");
         var raiz = LerArgumento(args, "--instalacao") ?? DescobrirInstalacao();
+        var login = LerArgumento(args, "--login");
+
+        if (string.IsNullOrWhiteSpace(login))
+        {
+            Console.WriteLine("  informe um login descartável com --login <login-de-teste>");
+            return 2;
+        }
 
         if (raiz is null || !Directory.Exists(raiz))
         {
@@ -50,9 +57,9 @@ class Program
         if (!File.Exists(config)) { Console.WriteLine($"  sem config.js em {config}"); return 1; }
 
         // A senha sai do config do servidor e nunca e impressa.
-        var m = Regex.Match(File.ReadAllText(config),
-                            "\"1\"\\s*:\\s*\\{[^}]*\"password\"\\s*:\\s*\"([^\"]+)\"");
-        if (!m.Success) { Console.WriteLine("  a conta 1 nao esta no config.js"); return 1; }
+        var padrao = "\"" + Regex.Escape(login) + "\"\\s*:\\s*\\{[^}]*\"password\"\\s*:\\s*\"([^\"]+)\"";
+        var m = Regex.Match(File.ReadAllText(config), padrao);
+        if (!m.Success) { Console.WriteLine("  o login de teste nao esta no config.js"); return 1; }
         var senha = m.Groups[1].Value;
 
         var dedicados = Process.GetProcessesByName("DedicatedServer").Length;
@@ -84,7 +91,7 @@ class Program
             FileName = jogo,
             WorkingDirectory = bin,
             UseShellExecute = false,
-            Arguments = $"-devmode -uid 1 -token 1.11700.452.21500~{senha} " +
+            Arguments = $"-devmode -uid {login} -token 1.11700.452.21500~{senha} " +
                         "+online_server 127.0.0.1 +online_server_port 5222 " +
                         "+online_check_certificate 0 +online_use_tls 1 +online_use_protect 0"
         });
@@ -191,6 +198,6 @@ class Program
                 if (pai is not null && Directory.Exists(pai)) return pai;
             }
         }
-        return Directory.Exists(@"<server-installation>") ? @"<server-installation>" : null;
+        return null;
     }
 }

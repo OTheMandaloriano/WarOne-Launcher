@@ -44,8 +44,8 @@ python extrair_um.py  <pak> <chave.txt> <nome/dentro/do.pak> <saida>
 Exemplo, para os nomes das patentes:
 
 ```
-python extrair_um.py "<server-installation>\Warface\Game\Localized\BrazilianPortuguese.pak" ^
-                     "<project-workspace>\_ferramentas-externas\WFPakCrypt\Keys\rsa_BR.txt" ^
+python extrair_um.py "<pasta-local-do-servidor>\Warface\Game\Localized\BrazilianPortuguese.pak" ^
+                     "<pasta-do-repositorio>\_ferramentas-externas\WFPakCrypt\Keys\rsa_BR.txt" ^
                      "Languages/text_ranks.xml" text_ranks.xml
 ```
 

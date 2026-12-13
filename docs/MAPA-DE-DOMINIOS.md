@@ -30,9 +30,9 @@ Estes são os que o launcher original realmente consumia. São eles que causam a
 
 **Nosso substituto:** um JSON servido pelo nosso servidor, dizendo a versão e listando os arquivos. É a base da atualização e do reparo que você quer.
 
-**Cuidado importante:** o launcher tenta primeiro o domínio e depois **`<legacy-endpoint>`**, um IP fixo. O arquivo `hosts` do Windows só mapeia nomes, não IPs, então redirecionar o domínio não é suficiente para o launcher original. Para o nosso launcher isso não importa: ele aponta para onde mandarmos desde a primeira linha.
+**Cuidado importante:** o launcher original tenta primeiro o domínio e depois um endereço IP fixo, omitido nesta documentação. O arquivo `hosts` do Windows só mapeia nomes, não IPs, então redirecionar o domínio não é suficiente para o launcher original. Para o WarOne isso não se aplica: o endereço do servidor vem da configuração local.
 
-### `<legacy-endpoint>`
+### Endereço IP legado (omitido)
 
 **Era:** o mesmo arquivo acima, por IP, como plano B.
 

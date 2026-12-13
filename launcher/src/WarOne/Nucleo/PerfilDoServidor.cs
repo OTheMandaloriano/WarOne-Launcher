@@ -192,13 +192,10 @@ internal sealed class RespostaClas
 /// senha, e a senha não pode viajar em texto claro. A API só responde a
 /// ela por conexão cifrada, e recusa em HTTP simples de propósito.</para>
 ///
-/// <para><b>Por que aceitamos o certificado.</b> Ele é o mesmo do servidor
-/// de login: próprio, vencido e emitido para outro domínio. Nenhum
-/// navegador aceitaria, e é correto que não aceitem. Aqui o launcher sabe
-/// exatamente com quem está falando, porque o endereço vem da sua própria
-/// configuração. O que se ganha é a cifra do caminho, que é o que impede
-/// alguém na mesma rede de ler a senha. O que não se ganha é a garantia
-/// de identidade do servidor, e isso só um certificado de verdade dá.</para>
+/// <para><b>Limitação de segurança.</b> O handler aceita qualquer
+/// certificado. TLS cifra o tráfego, mas não confirma a identidade do
+/// servidor; uma interceptação ativa pode capturar a senha. Use somente
+/// em rede confiável até haver validação ou pinagem do certificado.</para>
 ///
 /// <para>Falhar aqui nunca impede de jogar: a tela simplesmente não mostra
 /// o perfil.</para>
@@ -211,6 +208,7 @@ public static class PerfilDoServidor
     {
         var tratador = new HttpClientHandler
         {
+            // Limitação conhecida: pinagem/validação ainda não implementada.
             ServerCertificateCustomValidationCallback = (_, _, _, _) => true
         };
         return new HttpClient(tratador) { Timeout = TimeSpan.FromSeconds(8) };

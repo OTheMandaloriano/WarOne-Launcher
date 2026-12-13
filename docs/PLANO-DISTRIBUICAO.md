@@ -131,7 +131,7 @@ Comparando com o que o concorrente mostra nas suas capturas.
 
 Você entendeu certo e vale registrar, porque decide o desenho.
 
-O nome que aparece no jogo (o seu é **player-example**) não fica junto da senha. A senha fica na lista de contas do servidor; o nome, a patente e todo o progresso ficam no banco, na coleção `profiles`, e **só passam a existir depois que a pessoa entra no jogo pela primeira vez e cria o personagem**.
+O nome que aparece no jogo não fica junto da senha. A senha fica na lista de contas do servidor; o nome, a patente e todo o progresso ficam no banco, na coleção `profiles`, e **só passam a existir depois que a pessoa entra no jogo pela primeira vez e cria o personagem**.
 
 Consequência prática: uma conta recém-criada não tem nome nenhum para o launcher mostrar. O launcher precisa lidar com os dois estados:
 

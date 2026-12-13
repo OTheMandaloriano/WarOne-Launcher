@@ -1,23 +1,30 @@
+using System.IO;
 using System.Text.RegularExpressions;
 using WarOne.Nucleo;
 
-// Testa a busca do perfil usando a classe REAL do launcher, sem depender
-// de automatizar a janela. Le a configuracao instalada, autentica com a
-// conta 1 e mostra o que a tela vai receber.
+// Testa a busca do perfil usando a classe real do launcher, sem automatizar
+// a janela. Requer um caminho de configuracao e um login de teste explícitos.
 
 class Program
 {
-    static async Task<int> Main()
+    static async Task<int> Main(string[] args)
     {
-        var config = new Configuracao { Api = "http://127.0.0.1:8095" };
+        var arquivo = LerArgumento(args, "--config");
+        var login = LerArgumento(args, "--login");
+        if (string.IsNullOrWhiteSpace(arquivo) || string.IsNullOrWhiteSpace(login))
+        {
+            Console.WriteLine("Uso: testar-perfil --config <config.js> --login <login-de-teste>");
+            return 2;
+        }
 
-        var arquivo = @"<server-installation>\IgEmulator\XmppServerTcp\config.js";
-        var m = Regex.Match(File.ReadAllText(arquivo),
-                            "\"1\"\\s*:\\s*\\{[^}]*\"password\"\\s*:\\s*\"([^\"]+)\"");
-        if (!m.Success) { Console.WriteLine("  sem a conta 1 no config"); return 1; }
+        var config = new Configuracao { Api = "http://127.0.0.1:8095" };
+        if (!File.Exists(arquivo)) { Console.WriteLine("  config.js não encontrado"); return 2; }
+        var padrao = "\"" + Regex.Escape(login) + "\"\\s*:\\s*\\{[^}]*\"password\"\\s*:\\s*\"([^\"]+)\"";
+        var m = Regex.Match(File.ReadAllText(arquivo), padrao);
+        if (!m.Success) { Console.WriteLine("  login de teste não encontrado no config.js"); return 1; }
 
         Console.WriteLine($"  API: {config.Api}  (a cifrada e a porta seguinte)");
-        var perfil = await PerfilDoServidor.BuscarAsync(config, "1", m.Groups[1].Value);
+        var perfil = await PerfilDoServidor.BuscarAsync(config, login, m.Groups[1].Value);
 
         if (perfil is null)
         {
@@ -58,5 +65,11 @@ class Program
             : "    NAO: voltou perfil por conexao em claro, o que nao devia acontecer");
 
         return 0;
+    }
+
+    static string? LerArgumento(string[] args, string nome)
+    {
+        var indice = Array.IndexOf(args, nome);
+        return indice >= 0 && indice + 1 < args.Length ? args[indice + 1] : null;
     }
 }

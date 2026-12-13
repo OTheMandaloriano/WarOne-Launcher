@@ -32,10 +32,10 @@ public sealed record RespostaDoLogin(ResultadoDoLogin Resultado, string? Detalhe
 ///   4. reabre o stream          -> servidor oferece o mecanismo PLAIN
 ///   5. manda o SASL PLAIN       -> "success" ou "failure"
 ///
-/// O certificado do servidor é próprio (auto-assinado), então a validação
-/// normal falharia. Isso não abre brecha aqui: a senha que trafega já é
-/// a mesma que o jogo manda em seguida pelo mesmo canal, e o servidor é
-/// escolhido pela pessoa no arquivo de configuração.
+/// Limitação de segurança: a implementação aceita qualquer certificado.
+/// TLS cifra o tráfego, mas não confirma a identidade do servidor. Uma
+/// interceptação ativa pode capturar as credenciais; não use em rede não
+/// confiável até haver validação ou pinagem do certificado.
 /// </summary>
 public sealed class Autenticador(Configuracao config)
 {
