@@ -1,6 +1,6 @@
 <div align="center">
 
-# WarOne
+# WarOne Launcher
 
 **Launcher e ferramentas para servidor privado de Warface**
 
@@ -14,9 +14,14 @@
 [![Build do jogo](https://img.shields.io/badge/build-1.11700.452.21500-00D96A?style=flat-square)](#versao)
 [![Plataforma](https://img.shields.io/badge/plataforma-Windows%2010%20%7C%2011-0078D6?style=flat-square&logo=windows11&logoColor=white)](#requisitos)
 [![Idiomas](https://img.shields.io/badge/idiomas-PT%20%7C%20EN%20%7C%20RU-lightgrey?style=flat-square)](#idiomas)
-[![Licença](https://img.shields.io/badge/licen%C3%A7a-uso%20pessoal-red?style=flat-square)](#licenca)
+[![Pré-lançamento](https://img.shields.io/badge/release-0.2.0--rc.1-orange?style=flat-square)](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.1)
+[![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue?style=flat-square)](LICENSE)
 
-**Português** · [English](README.en.md) · [Русский](README.ru.md)
+<p align="right">
+<a href="README.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=24" alt="Português" title="Português" /></a>
+<a href="README.en.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=24" alt="English" title="English" /></a>
+<a href="README.ru.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=24" alt="Русский" title="Русский" /></a>
+</p>
 
 </div>
 
@@ -30,11 +35,18 @@ O servidor em si é o [IgEmulator](https://github.com/ivanygames/igemulator). Es
 repositório traz o launcher, a API que o alimenta e os scripts que mantêm a instalação
 de pé.
 
+> [!IMPORTANT]
+> Pré-lançamento `0.2.0-rc.1`, para a build `1.11700.452.21500`. O launcher ainda não
+> valida a identidade do certificado TLS; use somente numa rede privada confiável e não
+> informe credenciais reais em redes públicas. Veja [Segurança](SECURITY.md).
+
+**[Baixar 0.2.0-rc.1](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.1) · [Histórico](CHANGELOG.md) · [Contribuir](CONTRIBUTING.md) · [Segurança](SECURITY.md)**
+
 **[Versão do jogo](#versao) · [O que faz](#o-que-faz) · [Requisitos](#requisitos) · [Como usar](#como-usar) · [Idiomas](#idiomas) · [Organização](#organizacao) · [Por dentro](#por-dentro) · [Roadmap](#roadmap) · [Créditos](#creditos)**
 
 ---
 
-## 🎯 A qual versão do jogo isto serve
+## <img src="docs/assets/icons/gamepad.svg" width="22" height="22" align="top" alt="" /> &nbsp;Compatibilidade
 
 <a name="versao"></a>
 
@@ -50,7 +62,7 @@ de pé.
 
 ---
 
-## ✨ O que ele faz
+## <img src="docs/assets/icons/shield-check.svg" width="22" height="22" align="top" alt="" /> &nbsp;Recursos
 
 <a name="o-que-faz"></a>
 
@@ -98,7 +110,7 @@ Abre em um só, e fecha quando o jogo sobe.
 
 ---
 
-## 📋 Requisitos
+## <img src="docs/assets/icons/server.svg" width="22" height="22" align="top" alt="" /> &nbsp;Requisitos
 
 <a name="requisitos"></a>
 
@@ -129,7 +141,7 @@ Abre em um só, e fecha quando o jogo sobe.
 
 ---
 
-## 🚀 Como usar
+## <img src="docs/assets/icons/download.svg" width="22" height="22" align="top" alt="" /> &nbsp;Instalação e uso
 
 <a name="como-usar"></a>
 
@@ -179,12 +191,16 @@ instalação:
 <br>
 
 ```bash
-git clone https://github.com/OTheMandaloriano/WarOne.git
+git clone https://github.com/OTheMandaloriano/WarOne-Launcher.git
 cd WarOne/launcher/src/WarOne
 dotnet publish -c Release
 ```
 
 Sai um executável único, sem dependências externas.
+
+Para gerar o ZIP de release, rode `powershell -File ferramentas\empacotar-release.ps1`
+num clone limpo, sem imagens ou ícones locais em `Recursos/`. O pacote contém o exemplo
+de configuração e não inclui o cliente do jogo.
 
 Um clone limpo compila e roda sem as imagens: elas são arte de terceiros e ficam fora
 do repositório. O script [`ferramentas/baixar-assets.ps1`](ferramentas/baixar-assets.ps1)
@@ -194,7 +210,7 @@ monta a pasta `Recursos`, e o launcher trata a ausência de cada uma.
 
 ---
 
-## 🌐 Idiomas
+## <img src="docs/assets/icons/book-open.svg" width="22" height="22" align="top" alt="" /> &nbsp;Idiomas
 
 <a name="idiomas"></a>
 
@@ -232,7 +248,7 @@ idioma em uso, o launcher mostra "Patente 21", que é honesto.
 
 ---
 
-## 📁 Organização
+## <img src="docs/assets/icons/book-open.svg" width="22" height="22" align="top" alt="" /> &nbsp;Documentação
 
 <a name="organizacao"></a>
 
@@ -267,7 +283,7 @@ WarOne/
 
 ---
 
-## ⚙️ Como funciona por dentro
+## <img src="docs/assets/icons/code.svg" width="22" height="22" align="top" alt="" /> &nbsp;Arquitetura e detalhes
 
 <a name="por-dentro"></a>
 
@@ -287,10 +303,10 @@ O launcher fala o mesmo protocolo que o jogo, o suficiente para saber se a senha
 A versão e a senha vão juntas, separadas por til, e é por isso que a senha não pode
 conter esse caractere.
 
-O certificado do servidor é próprio, então a validação normal falharia e ela é
-dispensada. Isso não abre brecha: a senha que trafega é a mesma que o jogo manda em
-seguida pelo mesmo canal, e o servidor é escolhido por quem usa, no arquivo de
-configuração.
+O certificado do servidor é próprio, e o launcher aceita qualquer certificado. TLS
+cifra o tráfego, mas não confirma a identidade do servidor: uma interceptação ativa pode
+capturar credenciais. Até haver validação ou pinagem do certificado, use apenas uma rede
+privada confiável e não informe credenciais reais em redes públicas.
 
 </details>
 
@@ -332,7 +348,7 @@ o entendimento do protocolo de login que este launcher implementa.
 
 ---
 
-## 🗺️ O que vem a seguir
+## <img src="docs/assets/icons/roadmap.svg" width="22" height="22" align="top" alt="" /> &nbsp;Roadmap
 
 <a name="roadmap"></a>
 
@@ -348,7 +364,7 @@ O [`ROADMAP.md`](docs/ROADMAP.md) traz cada item com esforço, ganho e o que ele
 
 ---
 
-## 👤 Créditos
+## <img src="docs/assets/icons/credits.svg" width="22" height="22" align="top" alt="" /> &nbsp;Créditos
 
 <a name="creditos"></a>
 
@@ -369,18 +385,16 @@ Desenvolvido por
 
 ---
 
-## 📄 Licença e aviso legal
+## <img src="docs/assets/icons/license.svg" width="22" height="22" align="top" alt="" /> &nbsp;Licença e avisos
 
 <a name="licenca"></a>
 
-> [!CAUTION]
-> Projeto pessoal, sem qualquer vínculo com a **Crytek** ou a **Level Up Games**.
+> [!NOTE]
+> Projeto independente, sem vínculo com a **Crytek** ou a **Level Up Games**.
 
-Warface é marca e propriedade da Crytek. Este repositório **não distribui o jogo nem
-arquivos dele**: contém apenas código próprio e scripts. As imagens usadas pelo launcher
-são arte de terceiros e ficam fora do repositório de propósito.
-
-O objetivo é preservação e estudo de um jogo que não é mais operado no Brasil.
+Warface é marca e propriedade da Crytek. Este repositório **não distribui o cliente do
+jogo nem imagens extraídas dele**. O código do projeto está sob MIT; essa licença não cobre
+marcas, nomes, textos localizados ou arte de Warface. Consulte [NOTICE](NOTICE.md).
 
 <div align="center">
 <br>

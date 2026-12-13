@@ -27,7 +27,7 @@ Lendo o screenshot, de cima para baixo:
 
 ```
 ┌────────────────────────────────────────────────────────────────┐
-│ [LP]  Versão 1.0.0.0                                    ─   ✕  │  barra de título
+│ [LP]  Versão [número da versão]                         ─   ✕  │  barra de título
 ├────────────────────────────────────────────────────────────────┤
 │ [CRIE SUA CONTA] [CONHEÇA O JOGO]  WARFACE  [COMPRE WARCASH]   │  navegação
 │                                             [f] [tw] [yt] [..] │  + ícones sociais

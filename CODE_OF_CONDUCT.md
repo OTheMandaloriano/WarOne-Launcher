@@ -1,3 +1,11 @@
+<!-- idiomas -->
+<p align="right">
+<a href="CODE_OF_CONDUCT.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=24" alt="Português" title="Português" /></a>
+<a href="docs/idiomas/en/CODE_OF_CONDUCT.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=24" alt="English" title="English" /></a>
+<a href="docs/idiomas/ru/CODE_OF_CONDUCT.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=24" alt="Русский" title="Русский" /></a>
+</p>
+<!-- /idiomas -->
+
 # Código de Conduta
 
 ## Nosso compromisso

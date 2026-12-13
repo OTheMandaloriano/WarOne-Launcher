@@ -14,9 +14,14 @@
 [![Сборка игры](https://img.shields.io/badge/сборка-1.11700.452.21500-00D96A?style=flat-square)](#version)
 [![Платформа](https://img.shields.io/badge/платформа-Windows%2010%20%7C%2011-0078D6?style=flat-square&logo=windows11&logoColor=white)](#requirements)
 [![Языки](https://img.shields.io/badge/языки-PT%20%7C%20EN%20%7C%20RU-lightgrey?style=flat-square)](#languages)
-[![Лицензия](https://img.shields.io/badge/лицензия-личное%20использование-red?style=flat-square)](#license)
+[![Предварительный релиз](https://img.shields.io/badge/release-0.2.0--rc.1-orange?style=flat-square)](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.1)
+[![Лицензия](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-[Português](README.md) · [English](README.en.md) · **Русский**
+<p align="right">
+<a href="README.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=24" alt="Português" title="Português" /></a>
+<a href="README.en.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=24" alt="English" title="English" /></a>
+<a href="README.ru.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=24" alt="Русский" title="Русский" /></a>
+</p>
 
 </div>
 
@@ -30,11 +35,13 @@ WarOne заменяет оригинальный лаунчер Warface на т�
 репозитории находятся лаунчер, API, который его питает, и скрипты, поддерживающие
 установку в рабочем состоянии.
 
+**[Скачать 0.2.0-rc.1](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.1) · [История](CHANGELOG.ru.md) · [Участие](CONTRIBUTING.md) · [Безопасность](SECURITY.md)**
+
 **[Версия игры](#version) · [Возможности](#what-it-does) · [Требования](#requirements) · [Использование](#usage) · [Языки](#languages) · [Структура](#layout) · [Внутри](#internals) · [Планы](#roadmap) · [Благодарности](#credits)**
 
 ---
 
-## 🎯 Для какой версии игры это предназначено
+## <img src="docs/assets/icons/gamepad.svg" width="22" height="22" align="top" alt="" /> &nbsp;Совместимость
 
 <a name="version"></a>
 
@@ -50,7 +57,7 @@ WarOne заменяет оригинальный лаунчер Warface на т�
 
 ---
 
-## ✨ Возможности
+## <img src="docs/assets/icons/shield-check.svg" width="22" height="22" align="top" alt="" /> &nbsp;Возможности
 
 <a name="what-it-does"></a>
 
@@ -97,7 +104,7 @@ WarOne заменяет оригинальный лаунчер Warface на т�
 
 ---
 
-## 📋 Требования
+## <img src="docs/assets/icons/server.svg" width="22" height="22" align="top" alt="" /> &nbsp;Требования
 
 <a name="requirements"></a>
 
@@ -128,7 +135,7 @@ WarOne заменяет оригинальный лаунчер Warface на т�
 
 ---
 
-## 🚀 Использование
+## <img src="docs/assets/icons/download.svg" width="22" height="22" align="top" alt="" /> &nbsp;Установка и запуск
 
 <a name="usage"></a>
 
@@ -177,12 +184,16 @@ WarOne заменяет оригинальный лаунчер Warface на т�
 <br>
 
 ```bash
-git clone https://github.com/OTheMandaloriano/WarOne.git
+git clone https://github.com/OTheMandaloriano/WarOne-Launcher.git
 cd WarOne/launcher/src/WarOne
 dotnet publish -c Release
 ```
 
 На выходе — один самодостаточный исполняемый файл.
+
+Для создания ZIP-релиза запустите `powershell -File ferramentas\empacotar-release.ps1`
+из чистого clone без локальных изображений и значков в `Recursos/`. В пакет входит
+пример конфигурации, но игровой клиент не включён.
 
 Чистый клон собирается и запускается без изображений: это сторонняя графика, и она
 намеренно не хранится в репозитории. Скрипт
@@ -193,7 +204,7 @@ dotnet publish -c Release
 
 ---
 
-## 🌐 Языки
+## <img src="docs/assets/icons/book-open.svg" width="22" height="22" align="top" alt="" /> &nbsp;Языки
 
 <a name="languages"></a>
 
@@ -232,7 +243,7 @@ dotnet publish -c Release
 
 ---
 
-## 📁 Структура
+## <img src="docs/assets/icons/book-open.svg" width="22" height="22" align="top" alt="" /> &nbsp;Документация
 
 <a name="layout"></a>
 
@@ -269,7 +280,7 @@ WarOne/
 
 ---
 
-## ⚙️ Как это устроено
+## <img src="docs/assets/icons/code.svg" width="22" height="22" align="top" alt="" /> &nbsp;Архитектура и детали
 
 <a name="internals"></a>
 
@@ -290,9 +301,10 @@ WarOne/
 Версия и пароль идут вместе, разделённые тильдой, поэтому пароль не может содержать этот
 символ.
 
-Сертификат сервера самоподписанный, поэтому обычная проверка не прошла бы и она
-пропускается. Это не создаёт бреши: по каналу идёт тот же пароль, который игра
-отправляет следом тем же путём, а сервер выбирает сам пользователь в файле настроек.
+Сертификат сервера самоподписанный, и лаунчер принимает любой сертификат. TLS
+шифрует трафик, но не подтверждает подлинность сервера; активный перехват может
+раскрыть учётные данные. Пока проверка или закрепление сертификата не реализованы,
+используйте только доверенную частную сеть и не вводите настоящие пароли в публичных сетях.
 
 </details>
 
@@ -334,7 +346,7 @@ WarOne/
 
 ---
 
-## 🗺️ Планы
+## <img src="docs/assets/icons/roadmap.svg" width="22" height="22" align="top" alt="" /> &nbsp;Планы
 
 <a name="roadmap"></a>
 
@@ -351,7 +363,7 @@ WarOne/
 
 ---
 
-## 👤 Благодарности
+## <img src="docs/assets/icons/credits.svg" width="22" height="22" align="top" alt="" /> &nbsp;Авторы и благодарности
 
 <a name="credits"></a>
 
@@ -372,18 +384,17 @@ WarOne/
 
 ---
 
-## 📄 Лицензия и правовое уведомление
+## <img src="docs/assets/icons/license.svg" width="22" height="22" align="top" alt="" /> &nbsp;Лицензия и уведомления
 
 <a name="license"></a>
 
-> [!CAUTION]
-> Личный проект, не имеющий никакого отношения к **Crytek** или **Level Up Games**.
+> [!NOTE]
+> Независимый проект, не связанный с **Crytek** или **Level Up Games**.
 
-Warface — торговая марка и собственность Crytek. Этот репозиторий **не распространяет ни
-игру, ни её файлы**: в нём только собственный код и скрипты. Изображения, используемые
-лаунчером, являются сторонней графикой и намеренно не хранятся в репозитории.
-
-Цель — сохранение и изучение игры, которая больше не поддерживается в Бразилии.
+Warface — товарный знак и собственность Crytek. Репозиторий **не распространяет игровой
+клиент или извлечённые из него изображения**. Код проекта распространяется по лицензии MIT;
+она не охватывает товарные знаки, названия, локализованные тексты и графику Warface.
+Подробнее: [NOTICE](NOTICE.md).
 
 <div align="center">
 <br>

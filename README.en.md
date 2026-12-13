@@ -14,9 +14,14 @@
 [![Game build](https://img.shields.io/badge/build-1.11700.452.21500-00D96A?style=flat-square)](#version)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?style=flat-square&logo=windows11&logoColor=white)](#requirements)
 [![Languages](https://img.shields.io/badge/languages-PT%20%7C%20EN%20%7C%20RU-lightgrey?style=flat-square)](#languages)
-[![License](https://img.shields.io/badge/license-personal%20use-red?style=flat-square)](#license)
+[![Pre-release](https://img.shields.io/badge/release-0.2.0--rc.1-orange?style=flat-square)](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.1)
+[![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-[Português](README.md) · **English** · [Русский](README.ru.md)
+<p align="right">
+<a href="README.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=24" alt="Português" title="Português" /></a>
+<a href="README.en.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=24" alt="English" title="English" /></a>
+<a href="README.ru.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=24" alt="Русский" title="Русский" /></a>
+</p>
 
 </div>
 
@@ -30,11 +35,13 @@ The server itself is [IgEmulator](https://github.com/ivanygames/igemulator). Thi
 repository holds the launcher, the API that feeds it and the scripts that keep an
 installation running.
 
+**[Download 0.2.0-rc.1](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.1) · [Changelog](CHANGELOG.en.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)**
+
 **[Game version](#version) · [What it does](#what-it-does) · [Requirements](#requirements) · [Usage](#usage) · [Languages](#languages) · [Layout](#layout) · [Internals](#internals) · [Roadmap](#roadmap) · [Credits](#credits)**
 
 ---
 
-## 🎯 Which game version this is for
+## <img src="docs/assets/icons/gamepad.svg" width="22" height="22" align="top" alt="" /> &nbsp;Compatibility
 
 <a name="version"></a>
 
@@ -50,7 +57,7 @@ installation running.
 
 ---
 
-## ✨ What it does
+## <img src="docs/assets/icons/shield-check.svg" width="22" height="22" align="top" alt="" /> &nbsp;Features
 
 <a name="what-it-does"></a>
 
@@ -98,7 +105,7 @@ Runs one at a time, and closes when the game starts.
 
 ---
 
-## 📋 Requirements
+## <img src="docs/assets/icons/server.svg" width="22" height="22" align="top" alt="" /> &nbsp;Requirements
 
 <a name="requirements"></a>
 
@@ -129,7 +136,7 @@ Runs one at a time, and closes when the game starts.
 
 ---
 
-## 🚀 Usage
+## <img src="docs/assets/icons/download.svg" width="22" height="22" align="top" alt="" /> &nbsp;Install and use
 
 <a name="usage"></a>
 
@@ -178,12 +185,16 @@ The scripts in [`servidor/scripts`](servidor/scripts) cover the installation lif
 <br>
 
 ```bash
-git clone https://github.com/OTheMandaloriano/WarOne.git
+git clone https://github.com/OTheMandaloriano/WarOne-Launcher.git
 cd WarOne/launcher/src/WarOne
 dotnet publish -c Release
 ```
 
 The result is a single self-contained executable.
+
+To create the release ZIP, run `powershell -File ferramentas\empacotar-release.ps1`
+from a clean clone without local images or icons in `Recursos/`. The package includes
+the configuration example and does not include the game client.
 
 A clean clone builds and runs without the images: they are third-party artwork and stay
 out of the repository. The script
@@ -194,7 +205,7 @@ out of the repository. The script
 
 ---
 
-## 🌐 Languages
+## <img src="docs/assets/icons/book-open.svg" width="22" height="22" align="top" alt="" /> &nbsp;Languages
 
 <a name="languages"></a>
 
@@ -232,7 +243,7 @@ the language in use, the launcher shows "Rank 21", which is honest.
 
 ---
 
-## 📁 Layout
+## <img src="docs/assets/icons/book-open.svg" width="22" height="22" align="top" alt="" /> &nbsp;Documentation
 
 <a name="layout"></a>
 
@@ -269,7 +280,7 @@ Written in Portuguese.
 
 ---
 
-## ⚙️ Internals
+## <img src="docs/assets/icons/code.svg" width="22" height="22" align="top" alt="" /> &nbsp;Architecture and details
 
 <a name="internals"></a>
 
@@ -290,9 +301,10 @@ is valid:
 Version and password travel together, separated by a tilde, which is why the password
 cannot contain that character.
 
-The server certificate is self-signed, so normal validation would fail and is skipped.
-That opens no hole: the password on the wire is the same one the game sends next through
-the same channel, and the server is chosen by the user in the config file.
+The server certificate is self-signed, and the launcher accepts any certificate. TLS
+encrypts traffic but does not verify the server identity; an active interception can
+capture credentials. Until certificate validation or pinning is implemented, use only a
+trusted private network and do not enter real credentials on public networks.
 
 </details>
 
@@ -334,7 +346,7 @@ understanding of the sign-in protocol implemented here came from.
 
 ---
 
-## 🗺️ Roadmap
+## <img src="docs/assets/icons/roadmap.svg" width="22" height="22" align="top" alt="" /> &nbsp;Roadmap
 
 <a name="roadmap"></a>
 
@@ -350,7 +362,7 @@ understanding of the sign-in protocol implemented here came from.
 
 ---
 
-## 👤 Credits
+## <img src="docs/assets/icons/credits.svg" width="22" height="22" align="top" alt="" /> &nbsp;Credits
 
 <a name="credits"></a>
 
@@ -371,18 +383,16 @@ Developed by
 
 ---
 
-## 📄 License and legal notice
+## <img src="docs/assets/icons/license.svg" width="22" height="22" align="top" alt="" /> &nbsp;License and notices
 
 <a name="license"></a>
 
-> [!CAUTION]
-> Personal project, with no affiliation whatsoever to **Crytek** or **Level Up Games**.
+> [!NOTE]
+> Independent project, not affiliated with **Crytek** or **Level Up Games**.
 
-Warface is a trademark and property of Crytek. This repository **distributes neither the
-game nor any of its files**: it contains only original code and scripts. The images the
-launcher uses are third-party artwork and are deliberately kept out of the repository.
-
-The goal is preservation and study of a game no longer operated in Brazil.
+Warface is a trademark and property of Crytek. This repository **does not distribute the
+game client or images extracted from it**. Project code is MIT licensed; that license does
+not cover Warface marks, names, localized text, or artwork. See [NOTICE](NOTICE.md).
 
 <div align="center">
 <br>

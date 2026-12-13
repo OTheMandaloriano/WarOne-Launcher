@@ -64,11 +64,11 @@ E mesmo vencendo isso, sobraria produzir um `Version2.json` no formato exato, ma
 
 ## Publicação em arquivo único e autocontido
 
-**Escolhido:** um `.exe` de 62 MB que não exige instalar nada.
+**Escolhido:** um `.exe` autocontido que não exige instalar o runtime .NET.
 
 **Descartado:** publicação normal, que exige o runtime .NET instalado na máquina.
 
-**Por quê:** quem já baixou 5 GB de jogo não reclama de mais 62 MB, e isso evita a pergunta "preciso instalar o quê?" que ninguém quer responder por WhatsApp.
+**Por quê:** quem instala o cliente não precisa preparar outra instalação do .NET antes de abrir o launcher.
 
 ---
 

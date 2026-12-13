@@ -6,6 +6,24 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ## [Não publicado]
 
+## [0.2.0-rc.1] - 2026-12-13
+
+### Preparação para publicação
+
+- Identidade do repositório, links de clonagem e metadados do executável alinhados ao WarOne-Launcher.
+- Avisos de licença corrigidos para MIT, com NOTICE para ícones e materiais de terceiros.
+- Políticas de segurança, contribuição e conduta disponibilizadas em português, inglês e russo.
+- Removidos dos arquivos atuais o ícone de terceiros e os documentos de instalação copiados; caminhos de máquina e identificadores de conta substituídos por exemplos genéricos.
+- Primeiro pacote público marcado como pré-lançamento `0.2.0-rc.1`; compatibilidade limitada à build documentada.
+
+### Notas e limitações
+
+- Validação do certificado TLS ainda não está implementada no login ou na API de perfil. Use somente em rede privada confiável; uma interceptação ativa pode capturar credenciais.
+- A build suportada é Warface BR `1.11700.452.21500`, Windows x64. Outras builds não foram verificadas.
+- A validação integral do cliente usa SHA-256 por arquivo; não há download incremental por blocos.
+- O release não inclui o cliente do jogo, imagens extraídas nem o ícone local de terceiros.
+- A API HTTP do servidor e o MongoDB devem continuar restritos a loopback; detalhes em [SECURITY.md](SECURITY.md).
+
 ### Corrigido (segurança)
 
 **O pacote do cliente levava a senha de um serviço.** O `autoexec.cfg` do jogo carrega `online_dedicated_id` e `online_dedicated_pwd`: são as credenciais que o `DedicatedServer.exe` usa para se registrar no emulador. O `Game.exe` de quem joga não precisa delas, porque o launcher passa o que o jogador precisa por linha de comando. Elas iam no pacote desde sempre, o que é entregar a senha de um serviço a todo mundo que baixa o cliente.
@@ -269,4 +287,4 @@ Primeira versão funcional, com o launcher substituindo o da Level Up.
 
 ### Pendências conhecidas
 
-**O ícone do executável é arte da Crytek e da Level Up**, temporário enquanto o repositório é privado. Precisa ser substituído por arte própria antes de qualquer publicação.
+Naquela versão, o ícone de terceiros ainda era usado na instalação local. O pré-lançamento público posterior o exclui.

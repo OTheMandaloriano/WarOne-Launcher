@@ -1,3 +1,11 @@
+<!-- idiomas -->
+<p align="right">
+<a href="CONTRIBUTING.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=24" alt="Português" title="Português" /></a>
+<a href="docs/idiomas/en/CONTRIBUTING.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=24" alt="English" title="English" /></a>
+<a href="docs/idiomas/ru/CONTRIBUTING.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=24" alt="Русский" title="Русский" /></a>
+</p>
+<!-- /idiomas -->
+
 # Contribuindo
 
 Obrigado pelo interesse. Este documento explica como compilar, o que o projeto espera de um commit, e o que não deve ser versionado.
@@ -25,7 +33,15 @@ dotnet build
 dotnet publish -c Release
 ```
 
-Sai um executável único de cerca de 62 MB, que não exige instalar runtime na máquina de quem vai jogar.
+Sai um executável único autocontido, que não exige instalar o runtime .NET na máquina de quem vai jogar.
+
+Para montar o ZIP versionado, use um clone limpo sem recursos locais em `Recursos/`:
+
+```powershell
+powershell -File ferramentas\empacotar-release.ps1
+```
+
+O script lê a versão do `.csproj`, compila para Windows x64, exclui PDBs e grava ZIP e SHA-256 em `pacotes/`.
 
 **Configurar para rodar:** o `launcher.config.json` é criado na primeira execução, ao lado do executável, com os valores padrão. O modelo comentado está em `launcher/exemplos/`.
 
