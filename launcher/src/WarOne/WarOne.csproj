@@ -8,7 +8,7 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>WarOne</AssemblyName>
     <RootNamespace>WarOne</RootNamespace>
-    <Version>0.2.0-rc.1</Version>
+    <Version>0.2.0-rc.2</Version>
 
     <!-- Autoria e origem, gravadas no proprio executavel.
     
@@ -47,10 +47,9 @@
        O modelo comentado está em exemplos/launcher.config.json. -->
 
 
-  <!-- As imagens (patentes, avatares, moedas, bandeiras) sao arte de
-       terceiros e ficam fora do repositorio. O build copia o que estiver
-       na pasta, e o launcher trata a ausencia de cada uma. Quem clona roda
-       ferramentas\baixar-assets.ps1 para monta-la. -->
+  <!-- A arte do jogo fica fora do repositorio. As tres bandeiras de idioma
+       sob MIT sao versionadas; recursos opcionais baixados por
+       ferramentas\baixar-assets.ps1 continuam fora do clone limpo. -->
   <ItemGroup>
     <None Include="Recursos\**\*" Exclude="Recursos\app.ico">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

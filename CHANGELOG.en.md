@@ -10,6 +10,16 @@
 
 ## Unreleased
 
+## [0.2.0-rc.2] — 2026-12-13
+
+### Interface and documentation
+
+- Centered language selector on the sign-in screen, showing both the flag and language name.
+- Gallery of 31 PT/EN/RU screenshots with localized captions and masked account/profile data.
+- READMEs now use local flags and Lucide icons instead of emoji; malformed tables are fixed.
+- Language flags and their license notices are included in clean clones and release packages.
+- The About screen now displays the full informational pre-release version.
+
 ## [0.2.0-rc.1] — 2026-12-13
 
 First public release candidate for the Brazilian Warface client build `1.11700.452.21500`.

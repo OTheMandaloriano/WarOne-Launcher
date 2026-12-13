@@ -14,13 +14,13 @@
 [![Build do jogo](https://img.shields.io/badge/build-1.11700.452.21500-00D96A?style=flat-square)](#versao)
 [![Plataforma](https://img.shields.io/badge/plataforma-Windows%2010%20%7C%2011-0078D6?style=flat-square&logo=windows11&logoColor=white)](#requisitos)
 [![Idiomas](https://img.shields.io/badge/idiomas-PT%20%7C%20EN%20%7C%20RU-lightgrey?style=flat-square)](#idiomas)
-[![Pré-lançamento](https://img.shields.io/badge/release-0.2.0--rc.1-orange?style=flat-square)](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.1)
+[![Pré-lançamento](https://img.shields.io/badge/release-0.2.0--rc.2-orange?style=flat-square)](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.2)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue?style=flat-square)](LICENSE)
 
-<p align="right">
-<a href="README.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=24" alt="Português" title="Português" /></a>
-<a href="README.en.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=24" alt="English" title="English" /></a>
-<a href="README.ru.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=24" alt="Русский" title="Русский" /></a>
+<p align="center">
+<a href="README.md"><img src="launcher/src/WarOne/Recursos/bandeiras/br.png" width="24" alt="Português" title="Português" /></a>
+<a href="README.en.md"><img src="launcher/src/WarOne/Recursos/bandeiras/us.png" width="24" alt="English" title="English" /></a>
+<a href="README.ru.md"><img src="launcher/src/WarOne/Recursos/bandeiras/ru.png" width="24" alt="Русский" title="Русский" /></a>
 </p>
 
 </div>
@@ -36,11 +36,11 @@ repositório traz o launcher, a API que o alimenta e os scripts que mantêm a in
 de pé.
 
 > [!IMPORTANT]
-> Pré-lançamento `0.2.0-rc.1`, para a build `1.11700.452.21500`. O launcher ainda não
+> Pré-lançamento `0.2.0-rc.2`, para a build `1.11700.452.21500`. O launcher ainda não
 > valida a identidade do certificado TLS; use somente numa rede privada confiável e não
 > informe credenciais reais em redes públicas. Veja [Segurança](SECURITY.md).
 
-**[Baixar 0.2.0-rc.1](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.1) · [Histórico](CHANGELOG.md) · [Contribuir](CONTRIBUTING.md) · [Segurança](SECURITY.md)**
+**[Baixar 0.2.0-rc.2](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.2) · [Histórico](CHANGELOG.md) · [Contribuir](CONTRIBUTING.md) · [Segurança](SECURITY.md)**
 
 **[Versão do jogo](#versao) · [O que faz](#o-que-faz) · [Requisitos](#requisitos) · [Como usar](#como-usar) · [Idiomas](#idiomas) · [Organização](#organizacao) · [Por dentro](#por-dentro) · [Roadmap](#roadmap) · [Créditos](#creditos)**
 
@@ -52,9 +52,9 @@ de pé.
 
 | | |
 |---|---|
-| 🎮 **Build** | `1.11700.452.21500` |
-| 🌎 **Região** | `br` (Brasil) |
-| 📦 **Cliente** | Warface, versão distribuída pela Level Up |
+| **Build** | `1.11700.452.21500` |
+| **Região** | `br` (Brasil) |
+| **Cliente** | Warface, versão distribuída pela Level Up |
 
 > [!IMPORTANT]
 > Outras builds usam protocolo e formato de dados diferentes. O launcher provavelmente
@@ -70,7 +70,7 @@ de pé.
 <tr>
 <td width="33%" valign="top">
 
-### 🔐 Antes de abrir
+### <img src="docs/assets/icons/security.svg" width="20" height="20" align="top" alt="" /> &nbsp;Antes de abrir
 
 Confere usuário e senha falando XMPP direto com o servidor, então um erro de senha
 aparece aqui e não um minuto depois, dentro do jogo.
@@ -83,7 +83,7 @@ Guarda o login com a senha protegida pela DPAPI do Windows.
 </td>
 <td width="33%" valign="top">
 
-### 📊 Enquanto está aberto
+### <img src="docs/assets/icons/server.svg" width="20" height="20" align="top" alt="" /> &nbsp;Enquanto está aberto
 
 Mostra o perfil vindo do servidor: apelido, patente com insígnia, as três moedas, clã
 e progresso para a próxima patente.
@@ -95,7 +95,7 @@ Diz se o servidor está disponível, em manutenção ou fora do ar.
 </td>
 <td width="33%" valign="top">
 
-### 🧹 Cuidando da instalação
+### <img src="docs/assets/icons/download.svg" width="20" height="20" align="top" alt="" /> &nbsp;Cuidando da instalação
 
 Faz faxina dos registros de execução, que o jogo cria e nunca apaga.
 
@@ -116,28 +116,28 @@ Abre em um só, e fecha quando o jogo sobe.
 
 ### Para jogar
 
-| Requisito | Versão | Observação |
-|---|---|---|
-| 🪟 **Windows** | 10 ou 11 | |
-| 🎮 **Cliente do Warface** | build acima | o launcher não distribui o jogo |
-| 🖧 **Servidor WarOne** | no ar | e o endereço dele |
+| Ícone | Requisito | Versão | Observação |
+|---|---|---|---|
+| <img src="docs/assets/icons/monitor.svg" width="18" height="18" alt="" /> | **Windows** | 10 ou 11 | |
+| <img src="docs/assets/icons/gamepad.svg" width="18" height="18" alt="" /> | **Cliente do Warface** | build acima | o launcher não distribui o jogo |
+| <img src="docs/assets/icons/server.svg" width="18" height="18" alt="" /> | **Servidor WarOne** | no ar | e o endereço dele |
 
 > [!NOTE]
 > Não precisa instalar o .NET: o executável leva o runtime dentro.
 
 ### Para hospedar
 
-| Requisito | Observação |
-|---|---|
-| 🟢 **Node.js** | vem no pacote do servidor |
-| 🍃 **MongoDB** | vem no pacote do servidor |
-| 🔌 **Portas livres** | 5222, 5224, 5347, 8081, 8095, 27017 |
+| Ícone | Requisito | Observação |
+|---|---|---|
+| <img src="docs/assets/icons/code.svg" width="18" height="18" alt="" /> | **Node.js** | vem no pacote do servidor |
+| <img src="docs/assets/icons/database.svg" width="18" height="18" alt="" /> | **MongoDB** | vem no pacote do servidor |
+| <img src="docs/assets/icons/network.svg" width="18" height="18" alt="" /> | **Portas livres** | 5222, 5224, 5347, 8081, 8095, 27017 |
 
 ### Para compilar
 
-| Requisito | Versão mínima |
-|---|---|
-| 🟣 **.NET SDK** | [10.0](https://dotnet.microsoft.com/download) |
+| Ícone | Requisito | Versão mínima |
+|---|---|---|
+| <img src="docs/assets/icons/code.svg" width="18" height="18" alt="" /> | **.NET SDK** | [10.0](https://dotnet.microsoft.com/download) |
 
 ---
 
@@ -146,7 +146,7 @@ Abre em um só, e fecha quando o jogo sobe.
 <a name="como-usar"></a>
 
 <details open>
-<summary><b>🎮 Jogando</b></summary>
+<summary><b><img src="docs/assets/icons/gamepad.svg" width="18" height="18" align="top" alt="" /> &nbsp;Jogando</b></summary>
 
 <br>
 
@@ -161,7 +161,7 @@ entrada, e a escolha passa a valer nas próximas aberturas.
 </details>
 
 <details>
-<summary><b>🖧 Hospedando</b></summary>
+<summary><b><img src="docs/assets/icons/server.svg" width="18" height="18" align="top" alt="" /> &nbsp;Hospedando</b></summary>
 
 <br>
 
@@ -186,25 +186,26 @@ instalação:
 </details>
 
 <details>
-<summary><b>🔨 Compilando</b></summary>
+<summary><b><img src="docs/assets/icons/code.svg" width="18" height="18" align="top" alt="" /> &nbsp;Compilando</b></summary>
 
 <br>
 
 ```bash
 git clone https://github.com/OTheMandaloriano/WarOne-Launcher.git
-cd WarOne/launcher/src/WarOne
+cd WarOne-Launcher/launcher/src/WarOne
 dotnet publish -c Release
 ```
 
 Sai um executável único, sem dependências externas.
 
-Para gerar o ZIP de release, rode `powershell -File ferramentas\empacotar-release.ps1`
-num clone limpo, sem imagens ou ícones locais em `Recursos/`. O pacote contém o exemplo
-de configuração e não inclui o cliente do jogo.
+Para gerar o ZIP de release, volte à raiz do clone e rode `powershell -File ferramentas\empacotar-release.ps1`.
+O pacote contém as três bandeiras de idioma e suas licenças, o exemplo
+de configuração e não inclui o cliente do jogo nem arte extraída dele.
 
-Um clone limpo compila e roda sem as imagens: elas são arte de terceiros e ficam fora
-do repositório. O script [`ferramentas/baixar-assets.ps1`](ferramentas/baixar-assets.ps1)
-monta a pasta `Recursos`, e o launcher trata a ausência de cada uma.
+Um clone limpo compila e roda sem imagens do jogo. As três bandeiras de idioma são assets
+locais sob MIT; patentes, avatares e moedas do jogo ficam fora do repositório. O script
+[`ferramentas/baixar-assets.ps1`](ferramentas/baixar-assets.ps1) monta esses recursos
+opcionais, e o launcher trata a ausência de cada um.
 
 </details>
 
@@ -216,16 +217,17 @@ monta a pasta `Recursos`, e o launcher trata a ausência de cada uma.
 
 <div align="center">
 
-| | Idioma | Estado |
+| Bandeira | Idioma | Estado |
 |---|---|---|
-| 🇧🇷 | Português | completo |
-| 🇺🇸 | English | completo |
-| 🇷🇺 | Русский | completo |
+| <img src="launcher/src/WarOne/Recursos/bandeiras/br.png" width="24" alt="" /> | Português | completo |
+| <img src="launcher/src/WarOne/Recursos/bandeiras/us.png" width="24" alt="" /> | English | completo |
+| <img src="launcher/src/WarOne/Recursos/bandeiras/ru.png" width="24" alt="" /> | Русский | completo |
 
 </div>
 
 O launcher começa no idioma do Windows quando ele é um dos três, e em inglês quando
-não é. A escolha manual vence e fica gravada.
+não é. A escolha manual vence e fica gravada. Na tela de entrada, o seletor mostra a
+bandeira e o nome do idioma, centralizados acima dos campos de login.
 
 <details>
 <summary>Acrescentar um idioma</summary>
@@ -254,16 +256,16 @@ idioma em uso, o launcher mostra "Patente 21", que é honesto.
 
 ```
 WarOne/
-├── 🖥️  launcher/          o launcher em C# e WPF
+├──   launcher/          o launcher em C# e WPF
 │   ├── src/WarOne/
 │   └── exemplos/          modelos de configuração
-├── 🖧  servidor/          scripts, API e documentação do servidor
+├──   servidor/          scripts, API e documentação do servidor
 │   ├── scripts/
 │   ├── bats/
 │   └── exemplos/
-├── 🎮  cliente/           scripts do lado de quem joga
-├── 🔧  ferramentas/       utilitários de desenvolvimento
-└── 📚  docs/              estado, decisões e descobertas
+├──   cliente/           scripts do lado de quem joga
+├──   ferramentas/       utilitários de desenvolvimento
+└──   docs/              estado, decisões e descobertas
 ```
 
 <details>
@@ -273,6 +275,7 @@ WarOne/
 
 | Documento | O que traz |
 |---|---|
+| [Galeria de capturas](docs/screenshots/README.md) | telas em português, inglês e russo, com dados pessoais ocultados |
 | [`ESTADO.md`](docs/ESTADO.md) | onde o projeto está e qual é o próximo passo |
 | [`ROADMAP.md`](docs/ROADMAP.md) | o que vem depois, com esforço e ganho de cada item |
 | [`API.md`](docs/API.md) | as rotas da API e o que cada uma devolve |
@@ -288,7 +291,7 @@ WarOne/
 <a name="por-dentro"></a>
 
 <details>
-<summary><b>🔐 Login</b></summary>
+<summary><b><img src="docs/assets/icons/shield-check.svg" width="18" height="18" align="top" alt="" /> &nbsp;Login</b></summary>
 
 <br>
 
@@ -311,7 +314,7 @@ privada confiável e não informe credenciais reais em redes públicas.
 </details>
 
 <details>
-<summary><b>📦 Verificação dos arquivos</b></summary>
+<summary><b><img src="docs/assets/icons/license.svg" width="18" height="18" align="top" alt="" /> &nbsp;Verificação dos arquivos</b></summary>
 
 <br>
 
@@ -333,7 +336,7 @@ rede deixa pela metade o temporário, e não o arquivo que o jogo precisa.
 </details>
 
 <details>
-<summary><b>🎭 Sobre o launcher original</b></summary>
+<summary><b><img src="docs/assets/icons/book-open.svg" width="18" height="18" align="top" alt="" /> &nbsp;Sobre o launcher original</b></summary>
 
 <br>
 
@@ -352,13 +355,13 @@ o entendimento do protocolo de login que este launcher implementa.
 
 <a name="roadmap"></a>
 
-| | Item | Por quê |
+| Ícone | Item | Por quê |
 |---|---|---|
-| 🧩 | **Comparação por pedaço** | hoje uma correção de kilobytes pode custar 811 MB de download |
-| 📥 | **Instalador** | atalho, pasta padrão e desinstalação, que o ZIP não dá |
-| 🔄 | **Autoatualização do launcher** | uma versão nova ainda é enviada à mão |
-| 💾 | **Backup automático do banco** | uma corrupção perde tudo, e já aconteceu uma vez |
-| 👥 | **Contas no banco** | criar conta hoje exige reiniciar e derrubar quem está jogando |
+| <img src="docs/assets/icons/refresh-cw.svg" width="18" height="18" alt="" /> | **Comparação por pedaço** | hoje uma correção de kilobytes pode custar 811 MB de download |
+| <img src="docs/assets/icons/download.svg" width="18" height="18" alt="" /> | **Instalador** | atalho, pasta padrão e desinstalação, que o ZIP não dá |
+| <img src="docs/assets/icons/refresh-cw.svg" width="18" height="18" alt="" /> | **Autoatualização do launcher** | uma versão nova ainda é enviada à mão |
+| <img src="docs/assets/icons/database.svg" width="18" height="18" alt="" /> | **Backup automático do banco** | uma corrupção perde tudo, e já aconteceu uma vez |
+| <img src="docs/assets/icons/credits.svg" width="18" height="18" alt="" /> | **Contas no banco** | criar conta hoje exige reiniciar e derrubar quem está jogando |
 
 O [`ROADMAP.md`](docs/ROADMAP.md) traz cada item com esforço, ganho e o que ele exige.
 
@@ -398,5 +401,5 @@ marcas, nomes, textos localizados ou arte de Warface. Consulte [NOTICE](NOTICE.m
 
 <div align="center">
 <br>
-<sub>Se este projeto foi útil, deixe uma ⭐</sub>
+<img src="docs/assets/icons/star.svg" width="16" height="16" align="top" alt="" /> &nbsp;<sub>Se este projeto foi útil, deixe uma estrela no GitHub.</sub>
 </div>

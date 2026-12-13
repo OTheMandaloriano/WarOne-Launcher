@@ -12,7 +12,15 @@ O código próprio deste repositório está sob a licença MIT, no arquivo [LICE
 
 ## Ícones
 
-Os SVGs em `docs/assets/icons/` vêm do conjunto Lucide, por Lucide Icons and Contributors, sob a licença ISC. O texto da licença está em [`docs/assets/icons/LICENSE.txt`](docs/assets/icons/LICENSE.txt).
+Os SVGs em `docs/assets/icons/` vêm do conjunto Lucide, por Lucide Icons and Contributors. O arquivo [`docs/assets/icons/LICENSE.txt`](docs/assets/icons/LICENSE.txt) inclui a licença ISC do Lucide e a MIT para os ícones derivados de Feather. A cor do traço dos arquivos locais foi ajustada para o verde WarOne.
+
+## Bandeiras de idioma
+
+Os PNGs `br.png`, `us.png` e `ru.png`, incluídos em `launcher/src/WarOne/Recursos/bandeiras/` e nos pacotes, são cópias rasterizadas do conjunto [flag-icons](https://github.com/lipis/flag-icons), sob MIT. A licença está em [`docs/assets/flags/LICENSE.txt`](docs/assets/flags/LICENSE.txt).
+
+## Capturas de tela
+
+As imagens em `docs/screenshots/` são capturas da interface do Warface fornecidas para documentar o launcher. Login, apelidos, avatares, valores de perfil e identificadores do proprietário foram mascarados; os metadados PNG foram removidos. A arte e as marcas do jogo continuam pertencendo aos respectivos titulares e não são licenciadas por este repositório.
 
 ## Warface
 

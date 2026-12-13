@@ -56,17 +56,21 @@ desktop.ini
 **/Recursos/app.ico
 
 # ---------------------------------------------------------------------
-#  Imagens do launcher
+#  Arte do jogo no launcher
 #
-#  Patentes, avatares, icones de moeda e bandeiras sao arte de
-#  terceiros. Ficam fora do repositorio e sao montadas pelo script
-#  ferramentas/baixar-assets.ps1. O launcher trata a ausencia de cada
-#  uma, entao um clone limpo compila e roda sem elas.
+#  Patentes, avatares e icones de moeda sao arte do jogo e ficam fora do
+#  repositorio. As tres bandeiras de idioma sob MIT sao versionadas.
+#  Recursos opcionais sao montados por ferramentas/baixar-assets.ps1.
 # ---------------------------------------------------------------------
 **/Recursos/patentes/
 **/Recursos/avatares/
 **/Recursos/moedas/
 **/Recursos/bandeiras/
+!launcher/src/WarOne/Recursos/bandeiras/
+launcher/src/WarOne/Recursos/bandeiras/*
+!launcher/src/WarOne/Recursos/bandeiras/br.png
+!launcher/src/WarOne/Recursos/bandeiras/us.png
+!launcher/src/WarOne/Recursos/bandeiras/ru.png
 **/Recursos/patentes.json
 **/Recursos/patentes.*.json
 

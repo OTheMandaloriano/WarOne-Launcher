@@ -11,8 +11,13 @@ if ([string]::IsNullOrWhiteSpace($versao)) { throw 'WarOne.csproj não declara V
 $recursos = Join-Path $raiz 'launcher\src\WarOne\Recursos'
 if (Test-Path -LiteralPath $recursos) {
     $arquivosRecursos = @(Get-ChildItem -LiteralPath $recursos -File -Recurse -Force)
-    if ($arquivosRecursos.Count -gt 0) {
-        throw 'O pacote precisa ser criado de um clone limpo, sem recursos locais de terceiros em launcher\src\WarOne\Recursos.'
+    $permitidos = @('bandeiras\br.png','bandeiras\us.png','bandeiras\ru.png')
+    $extras = @($arquivosRecursos | Where-Object {
+        $relativo = $_.FullName.Substring($recursos.Length).TrimStart('\')
+        $relativo -ne 'app.ico' -and $permitidos -notcontains $relativo
+    })
+    if ($extras.Count -gt 0) {
+        throw 'O pacote inclui somente as três bandeiras locais aprovadas; remova recursos de jogo ou arquivos da máquina antes de publicar.'
     }
 }
 
@@ -32,16 +37,24 @@ New-Item -ItemType Directory -Path $publish,$stage -Force | Out-Null
 try {
     if ($PSCmdlet.ShouldProcess($zip, 'Publicar e empacotar WarOne Launcher')) {
         & dotnet publish $projeto -c Release -r win-x64 --self-contained true `
-            -p:DebugType=None -p:DebugSymbols=false -o $publish
+            -p:ApplicationIcon= -p:DebugType=None -p:DebugSymbols=false -o $publish
         if ($LASTEXITCODE -ne 0) { throw "dotnet publish falhou com código $LASTEXITCODE." }
 
         $executavel = Join-Path $publish 'WarOne.exe'
         if (-not (Test-Path -LiteralPath $executavel)) { throw 'WarOne.exe não foi gerado.' }
         Copy-Item -LiteralPath $executavel -Destination $stage
         Copy-Item -LiteralPath (Join-Path $raiz 'launcher\exemplos\launcher.config.json') -Destination (Join-Path $stage 'launcher.config.json')
+        $bandeiras = Join-Path $stage 'Recursos\bandeiras'
+        New-Item -ItemType Directory -Path $bandeiras -Force | Out-Null
+        foreach ($codigo in @('br','us','ru')) {
+            Copy-Item -LiteralPath (Join-Path $recursos "bandeiras\$codigo.png") -Destination $bandeiras
+        }
         Copy-Item -LiteralPath (Join-Path $raiz 'distribuicao\LEIA-ME.txt') -Destination $stage
         Copy-Item -LiteralPath (Join-Path $raiz 'LICENSE') -Destination $stage
         Copy-Item -LiteralPath (Join-Path $raiz 'NOTICE.md') -Destination $stage
+        $licencaBandeiras = Join-Path $stage 'docs\assets\flags'
+        New-Item -ItemType Directory -Path $licencaBandeiras -Force | Out-Null
+        Copy-Item -LiteralPath (Join-Path $raiz 'docs\assets\flags\LICENSE.txt') -Destination (Join-Path $licencaBandeiras 'LICENSE.txt')
         $licencaIcones = Join-Path $stage 'docs\assets\icons'
         New-Item -ItemType Directory -Path $licencaIcones -Force | Out-Null
         Copy-Item -LiteralPath (Join-Path $raiz 'docs\assets\icons\LICENSE.txt') -Destination (Join-Path $licencaIcones 'LICENSE.txt')

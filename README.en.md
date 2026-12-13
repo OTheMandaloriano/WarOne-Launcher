@@ -14,13 +14,13 @@
 [![Game build](https://img.shields.io/badge/build-1.11700.452.21500-00D96A?style=flat-square)](#version)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?style=flat-square&logo=windows11&logoColor=white)](#requirements)
 [![Languages](https://img.shields.io/badge/languages-PT%20%7C%20EN%20%7C%20RU-lightgrey?style=flat-square)](#languages)
-[![Pre-release](https://img.shields.io/badge/release-0.2.0--rc.1-orange?style=flat-square)](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.1)
+[![Pre-release](https://img.shields.io/badge/release-0.2.0--rc.2-orange?style=flat-square)](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.2)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-<p align="right">
-<a href="README.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=24" alt="Português" title="Português" /></a>
-<a href="README.en.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=24" alt="English" title="English" /></a>
-<a href="README.ru.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=24" alt="Русский" title="Русский" /></a>
+<p align="center">
+<a href="README.md"><img src="launcher/src/WarOne/Recursos/bandeiras/br.png" width="24" alt="Português" title="Português" /></a>
+<a href="README.en.md"><img src="launcher/src/WarOne/Recursos/bandeiras/us.png" width="24" alt="English" title="English" /></a>
+<a href="README.ru.md"><img src="launcher/src/WarOne/Recursos/bandeiras/ru.png" width="24" alt="Русский" title="Русский" /></a>
 </p>
 
 </div>
@@ -35,7 +35,7 @@ The server itself is [IgEmulator](https://github.com/ivanygames/igemulator). Thi
 repository holds the launcher, the API that feeds it and the scripts that keep an
 installation running.
 
-**[Download 0.2.0-rc.1](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.1) · [Changelog](CHANGELOG.en.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)**
+**[Download 0.2.0-rc.2](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.2) · [Changelog](CHANGELOG.en.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)**
 
 **[Game version](#version) · [What it does](#what-it-does) · [Requirements](#requirements) · [Usage](#usage) · [Languages](#languages) · [Layout](#layout) · [Internals](#internals) · [Roadmap](#roadmap) · [Credits](#credits)**
 
@@ -47,9 +47,9 @@ installation running.
 
 | | |
 |---|---|
-| 🎮 **Build** | `1.11700.452.21500` |
-| 🌎 **Region** | `br` (Brazil) |
-| 📦 **Client** | Warface, as distributed by Level Up |
+|  **Build** | `1.11700.452.21500` |
+|  **Region** | `br` (Brazil) |
+|  **Client** | Warface, as distributed by Level Up |
 
 > [!IMPORTANT]
 > Other builds use a different protocol and data format. The launcher will probably
@@ -65,7 +65,7 @@ installation running.
 <tr>
 <td width="33%" valign="top">
 
-### 🔐 Before starting
+### <img src="docs/assets/icons/security.svg" width="20" height="20" align="top" alt="" /> &nbsp;Before starting
 
 Checks login and password by speaking XMPP directly to the server, so a wrong password
 shows up here and not a minute later, inside the game.
@@ -78,7 +78,7 @@ Remembers the login with the password protected by Windows DPAPI.
 </td>
 <td width="33%" valign="top">
 
-### 📊 While it is open
+### <img src="docs/assets/icons/server.svg" width="20" height="20" align="top" alt="" /> &nbsp;While it is open
 
 Shows the profile coming from the server: nickname, rank with insignia, all three
 currencies, clan and progress toward the next rank.
@@ -90,7 +90,7 @@ Says whether the server is available, under maintenance or offline.
 </td>
 <td width="33%" valign="top">
 
-### 🧹 Looking after the install
+### <img src="docs/assets/icons/download.svg" width="20" height="20" align="top" alt="" /> &nbsp;Looking after the install
 
 Cleans up run logs, which the game creates and never deletes.
 
@@ -111,28 +111,28 @@ Runs one at a time, and closes when the game starts.
 
 ### To play
 
-| Requirement | Version | Note |
-|---|---|---|
-| 🪟 **Windows** | 10 or 11 | |
-| 🎮 **Warface client** | build above | the launcher does not distribute the game |
-| 🖧 **WarOne server** | running | and its address |
+| Icon | Requirement | Version | Note |
+|---|---|---|---|
+| <img src="docs/assets/icons/monitor.svg" width="18" height="18" alt="" /> | **Windows** | 10 or 11 | |
+| <img src="docs/assets/icons/gamepad.svg" width="18" height="18" alt="" /> | **Warface client** | build above | the launcher does not distribute the game |
+| <img src="docs/assets/icons/server.svg" width="18" height="18" alt="" /> | **WarOne server** | running | and its address |
 
 > [!NOTE]
 > No .NET install needed: the executable carries the runtime.
 
 ### To host
 
-| Requirement | Note |
-|---|---|
-| 🟢 **Node.js** | ships in the server package |
-| 🍃 **MongoDB** | ships in the server package |
-| 🔌 **Free ports** | 5222, 5224, 5347, 8081, 8095, 27017 |
+| Icon | Requirement | Note |
+|---|---|---|
+| <img src="docs/assets/icons/code.svg" width="18" height="18" alt="" /> | **Node.js** | ships in the server package |
+| <img src="docs/assets/icons/database.svg" width="18" height="18" alt="" /> | **MongoDB** | ships in the server package |
+| <img src="docs/assets/icons/network.svg" width="18" height="18" alt="" /> | **Free ports** | 5222, 5224, 5347, 8081, 8095, 27017 |
 
 ### To build
 
-| Requirement | Minimum version |
-|---|---|
-| 🟣 **.NET SDK** | [10.0](https://dotnet.microsoft.com/download) |
+| Icon | Requirement | Minimum version |
+|---|---|---|
+| <img src="docs/assets/icons/code.svg" width="18" height="18" alt="" /> | **.NET SDK** | [10.0](https://dotnet.microsoft.com/download) |
 
 ---
 
@@ -141,7 +141,7 @@ Runs one at a time, and closes when the game starts.
 <a name="usage"></a>
 
 <details open>
-<summary><b>🎮 Playing</b></summary>
+<summary><b><img src="docs/assets/icons/gamepad.svg" width="18" height="18" align="top" alt="" /> &nbsp;Playing</b></summary>
 
 <br>
 
@@ -156,7 +156,7 @@ corner of the sign-in screen; your choice then applies on every later start.
 </details>
 
 <details>
-<summary><b>🖧 Hosting</b></summary>
+<summary><b><img src="docs/assets/icons/server.svg" width="18" height="18" align="top" alt="" /> &nbsp;Hosting</b></summary>
 
 <br>
 
@@ -180,26 +180,26 @@ The scripts in [`servidor/scripts`](servidor/scripts) cover the installation lif
 </details>
 
 <details>
-<summary><b>🔨 Building</b></summary>
+<summary><b><img src="docs/assets/icons/code.svg" width="18" height="18" align="top" alt="" /> &nbsp;Building</b></summary>
 
 <br>
 
 ```bash
 git clone https://github.com/OTheMandaloriano/WarOne-Launcher.git
-cd WarOne/launcher/src/WarOne
+cd WarOne-Launcher/launcher/src/WarOne
 dotnet publish -c Release
 ```
 
 The result is a single self-contained executable.
 
-To create the release ZIP, run `powershell -File ferramentas\empacotar-release.ps1`
-from a clean clone without local images or icons in `Recursos/`. The package includes
-the configuration example and does not include the game client.
+To create the release ZIP, return to the clone root and run
+`powershell -File ferramentas\empacotar-release.ps1`. It includes the three language flags and their licenses plus the
+configuration example; it does not include the game client or extracted game artwork.
 
-A clean clone builds and runs without the images: they are third-party artwork and stay
-out of the repository. The script
+A clean clone builds and runs without game artwork. The three language flags are MIT
+assets; game ranks, avatars, and currency art stay out of the repository. The script
 [`ferramentas/baixar-assets.ps1`](ferramentas/baixar-assets.ps1) assembles the
-`Recursos` folder, and the launcher handles each image being absent.
+optional game assets, and the launcher handles each image being absent.
 
 </details>
 
@@ -211,16 +211,17 @@ out of the repository. The script
 
 <div align="center">
 
-| | Language | Status |
+| Flag | Language | Status |
 |---|---|---|
-| 🇧🇷 | Português | complete |
-| 🇺🇸 | English | complete |
-| 🇷🇺 | Русский | complete |
+| <img src="launcher/src/WarOne/Recursos/bandeiras/br.png" width="24" alt="" /> | Português | complete |
+| <img src="launcher/src/WarOne/Recursos/bandeiras/us.png" width="24" alt="" /> | English | complete |
+| <img src="launcher/src/WarOne/Recursos/bandeiras/ru.png" width="24" alt="" /> | Русский | complete |
 
 </div>
 
 The launcher starts in your Windows language when it is one of the three, and in English
-when it is not. A manual choice wins and is saved.
+when it is not. A manual choice wins and is saved. On the sign-in screen, the language
+flag and name are centered above the login fields.
 
 <details>
 <summary>Adding a language</summary>
@@ -249,16 +250,16 @@ the language in use, the launcher shows "Rank 21", which is honest.
 
 ```
 WarOne/
-├── 🖥️  launcher/          the C# and WPF launcher
+├──   launcher/          the C# and WPF launcher
 │   ├── src/WarOne/
 │   └── exemplos/          configuration templates
-├── 🖧  servidor/          server scripts, API and documentation
+├──   servidor/          server scripts, API and documentation
 │   ├── scripts/
 │   ├── bats/
 │   └── exemplos/
-├── 🎮  cliente/           player-side scripts
-├── 🔧  ferramentas/       development utilities
-└── 📚  docs/              state, decisions and findings
+├──   cliente/           player-side scripts
+├──   ferramentas/       development utilities
+└──   docs/              state, decisions and findings
 ```
 
 <details>
@@ -270,6 +271,7 @@ Written in Portuguese.
 
 | Document | What it covers |
 |---|---|
+| [Screenshot gallery](docs/screenshots/README.md) | PT, EN, and RU launcher screens with personal data masked |
 | [`ESTADO.md`](docs/ESTADO.md) | where the project stands and what comes next |
 | [`ROADMAP.md`](docs/ROADMAP.md) | what comes after, with effort and payoff per item |
 | [`API.md`](docs/API.md) | the API routes and what each returns |
@@ -285,7 +287,7 @@ Written in Portuguese.
 <a name="internals"></a>
 
 <details>
-<summary><b>🔐 Sign-in</b></summary>
+<summary><b><img src="docs/assets/icons/shield-check.svg" width="18" height="18" align="top" alt="" /> &nbsp;Sign-in</b></summary>
 
 <br>
 
@@ -309,7 +311,7 @@ trusted private network and do not enter real credentials on public networks.
 </details>
 
 <details>
-<summary><b>📦 File verification</b></summary>
+<summary><b><img src="docs/assets/icons/license.svg" width="18" height="18" align="top" alt="" /> &nbsp;File verification</b></summary>
 
 <br>
 
@@ -331,7 +333,7 @@ dropped connection leaves the temporary half-written, not the file the game need
 </details>
 
 <details>
-<summary><b>🎭 About the original launcher</b></summary>
+<summary><b><img src="docs/assets/icons/book-open.svg" width="18" height="18" align="top" alt="" /> &nbsp;About the original launcher</b></summary>
 
 <br>
 
@@ -350,13 +352,13 @@ understanding of the sign-in protocol implemented here came from.
 
 <a name="roadmap"></a>
 
-| | Item | Why |
+| Icon | Item | Why |
 |---|---|---|
-| 🧩 | **Chunked comparison** | today a kilobyte-sized fix can cost an 811 MB download |
-| 📥 | **Installer** | shortcut, default folder and uninstall, which a ZIP does not give |
-| 🔄 | **Launcher self-update** | a new version is still delivered by hand |
-| 💾 | **Automatic database backup** | one corruption loses everything, and it happened once |
-| 👥 | **Accounts in the database** | creating one today requires a restart that drops everyone online |
+| <img src="docs/assets/icons/refresh-cw.svg" width="18" height="18" alt="" /> | **Chunked comparison** | today a kilobyte-sized fix can cost an 811 MB download |
+| <img src="docs/assets/icons/download.svg" width="18" height="18" alt="" /> | **Installer** | shortcut, default folder and uninstall, which a ZIP does not give |
+| <img src="docs/assets/icons/refresh-cw.svg" width="18" height="18" alt="" /> | **Launcher self-update** | a new version is still delivered by hand |
+| <img src="docs/assets/icons/database.svg" width="18" height="18" alt="" /> | **Automatic database backup** | one corruption loses everything, and it happened once |
+| <img src="docs/assets/icons/credits.svg" width="18" height="18" alt="" /> | **Accounts in the database** | creating one today requires a restart that drops everyone online |
 
 [`ROADMAP.md`](docs/ROADMAP.md) covers each item with effort, payoff and prerequisites.
 
@@ -396,5 +398,5 @@ not cover Warface marks, names, localized text, or artwork. See [NOTICE](NOTICE.
 
 <div align="center">
 <br>
-<sub>If this project was useful, leave a ⭐</sub>
+<img src="docs/assets/icons/star.svg" width="16" height="16" align="top" alt="" /> &nbsp;<sub>If this project was useful, consider leaving a GitHub star.</sub>
 </div>

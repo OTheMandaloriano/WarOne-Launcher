@@ -6,6 +6,16 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ## [Não publicado]
 
+## [0.2.0-rc.2] - 2026-12-13
+
+### Interface e documentação
+
+- Seletor de idioma centralizado na tela de entrada, com bandeira e nome do idioma.
+- Galeria com 31 capturas PT/EN/RU, contexto localizado e dados de conta/perfil mascarados.
+- READMEs com bandeiras locais, ícones Lucide em vez de emojis e tabelas corrigidas.
+- Bandeiras de idioma e respectivas licenças incluídas no clone e no pacote.
+- Tela Sobre passa a exibir a versão informativa completa do pré-lançamento.
+
 ## [0.2.0-rc.1] - 2026-12-13
 
 ### Preparação para publicação

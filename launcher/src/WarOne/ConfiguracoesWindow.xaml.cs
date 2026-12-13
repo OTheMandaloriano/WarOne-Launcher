@@ -88,8 +88,15 @@ public partial class ConfiguracoesWindow : Window
     {
         try
         {
-            var nome = System.Reflection.Assembly.GetExecutingAssembly().GetName();
-            return nome.Version?.ToString(3) ?? "—";
+            var assembly = System.Reflection.Assembly.GetExecutingAssembly();
+            var informativa = assembly
+                .GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false)
+                .OfType<System.Reflection.AssemblyInformationalVersionAttribute>()
+                .FirstOrDefault()?.InformationalVersion;
+            if (!string.IsNullOrWhiteSpace(informativa))
+                return informativa.Split('+', 2)[0];
+
+            return assembly.GetName().Version?.ToString(3) ?? "—";
         }
         catch
         {

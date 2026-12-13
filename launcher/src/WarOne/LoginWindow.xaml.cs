@@ -72,7 +72,8 @@ public partial class LoginWindow : Window
         DicaLogin.Text = Idioma.T("login.dicaUsuario");
         DicaSenha.Text = Idioma.T("login.dicaSenha");
 
-        SiglaIdioma.Text = Idioma.Atual.ToUpperInvariant();
+        RotuloIdioma.Text = Idioma.T("config.idioma");
+        NomeIdiomaSelecionado.Text = Idioma.Descrever(Idioma.Atual).Nome;
         Bandeira.Source = ImagensDoPerfil.Bandeira(Idioma.Atual);
         BotaoIdioma.ToolTip = Idioma.Descrever(Idioma.Atual).Nome;
 

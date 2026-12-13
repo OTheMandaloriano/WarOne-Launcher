@@ -138,8 +138,40 @@
                                Foreground="{DynamicResource TextoFraco}"
                                TextWrapping="Wrap" Margin="0,7,0,0"/>
 
+                    <StackPanel HorizontalAlignment="Center" Margin="0,15,0,0">
+                        <TextBlock x:Name="RotuloIdioma" Text="Idioma do launcher"
+                                   Style="{StaticResource Rotulo}"
+                                   HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                        <Button x:Name="BotaoIdioma" Style="{StaticResource BotaoIdioma}"
+                                Click="Idioma_Click" ToolTip="Idioma"
+                                AutomationProperties.Name="Idioma"
+                                Width="190" HorizontalContentAlignment="Stretch" Padding="0">
+                            <Border Background="{DynamicResource Superficie}"
+                                    BorderBrush="{DynamicResource Linha}" BorderThickness="1"
+                                    CornerRadius="4" Padding="11,8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Image x:Name="Bandeira" Grid.Column="0" Width="22" Height="16"
+                                           Stretch="Uniform" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="NomeIdiomaSelecionado" Grid.Column="1"
+                                               Text="Português" FontFamily="Segoe UI" FontSize="12"
+                                               FontWeight="SemiBold" Foreground="{DynamicResource Texto}"
+                                               VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                    <Path Grid.Column="2" Data="M 0,0 L 5,5 L 10,0"
+                                          Stroke="{DynamicResource TextoFraco}" StrokeThickness="1.6"
+                                          Stretch="Uniform" Width="9" Height="5"
+                                          VerticalAlignment="Center" Margin="8,2,0,0"/>
+                                </Grid>
+                            </Border>
+                        </Button>
+                    </StackPanel>
+
                     <TextBlock x:Name="RotuloLogin" Text="LOGIN"
-                               Style="{StaticResource Rotulo}" Margin="0,24,0,6"/>
+                               Style="{StaticResource Rotulo}" Margin="0,18,0,6"/>
                     <Grid>
                         <TextBox x:Name="CampoLogin" Style="{StaticResource Campo}"
                                  MaxLength="12" KeyDown="Campo_Enter" TextChanged="Campo_Mudou"
@@ -205,16 +237,6 @@
 
             <StackPanel Grid.Column="1" Orientation="Horizontal"
                         HorizontalAlignment="Right" VerticalAlignment="Top">
-                <!-- Só a bandeira. O nome do idioma aparece na lista,
-                     ao lado de cada bandeira, que é onde ele serve para
-                     escolher. Fechado, o botão só precisa dizer qual está
-                     em uso, e a bandeira faz isso sem ocupar espaço. -->
-                <Button x:Name="BotaoIdioma" Style="{StaticResource BotaoIdioma}"
-                        Click="Idioma_Click" ToolTip="Idioma"
-                        AutomationProperties.Name="Idioma">
-                    <Image x:Name="Bandeira" Width="22" Height="16"
-                           Stretch="Uniform" VerticalAlignment="Center"/>
-                </Button>
                 <Button Style="{StaticResource BotaoJanela}" Content="&#x2500;"
                         Click="Minimizar_Click" ToolTip="Minimizar"/>
                 <Button Style="{StaticResource BotaoFechar}" Content="&#x2715;"
@@ -234,12 +256,12 @@
                  dá esse fechar sozinho; sem ele a lista ficaria aberta
                  atrás da janela até alguém clicar nela de novo. -->
             <Popup x:Name="ListaDeIdiomas" PlacementTarget="{Binding ElementName=BotaoIdioma}"
-                   Placement="Bottom" HorizontalOffset="-96" VerticalOffset="4"
+                   Placement="Bottom" HorizontalOffset="0" VerticalOffset="4"
                    StaysOpen="False" AllowsTransparency="True"
                    PopupAnimation="Fade">
                 <Border Background="{DynamicResource Superficie}"
                         BorderBrush="{DynamicResource Linha}" BorderThickness="1"
-                        CornerRadius="6" Padding="5" MinWidth="150">
+                        CornerRadius="6" Padding="5" MinWidth="190">
                     <Border.Effect>
                         <DropShadowEffect BlurRadius="16" ShadowDepth="3"
                                           Opacity="0.5" Color="Black"/>
@@ -276,11 +298,6 @@
                     </ItemsControl>
                 </Border>
             </Popup>
-
-            <!-- Continua existindo porque o código o preenche; a sigla
-                 saiu da vista quando o botão passou a mostrar só a
-                 bandeira. -->
-            <TextBlock x:Name="SiglaIdioma" Text="PT" Visibility="Collapsed"/>
 
             <!-- ========== confirmação, sobre tudo ========== -->
             <Grid x:Name="PainelConfirmado" Grid.ColumnSpan="2"

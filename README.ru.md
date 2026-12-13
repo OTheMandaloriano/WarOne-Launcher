@@ -14,13 +14,13 @@
 [![Сборка игры](https://img.shields.io/badge/сборка-1.11700.452.21500-00D96A?style=flat-square)](#version)
 [![Платформа](https://img.shields.io/badge/платформа-Windows%2010%20%7C%2011-0078D6?style=flat-square&logo=windows11&logoColor=white)](#requirements)
 [![Языки](https://img.shields.io/badge/языки-PT%20%7C%20EN%20%7C%20RU-lightgrey?style=flat-square)](#languages)
-[![Предварительный релиз](https://img.shields.io/badge/release-0.2.0--rc.1-orange?style=flat-square)](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.1)
+[![Предварительный релиз](https://img.shields.io/badge/release-0.2.0--rc.2-orange?style=flat-square)](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.2)
 [![Лицензия](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-<p align="right">
-<a href="README.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=24" alt="Português" title="Português" /></a>
-<a href="README.en.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=24" alt="English" title="English" /></a>
-<a href="README.ru.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=24" alt="Русский" title="Русский" /></a>
+<p align="center">
+<a href="README.md"><img src="launcher/src/WarOne/Recursos/bandeiras/br.png" width="24" alt="Português" title="Português" /></a>
+<a href="README.en.md"><img src="launcher/src/WarOne/Recursos/bandeiras/us.png" width="24" alt="English" title="English" /></a>
+<a href="README.ru.md"><img src="launcher/src/WarOne/Recursos/bandeiras/ru.png" width="24" alt="Русский" title="Русский" /></a>
 </p>
 
 </div>
@@ -35,7 +35,7 @@ WarOne заменяет оригинальный лаунчер Warface на т�
 репозитории находятся лаунчер, API, который его питает, и скрипты, поддерживающие
 установку в рабочем состоянии.
 
-**[Скачать 0.2.0-rc.1](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.1) · [История](CHANGELOG.ru.md) · [Участие](CONTRIBUTING.md) · [Безопасность](SECURITY.md)**
+**[Скачать 0.2.0-rc.2](https://github.com/OTheMandaloriano/WarOne-Launcher/releases/tag/v0.2.0-rc.2) · [История](CHANGELOG.ru.md) · [Участие](CONTRIBUTING.md) · [Безопасность](SECURITY.md)**
 
 **[Версия игры](#version) · [Возможности](#what-it-does) · [Требования](#requirements) · [Использование](#usage) · [Языки](#languages) · [Структура](#layout) · [Внутри](#internals) · [Планы](#roadmap) · [Благодарности](#credits)**
 
@@ -47,9 +47,9 @@ WarOne заменяет оригинальный лаунчер Warface на т�
 
 | | |
 |---|---|
-| 🎮 **Сборка** | `1.11700.452.21500` |
-| 🌎 **Регион** | `br` (Бразилия) |
-| 📦 **Клиент** | Warface в версии, распространявшейся Level Up |
+|  **Сборка** | `1.11700.452.21500` |
+|  **Регион** | `br` (Бразилия) |
+|  **Клиент** | Warface в версии, распространявшейся Level Up |
 
 > [!IMPORTANT]
 > Другие сборки используют иной протокол и формат данных. Лаунчер, скорее всего,
@@ -65,7 +65,7 @@ WarOne заменяет оригинальный лаунчер Warface на т�
 <tr>
 <td width="33%" valign="top">
 
-### 🔐 Перед запуском
+### <img src="docs/assets/icons/security.svg" width="20" height="20" align="top" alt="" /> &nbsp;Перед запуском
 
 Проверяет логин и пароль напрямую через XMPP, поэтому ошибка пароля видна здесь, а не
 через минуту уже внутри игры.
@@ -77,7 +77,7 @@ WarOne заменяет оригинальный лаунчер Warface на т�
 </td>
 <td width="33%" valign="top">
 
-### 📊 Во время работы
+### <img src="docs/assets/icons/server.svg" width="20" height="20" align="top" alt="" /> &nbsp;Во время работы
 
 Показывает профиль с сервера: никнейм, звание со знаком различия, все три валюты, клан
 и прогресс до следующего звания.
@@ -89,7 +89,7 @@ WarOne заменяет оригинальный лаунчер Warface на т�
 </td>
 <td width="33%" valign="top">
 
-### 🧹 Обслуживание
+### <img src="docs/assets/icons/download.svg" width="20" height="20" align="top" alt="" /> &nbsp;Обслуживание
 
 Убирает журналы запусков, которые игра создаёт и никогда не удаляет.
 
@@ -110,28 +110,28 @@ WarOne заменяет оригинальный лаунчер Warface на т�
 
 ### Чтобы играть
 
-| Требование | Версия | Примечание |
-|---|---|---|
-| 🪟 **Windows** | 10 или 11 | |
-| 🎮 **Клиент Warface** | сборка выше | лаунчер не распространяет игру |
-| 🖧 **Сервер WarOne** | работающий | и его адрес |
+| Значок | Требование | Версия | Примечание |
+|---|---|---|---|
+| <img src="docs/assets/icons/monitor.svg" width="18" height="18" alt="" /> | **Windows** | 10 или 11 | |
+| <img src="docs/assets/icons/gamepad.svg" width="18" height="18" alt="" /> | **Клиент Warface** | сборка выше | лаунчер не распространяет игру |
+| <img src="docs/assets/icons/server.svg" width="18" height="18" alt="" /> | **Сервер WarOne** | работающий | и его адрес |
 
 > [!NOTE]
 > Устанавливать .NET не нужно: среда выполнения встроена в исполняемый файл.
 
 ### Чтобы разместить сервер
 
-| Требование | Примечание |
-|---|---|
-| 🟢 **Node.js** | входит в серверный пакет |
-| 🍃 **MongoDB** | входит в серверный пакет |
-| 🔌 **Свободные порты** | 5222, 5224, 5347, 8081, 8095, 27017 |
+| Значок | Требование | Примечание |
+|---|---|---|
+| <img src="docs/assets/icons/code.svg" width="18" height="18" alt="" /> | **Node.js** | входит в серверный пакет |
+| <img src="docs/assets/icons/database.svg" width="18" height="18" alt="" /> | **MongoDB** | входит в серверный пакет |
+| <img src="docs/assets/icons/network.svg" width="18" height="18" alt="" /> | **Свободные порты** | 5222, 5224, 5347, 8081, 8095, 27017 |
 
 ### Чтобы собрать
 
-| Требование | Минимальная версия |
-|---|---|
-| 🟣 **.NET SDK** | [10.0](https://dotnet.microsoft.com/download) |
+| Значок | Требование | Минимальная версия |
+|---|---|---|
+| <img src="docs/assets/icons/code.svg" width="18" height="18" alt="" /> | **.NET SDK** | [10.0](https://dotnet.microsoft.com/download) |
 
 ---
 
@@ -140,7 +140,7 @@ WarOne заменяет оригинальный лаунчер Warface на т�
 <a name="usage"></a>
 
 <details open>
-<summary><b>🎮 Игра</b></summary>
+<summary><b><img src="docs/assets/icons/gamepad.svg" width="18" height="18" align="top" alt="" /> &nbsp;Игра</b></summary>
 
 <br>
 
@@ -155,7 +155,7 @@ WarOne заменяет оригинальный лаунчер Warface на т�
 </details>
 
 <details>
-<summary><b>🖧 Размещение сервера</b></summary>
+<summary><b><img src="docs/assets/icons/server.svg" width="18" height="18" align="top" alt="" /> &nbsp;Размещение сервера</b></summary>
 
 <br>
 
@@ -179,26 +179,26 @@ WarOne заменяет оригинальный лаунчер Warface на т�
 </details>
 
 <details>
-<summary><b>🔨 Сборка</b></summary>
+<summary><b><img src="docs/assets/icons/code.svg" width="18" height="18" align="top" alt="" /> &nbsp;Сборка</b></summary>
 
 <br>
 
 ```bash
 git clone https://github.com/OTheMandaloriano/WarOne-Launcher.git
-cd WarOne/launcher/src/WarOne
+cd WarOne-Launcher/launcher/src/WarOne
 dotnet publish -c Release
 ```
 
 На выходе — один самодостаточный исполняемый файл.
 
-Для создания ZIP-релиза запустите `powershell -File ferramentas\empacotar-release.ps1`
-из чистого clone без локальных изображений и значков в `Recursos/`. В пакет входит
-пример конфигурации, но игровой клиент не включён.
+Для создания ZIP-релиза вернитесь в корень клона и запустите
+`powershell -File ferramentas\empacotar-release.ps1`. В пакет входят три флага языка с лицензиями и пример конфигурации;
+игровой клиент и извлечённая из него графика не включены.
 
-Чистый клон собирается и запускается без изображений: это сторонняя графика, и она
-намеренно не хранится в репозитории. Скрипт
+Чистый клон собирается и запускается без графики игры. Три флага языка распространяются
+по MIT; игровые звания, аватары и изображения валют не хранятся в репозитории. Скрипт
 [`ferramentas/baixar-assets.ps1`](ferramentas/baixar-assets.ps1) собирает папку
-`Recursos`, а лаунчер корректно работает при отсутствии любого изображения.
+`Recursos` с необязательными игровыми ресурсами, а лаунчер корректно работает при их отсутствии.
 
 </details>
 
@@ -210,16 +210,17 @@ dotnet publish -c Release
 
 <div align="center">
 
-| | Язык | Состояние |
+| Флаг | Язык | Состояние |
 |---|---|---|
-| 🇧🇷 | Português | полный |
-| 🇺🇸 | English | полный |
-| 🇷🇺 | Русский | полный |
+| <img src="launcher/src/WarOne/Recursos/bandeiras/br.png" width="24" alt="" /> | Português | полный |
+| <img src="launcher/src/WarOne/Recursos/bandeiras/us.png" width="24" alt="" /> | English | полный |
+| <img src="launcher/src/WarOne/Recursos/bandeiras/ru.png" width="24" alt="" /> | Русский | полный |
 
 </div>
 
 Лаунчер стартует на языке Windows, если это один из трёх, и на английском в остальных
-случаях. Ручной выбор имеет приоритет и сохраняется.
+случаях. Ручной выбор имеет приоритет и сохраняется. На экране входа флаг и название
+языка расположены по центру над полями логина.
 
 <details>
 <summary>Добавление языка</summary>
@@ -249,16 +250,16 @@ dotnet publish -c Release
 
 ```
 WarOne/
-├── 🖥️  launcher/          лаунчер на C# и WPF
+├──   launcher/          лаунчер на C# и WPF
 │   ├── src/WarOne/
 │   └── exemplos/          шаблоны настроек
-├── 🖧  servidor/          скрипты сервера, API и документация
+├──   servidor/          скрипты сервера, API и документация
 │   ├── scripts/
 │   ├── bats/
 │   └── exemplos/
-├── 🎮  cliente/           скрипты на стороне игрока
-├── 🔧  ferramentas/       утилиты разработки
-└── 📚  docs/              состояние, решения и находки
+├──   cliente/           скрипты на стороне игрока
+├──   ferramentas/       утилиты разработки
+└──   docs/              состояние, решения и находки
 ```
 
 <details>
@@ -270,6 +271,7 @@ WarOne/
 
 | Документ | Содержание |
 |---|---|
+| [Галерея скриншотов](docs/screenshots/README.md) | интерфейс PT, EN и RU с замаскированными личными данными |
 | [`ESTADO.md`](docs/ESTADO.md) | текущее состояние проекта и следующий шаг |
 | [`ROADMAP.md`](docs/ROADMAP.md) | что дальше, с оценкой трудозатрат и пользы |
 | [`API.md`](docs/API.md) | маршруты API и что возвращает каждый |
@@ -285,7 +287,7 @@ WarOne/
 <a name="internals"></a>
 
 <details>
-<summary><b>🔐 Вход</b></summary>
+<summary><b><img src="docs/assets/icons/shield-check.svg" width="18" height="18" align="top" alt="" /> &nbsp;Вход</b></summary>
 
 <br>
 
@@ -309,7 +311,7 @@ WarOne/
 </details>
 
 <details>
-<summary><b>📦 Проверка файлов</b></summary>
+<summary><b><img src="docs/assets/icons/license.svg" width="18" height="18" align="top" alt="" /> &nbsp;Проверка файлов</b></summary>
 
 <br>
 
@@ -331,7 +333,7 @@ WarOne/
 </details>
 
 <details>
-<summary><b>🎭 Об оригинальном лаунчере</b></summary>
+<summary><b><img src="docs/assets/icons/book-open.svg" width="18" height="18" align="top" alt="" /> &nbsp;Об оригинальном лаунчере</b></summary>
 
 <br>
 
@@ -350,13 +352,13 @@ WarOne/
 
 <a name="roadmap"></a>
 
-| | Пункт | Зачем |
+| Значок | Пункт | Зачем |
 |---|---|---|
-| 🧩 | **Поблочное сравнение** | сегодня правка на килобайты может стоить 811 МБ загрузки |
-| 📥 | **Установщик** | ярлык, папка по умолчанию и удаление, чего ZIP не даёт |
-| 🔄 | **Самообновление лаунчера** | новая версия по-прежнему передаётся вручную |
-| 💾 | **Автоматическая копия базы** | одно повреждение теряет всё, и это уже случалось |
-| 👥 | **Аккаунты в базе** | создание сегодня требует перезапуска, который выкидывает всех онлайн |
+| <img src="docs/assets/icons/refresh-cw.svg" width="18" height="18" alt="" /> | **Поблочное сравнение** | сегодня правка на килобайты может стоить 811 МБ загрузки |
+| <img src="docs/assets/icons/download.svg" width="18" height="18" alt="" /> | **Установщик** | ярлык, папка по умолчанию и удаление, чего ZIP не даёт |
+| <img src="docs/assets/icons/refresh-cw.svg" width="18" height="18" alt="" /> | **Самообновление лаунчера** | новая версия по-прежнему передаётся вручную |
+| <img src="docs/assets/icons/database.svg" width="18" height="18" alt="" /> | **Автоматическая копия базы** | одно повреждение теряет всё, и это уже случалось |
+| <img src="docs/assets/icons/credits.svg" width="18" height="18" alt="" /> | **Аккаунты в базе** | создание сегодня требует перезапуска, который выкидывает всех онлайн |
 
 [`ROADMAP.md`](docs/ROADMAP.md) описывает каждый пункт с трудозатратами, пользой и
 предпосылками.
@@ -398,5 +400,5 @@ Warface — товарный знак и собственность Crytek. Ре
 
 <div align="center">
 <br>
-<sub>Если проект оказался полезен, поставьте ⭐</sub>
+<img src="docs/assets/icons/star.svg" width="16" height="16" align="top" alt="" /> &nbsp;<sub>Если проект полезен, поставьте звезду на GitHub.</sub>
 </div>
