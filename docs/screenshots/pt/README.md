@@ -16,6 +16,9 @@ Galeria das telas fornecidas em português. Os dados de conta e perfil foram ocu
 
 ![Tela de login em português; os campos foram mascarados](login.png)
 
+A captura mostra o seletor no canto, como estava na imagem original. No RC2, o seletor
+fica centralizado acima dos campos.
+
 ## Estado do servidor
 
 ![Verificação do servidor em português](server-checking.png)

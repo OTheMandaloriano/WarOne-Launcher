@@ -8,6 +8,9 @@
 
 Screens supplied in English. Account and profile data have been masked.
 
+The sign-in and language-menu captures preserve the supplied layout. In RC2, the XAML
+places the language flag and name centered above the sign-in fields.
+
 ## Startup and language
 
 ![Launcher startup screen in English](splash.png)

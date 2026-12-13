@@ -18,5 +18,8 @@ identificadores do proprietário foram cobertos localmente; o restante dos pixel
 preservado. Metadados PNG foram removidos. As imagens mostram uma interface capturada
 em 13 de dezembro de 2026; valores e versões visíveis pertencem à captura original.
 
+As telas de entrada e o menu de idioma preservam a posição da captura fornecida. No
+RC2, o XAML coloca a bandeira e o nome do idioma centralizados acima dos campos de login.
+
 As capturas incluem arte e marcas de Warface. Esses elementos continuam pertencendo aos
 respectivos titulares e não estão cobertos pela licença MIT do código do launcher.
