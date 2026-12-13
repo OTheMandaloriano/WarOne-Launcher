@@ -3,21 +3,19 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>WarOne.Ferramentas.TesteDePerfil</RootNamespace>
     <AssemblyName>testar-perfil</AssemblyName>
   </PropertyGroup>
 
-  <!-- Os arquivos REAIS do launcher, por Link: medir uma copia mediria a
-       copia, e o original poderia mudar sem o teste perceber. -->
   <ItemGroup>
-    <Compile Include="..\..\launcher\src\WarOne\Nucleo\PerfilDoServidor.cs">
-      <Link>PerfilDoServidor.cs</Link>
-    </Compile>
-    <Compile Include="..\..\launcher\src\WarOne\Nucleo\Configuracao.cs">
-      <Link>Configuracao.cs</Link>
-    </Compile>
+    <Compile Include="..\..\launcher\src\WarOne\Nucleo\PerfilDoServidor.cs" Link="PerfilDoServidor.cs" />
+    <Compile Include="..\..\launcher\src\WarOne\Nucleo\Configuracao.cs" Link="Configuracao.cs" />
+    <Compile Include="..\..\launcher\src\WarOne\Nucleo\Idioma.cs" Link="Idioma.cs" />
+    <Compile Include="..\..\launcher\src\WarOne\Nucleo\Perfil.cs" Link="Perfil.cs" />
+    <Compile Include="..\..\launcher\src\WarOne\Nucleo\Tema.cs" Link="Tema.cs" />
   </ItemGroup>
 
 </Project>

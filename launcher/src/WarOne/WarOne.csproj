@@ -8,7 +8,7 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>WarOne</AssemblyName>
     <RootNamespace>WarOne</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.2.0-rc.1</Version>
 
     <!-- Autoria e origem, gravadas no proprio executavel.
     
@@ -22,15 +22,11 @@
     <Product>WarOne Launcher</Product>
     <Description>Launcher do servidor privado WarOne, para Warface build 1.11700.452.21500.</Description>
     <Copyright>© 2026 OTheMandaloriano</Copyright>
-    <RepositoryUrl>https://github.com/OTheMandaloriano/WarOne</RepositoryUrl>
+    <RepositoryUrl>https://github.com/OTheMandaloriano/WarOne-Launcher</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
 
-    <!-- O ícone é opcional de propósito. Hoje ele é arte de terceiros
-         (Crytek e Level Up), usada temporariamente, e por isso não entra
-         no repositório. A condição faz o build funcionar em um clone
-         limpo, sem o arquivo: sai um executável com o ícone padrão do
-         Windows, e nada mais muda.
-         Para usar um ícone, coloque-o em Recursos\app.ico. -->
+    <!-- O ícone é opcional e não é versionado. O build público usa o ícone
+         padrão do Windows; não inclua arte do jogo neste caminho. -->
     <ApplicationIcon Condition="Exists('Recursos\app.ico')">Recursos\app.ico</ApplicationIcon>
 
     <!-- Publicado como arquivo único que não exige instalar nada na

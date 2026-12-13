@@ -17,6 +17,9 @@ obj/
 launcher.config.json
 !launcher/exemplos/launcher.config.json
 
+# Pacotes de teste e publicação
+pacotes/
+
 # Tema de cada instalação (imagens próprias de quem usa)
 tema/
 
@@ -47,8 +50,8 @@ desktop.ini
 # ---------------------------------------------------------------------
 #  Ícone do executável
 #
-#  Hoje é arte de terceiros (Crytek e Level Up), usada temporariamente.
-#  O build funciona sem ele: o csproj só o usa se existir.
+#  Ícones locais de terceiros não entram no repositório nem no release.
+#  O build funciona sem o arquivo e usa o ícone padrão do Windows.
 # ---------------------------------------------------------------------
 **/Recursos/app.ico
 

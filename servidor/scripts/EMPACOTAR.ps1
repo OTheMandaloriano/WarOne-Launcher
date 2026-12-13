@@ -52,10 +52,15 @@ param(
     [switch]$Gravar,
     [ValidateSet('ambos', 'cliente', 'servidor')]
     [string]$So = 'ambos',
-    [string]$Destino = '<project-workspace>\pacotes'
+    [string]$Destino = ''
 )
 
 . "$PSScriptRoot\_comum.ps1"
+
+if ([string]::IsNullOrWhiteSpace($Destino)) {
+    $raizRepositorio = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+    $Destino = Join-Path $raizRepositorio 'pacotes'
+}
 
 Write-Host ""
 Write-Host "  ==================================================================" -ForegroundColor Cyan

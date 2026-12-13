@@ -1,0 +1,35 @@
+WARONE LAUNCHER 0.2.0-RC.1
+
+PORTUGUÊS
+
+Este pré-lançamento foi feito para Warface BR 1.11700.452.21500 em Windows x64.
+Extraia o pacote e abra WarOne.exe. No primeiro uso, edite launcher.config.json e
+troque o endereço 127.0.0.1 pelo endereço do seu servidor. O cliente do jogo não
+está incluído neste pacote.
+
+IMPORTANTE: o launcher ainda aceita certificados TLS sem validar a identidade do
+servidor. Use somente numa rede privada confiável. Não informe credenciais reais
+em redes públicas. Detalhes: https://github.com/OTheMandaloriano/WarOne-Launcher/blob/main/SECURITY.md
+
+ENGLISH
+
+This pre-release targets Warface BR 1.11700.452.21500 on Windows x64. Extract the
+package and run WarOne.exe. On first launch, edit launcher.config.json and replace
+127.0.0.1 with your server address. The game client is not included.
+
+IMPORTANT: the launcher currently accepts TLS certificates without validating the
+server identity. Use it only on a trusted private network. Do not enter real
+credentials on public networks. Details:
+https://github.com/OTheMandaloriano/WarOne-Launcher/blob/main/docs/idiomas/en/SECURITY.md
+
+РУССКИЙ
+
+Предварительный релиз предназначен для Warface BR 1.11700.452.21500 в Windows x64.
+Распакуйте архив и запустите WarOne.exe. При первом запуске откройте
+launcher.config.json и замените 127.0.0.1 на адрес своего сервера. Игровой клиент
+в этот пакет не входит.
+
+ВАЖНО: лаунчер принимает TLS-сертификаты без проверки подлинности сервера.
+Используйте его только в доверенной частной сети. Не вводите настоящие пароли в
+публичных сетях. Подробнее:
+https://github.com/OTheMandaloriano/WarOne-Launcher/blob/main/docs/idiomas/ru/SECURITY.md

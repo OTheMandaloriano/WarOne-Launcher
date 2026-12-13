@@ -308,7 +308,7 @@ public partial class ConfiguracoesWindow : Window
         try
         {
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(
-                "https://github.com/OTheMandaloriano/WarOne") { UseShellExecute = true });
+                "https://github.com/OTheMandaloriano/WarOne-Launcher") { UseShellExecute = true });
         }
         catch
         {

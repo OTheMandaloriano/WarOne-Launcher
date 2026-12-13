@@ -250,7 +250,7 @@
                         <StackPanel>
                             <TextBlock x:Name="TituloGitHub" Text="Código-fonte no GitHub"
                                        Style="{StaticResource TituloDaOpcao}"/>
-                            <TextBlock x:Name="SubGitHub" Text="github.com/OTheMandaloriano/WarOne"
+                            <TextBlock x:Name="SubGitHub" Text="github.com/OTheMandaloriano/WarOne-Launcher"
                                        Style="{StaticResource SubDaOpcao}"/>
                         </StackPanel>
                     </Button>
